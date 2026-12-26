@@ -1,0 +1,5 @@
+*.iso
+*.qcow2
+*.pvm/
+.DS_Store
+rpmbuild/

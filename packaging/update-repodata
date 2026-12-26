@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Run in a private working checkout. Publish a single reviewed Git commit afterward.
+set -euo pipefail
+export LC_ALL=C
+root=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
+repo=$root/repository
+tree=$repo/el10/x86_64
+key=${1:?Usage: packaging/update-repodata PROJECT_SIGNING_FINGERPRINT}
+[[ $key =~ ^[0-9A-Fa-f]{40}$ ]]
+project=$(gpg --batch --show-keys --with-colons "$repo/keys/project.asc" | awk -F: '$1=="fpr"{print $10; exit}')
+[[ ${key^^} == "$project" ]]
+stage=$(mktemp -d)
+trap 'rm -rf -- "$stage"' EXIT
+rpm --dbpath "$stage/rpmdb" --initdb
+rpmkeys --dbpath "$stage/rpmdb" --import "$repo"/keys/*.asc
+# Reject unsigned RPMs even when their embedded checksums are internally valid.
+for f in "$tree"/Packages/*.rpm; do
+    report=$(rpmkeys --dbpath "$stage/rpmdb" --checksig --verbose "$f")
+    grep -Ei 'Signature, key ID [0-9a-f]+: OK$' <<<"$report" >/dev/null
+done
+createrepo_c --quiet --general-compress-type gz --update --retain-old-md 2 "$tree"
+gpg --local-user "$key" --yes --armor --detach-sign "$tree/repodata/repomd.xml"
+(cd "$tree/Packages" && sha256sum *.rpm) > "$repo/package-sha256.txt"
+printf '%s\t%s\t%s\t%s\n' NAME VERSION-RELEASE LICENSE SOURCERPM > "$repo/packages.tsv"
+rpm -qp --dbpath "$stage/rpmdb" --qf '%{NAME}\t%{VERSION}-%{RELEASE}\t%{LICENSE}\t%{SOURCERPM}\n' "$tree"/Packages/*.rpm | sort >> "$repo/packages.tsv"

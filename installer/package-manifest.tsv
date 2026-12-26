@@ -1,0 +1,801 @@
+Name	Version-release	Architecture	Source RPM	License
+ModemManager	1.22.0-7.el10	x86_64	ModemManager-1.22.0-7.el10.src.rpm	GPL-2.0-or-later
+ModemManager-glib	1.22.0-7.el10	x86_64	ModemManager-1.22.0-7.el10.src.rpm	LGPL-2.1-or-later
+NetworkManager	1.58.0-4.el10_3	x86_64	NetworkManager-1.58.0-4.el10_3.src.rpm	GPL-2.0-or-later AND LGPL-2.1-or-later
+NetworkManager-adsl	1.58.0-4.el10_3	x86_64	NetworkManager-1.58.0-4.el10_3.src.rpm	GPL-2.0-or-later AND LGPL-2.1-or-later
+NetworkManager-bluetooth	1.58.0-4.el10_3	x86_64	NetworkManager-1.58.0-4.el10_3.src.rpm	GPL-2.0-or-later AND LGPL-2.1-or-later
+NetworkManager-config-server	1.58.0-4.el10_3	noarch	NetworkManager-1.58.0-4.el10_3.src.rpm	GPL-2.0-or-later AND LGPL-2.1-or-later
+NetworkManager-libnm	1.58.0-4.el10_3	x86_64	NetworkManager-1.58.0-4.el10_3.src.rpm	LGPL-2.1-or-later
+NetworkManager-tui	1.58.0-4.el10_3	x86_64	NetworkManager-1.58.0-4.el10_3.src.rpm	GPL-2.0-or-later AND LGPL-2.1-or-later
+NetworkManager-wifi	1.58.0-4.el10_3	x86_64	NetworkManager-1.58.0-4.el10_3.src.rpm	GPL-2.0-or-later AND LGPL-2.1-or-later
+NetworkManager-wwan	1.58.0-4.el10_3	x86_64	NetworkManager-1.58.0-4.el10_3.src.rpm	GPL-2.0-or-later AND LGPL-2.1-or-later
+acl	2.4.0-2.el10	x86_64	acl-2.4.0-2.el10.src.rpm	GPL-2.0-or-later AND LGPL-2.1-or-later
+aide	0.19.2-7.el10	x86_64	aide-0.19.2-7.el10.src.rpm	GPL-2.0-or-later
+almalinux-gpg-keys	10.3-15.el10	x86_64	almalinux-release-10.3-15.el10.src.rpm	GPL-2.0-or-later
+almalinux-logos	100.4-1.el10_2	x86_64	almalinux-logos-100.4-1.el10_2.src.rpm	Licensed only for approved usage, see COPYING for details.
+almalinux-release	10.3-15.el10	x86_64	almalinux-release-10.3-15.el10.src.rpm	GPL-2.0-or-later
+almalinux-repos	10.3-15.el10	x86_64	almalinux-release-10.3-15.el10.src.rpm	GPL-2.0-or-later
+alternatives	1.30-2.el10	x86_64	chkconfig-1.30-2.el10.src.rpm	GPL-2.0-only
+amd-gpu-firmware	20261111-26.1.el10_3	noarch	linux-firmware-20261111-26.1.el10_3.src.rpm	Redistributable, no modification permitted
+amd-ucode-firmware	20261111-26.1.el10_3	noarch	linux-firmware-20261111-26.1.el10_3.src.rpm	Redistributable, no modification permitted
+at	3.2.5-14.el10_1	x86_64	at-3.2.5-14.el10_1.src.rpm	GPL-3.0-or-later AND GPL-2.0-or-later AND ISC
+atheros-firmware	20261111-26.1.el10_3	noarch	linux-firmware-20261111-26.1.el10_3.src.rpm	Redistributable, no modification permitted
+attr	2.6.0-2.el10	x86_64	attr-2.6.0-2.el10.src.rpm	GPL-2.0-or-later
+audispd-plugins	4.2.1-3.el10	x86_64	audit-4.2.1-3.el10.src.rpm	GPL-2.0-or-later
+audit	4.2.1-3.el10	x86_64	audit-4.2.1-3.el10.src.rpm	GPL-2.0-or-later AND LGPL-2.0-or-later
+audit-libs	4.2.1-3.el10	x86_64	audit-4.2.1-3.el10.src.rpm	LGPL-2.0-or-later
+audit-rules	4.2.1-3.el10	x86_64	audit-4.2.1-3.el10.src.rpm	GPL-2.0-or-later
+authselect	1.5.3-1.el10	x86_64	authselect-1.5.3-1.el10.src.rpm	GPL-3.0-or-later
+authselect-libs	1.5.3-1.el10	x86_64	authselect-1.5.3-1.el10.src.rpm	GPL-3.0-or-later
+autofs	5.1.9-15.el10	x86_64	autofs-5.1.9-15.el10.src.rpm	GPL-2.0-or-later
+avahi	0.9~rc2-3.el10	x86_64	avahi-0.9~rc2-3.el10.src.rpm	LGPL-2.1-or-later AND LGPL-2.0-or-later AND BSD-2-Clause-Views AND MIT
+avahi-libs	0.9~rc2-3.el10	x86_64	avahi-0.9~rc2-3.el10.src.rpm	LGPL-2.1-or-later AND LGPL-2.0-or-later AND BSD-2-Clause-Views AND MIT
+basesystem	11-22.el10	noarch	basesystem-11-22.el10.src.rpm	LicenseRef-Fedora-Public-Domain
+bash	5.2.26-6.el10	x86_64	bash-5.2.26-6.el10.src.rpm	GPL-3.0-or-later
+bash-completion	2.11-16.el10	noarch	bash-completion-2.11-16.el10.src.rpm	GPL-2.0-or-later
+bc	1.07.1-23.el10	x86_64	bc-1.07.1-23.el10.src.rpm	GPL-3.0-or-later
+binutils	2.41-66.el10_3.alma.1	x86_64	binutils-2.41-66.el10_3.alma.1.src.rpm	GPL-3.0-or-later AND (GPL-3.0-or-later WITH Bison-exception-2.2) AND (LGPL-2.0-or-later WITH GCC-exception-2.0) AND BSD-3-Clause AND GFDL-1.3-or-later AND GPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.0-or-later
+binutils-gold	2.41-66.el10_3.alma.1	x86_64	binutils-2.41-66.el10_3.alma.1.src.rpm	GPL-3.0-or-later AND (GPL-3.0-or-later WITH Bison-exception-2.2) AND (LGPL-2.0-or-later WITH GCC-exception-2.0) AND BSD-3-Clause AND GFDL-1.3-or-later AND GPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.0-or-later
+bluez	5.87+1.git30db66dc971b-1.el10	x86_64	bluez-5.87+1.git30db66dc971b-1.el10.src.rpm	GPL-2.0-or-later
+bluez-libs	5.87+1.git30db66dc971b-1.el10	x86_64	bluez-5.87+1.git30db66dc971b-1.el10.src.rpm	GPL-2.0-or-later
+bolt	0.9.10-1.el10	x86_64	bolt-0.9.10-1.el10.src.rpm	LGPLv2+
+brcmfmac-firmware	20261111-26.1.el10_3	noarch	linux-firmware-20261111-26.1.el10_3.src.rpm	Redistributable, no modification permitted
+btrfs-progs	6.12-3.el10	x86_64	btrfs-progs-6.12-3.el10.src.rpm	GPL-2.0-only
+bzip2	1.0.8-25.el10	x86_64	bzip2-1.0.8-25.el10.src.rpm	BSD-4-Clause
+bzip2-libs	1.0.8-25.el10	x86_64	bzip2-1.0.8-25.el10.src.rpm	BSD-4-Clause
+c-ares	1.34.6-5.el10_3.2	x86_64	c-ares-1.34.6-5.el10_3.2.src.rpm	MIT
+ca-certificates	2026.2.92_v9.0.319-100.3.el10_2	noarch	ca-certificates-2026.2.92_v9.0.319-100.3.el10_2.src.rpm	MIT AND GPL-2.0-or-later
+cachefilesd	0.10.10-20.el10	x86_64	cachefilesd-0.10.10-20.el10.src.rpm	GPL-2.0-or-later
+checkpolicy	3.11-2.el10	x86_64	checkpolicy-3.11-2.el10.src.rpm	GPL-2.0-or-later AND LGPL-2.1-or-later
+chkconfig	1.30-2.el10	x86_64	chkconfig-1.30-2.el10.src.rpm	GPL-2.0-only
+chrony	4.8-2.el10	x86_64	chrony-4.8-2.el10.src.rpm	GPL-2.0-only
+chrpath	0.16-25.el10	x86_64	chrpath-0.16-25.el10.src.rpm	GPL-2.0-or-later
+cifs-utils	7.7-1.el10_2	x86_64	cifs-utils-7.7-1.el10_2.src.rpm	GPL-3.0-only
+cirrus-audio-firmware	20261111-26.1.el10_3	noarch	linux-firmware-20261111-26.1.el10_3.src.rpm	Redistributable, no modification permitted
+cockpit	366.1.1-1.el10_3	x86_64	cockpit-366.1.1-1.el10_3.src.rpm	LGPL-2.1-or-later AND GPL-3.0-or-later AND MIT AND CC-BY-SA-3.0 AND BSD-3-Clause
+cockpit	366.2-1.el10_3	x86_64	cockpit-366.2-1.el10_3.src.rpm	LGPL-2.1-or-later AND GPL-3.0-or-later AND MIT AND CC-BY-SA-3.0 AND BSD-3-Clause
+cockpit-alerts	4.0.27-4.el9	noarch	cockpit-alerts-4.0.27-4.el9.src.rpm	GPL-3.0+
+cockpit-bridge	366.1.1-1.el10_3	noarch	cockpit-366.1.1-1.el10_3.src.rpm	LGPL-2.1-or-later AND GPL-3.0-or-later AND MIT AND CC-BY-SA-3.0 AND BSD-3-Clause
+cockpit-bridge	366.2-1.el10_3	noarch	cockpit-366.2-1.el10_3.src.rpm	LGPL-2.1-or-later AND GPL-3.0-or-later AND MIT AND CC-BY-SA-3.0 AND BSD-3-Clause
+cockpit-doc	366.1.1-1.el10_3	noarch	cockpit-366.1.1-1.el10_3.src.rpm	LGPL-2.1-or-later AND GPL-3.0-or-later AND MIT AND CC-BY-SA-3.0 AND BSD-3-Clause
+cockpit-file-sharing	4.6.4-1.el9	noarch	cockpit-file-sharing-4.6.4-1.el9.src.rpm	GPL-3.0+
+cockpit-system	366.1.1-1.el10_3	noarch	cockpit-366.1.1-1.el10_3.src.rpm	LGPL-2.1-or-later AND GPL-3.0-or-later AND MIT AND CC-BY-SA-3.0 AND BSD-3-Clause
+cockpit-system	366.2-1.el10_3	noarch	cockpit-366.2-1.el10_3.src.rpm	LGPL-2.1-or-later AND GPL-3.0-or-later AND MIT AND CC-BY-SA-3.0 AND BSD-3-Clause
+cockpit-ws	366.1.1-1.el10_3	x86_64	cockpit-366.1.1-1.el10_3.src.rpm	LGPL-2.1-or-later AND GPL-3.0-or-later AND MIT AND CC-BY-SA-3.0 AND BSD-3-Clause
+cockpit-ws	366.2-1.el10_3	x86_64	cockpit-366.2-1.el10_3.src.rpm	LGPL-2.1-or-later AND GPL-3.0-or-later AND MIT AND CC-BY-SA-3.0 AND BSD-3-Clause
+cockpit-ws-selinux	366.1.1-1.el10_3	x86_64	cockpit-366.1.1-1.el10_3.src.rpm	LGPL-2.1-or-later AND GPL-3.0-or-later AND MIT AND CC-BY-SA-3.0 AND BSD-3-Clause
+cockpit-zfs	1.4.1-1.el9	noarch	cockpit-zfs-1.4.1-1.el9.src.rpm	GPL-3.0+
+container-selinux	2.250.0-1.el10	noarch	container-selinux-2.250.0-1.el10.src.rpm	GPL-2.0-only
+coreutils	9.5-14.el10_3	x86_64	coreutils-9.5-14.el10_3.src.rpm	GPL-3.0-or-later AND GFDL-1.3-no-invariants-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later
+coreutils-common	9.5-14.el10_3	x86_64	coreutils-9.5-14.el10_3.src.rpm	GPL-3.0-or-later AND GFDL-1.3-no-invariants-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later
+coreutils-single	9.5-14.el10_3	x86_64	coreutils-9.5-14.el10_3.src.rpm	GPL-3.0-or-later AND GFDL-1.3-no-invariants-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later
+cpio	2.15-3.el10	x86_64	cpio-2.15-3.el10.src.rpm	GPL-3.0-or-later
+cracklib	2.9.11-8.el10	x86_64	cracklib-2.9.11-8.el10.src.rpm	LGPL-2.1-or-later
+cracklib-dicts	2.9.11-8.el10	x86_64	cracklib-2.9.11-8.el10.src.rpm	LGPL-2.1-or-later
+cronie	1.7.0-15.el10	x86_64	cronie-1.7.0-15.el10.src.rpm	GPL-2.0-or-later AND BSD-3-Clause AND BSD-2-Clause AND ISC AND LGPL-2.1-or-later
+cronie-anacron	1.7.0-15.el10	x86_64	cronie-1.7.0-15.el10.src.rpm	GPL-2.0-or-later AND BSD-3-Clause AND BSD-2-Clause AND ISC AND LGPL-2.1-or-later
+crontabs	1.11^20190603git9e74f2d-6.el10	noarch	crontabs-1.11^20190603git9e74f2d-6.el10.src.rpm	GPL-2.0-or-later
+crypto-policies	20260811-1.git4dcd294.el10.alma.1	noarch	crypto-policies-20260811-1.git4dcd294.el10.alma.1.src.rpm	LGPL-2.1-or-later
+crypto-policies-scripts	20260811-1.git4dcd294.el10.alma.1	noarch	crypto-policies-20260811-1.git4dcd294.el10.alma.1.src.rpm	LGPL-2.1-or-later
+cryptsetup	2.8.6-2.el10	x86_64	cryptsetup-2.8.6-2.el10.src.rpm	GPL-2.0-or-later WITH cryptsetup-OpenSSL-exception AND LGPL-2.1-or-later WITH cryptsetup-OpenSSL-exception
+cryptsetup-libs	2.8.6-2.el10	x86_64	cryptsetup-2.8.6-2.el10.src.rpm	GPL-2.0-or-later WITH cryptsetup-OpenSSL-exception AND LGPL-2.1-or-later WITH cryptsetup-OpenSSL-exception
+cups-filesystem	2.4.10-18.el10_2	noarch	cups-2.4.10-18.el10_2.src.rpm	Apache-2.0 WITH LLVM-exception AND BSD-3-Clause AND Zlib AND BSD-2-Clause
+cups-filesystem	2.4.10-21.el10_3	noarch	cups-2.4.10-21.el10_3.src.rpm	Apache-2.0 WITH LLVM-exception AND BSD-3-Clause AND Zlib AND BSD-2-Clause
+cups-libs	2.4.10-18.el10_2	x86_64	cups-2.4.10-18.el10_2.src.rpm	Apache-2.0 WITH LLVM-exception AND BSD-3-Clause AND Zlib AND BSD-2-Clause
+cups-libs	2.4.10-21.el10_3	x86_64	cups-2.4.10-21.el10_3.src.rpm	Apache-2.0 WITH LLVM-exception AND BSD-3-Clause AND Zlib AND BSD-2-Clause
+curl	8.12.1-6.el10	x86_64	curl-8.12.1-6.el10.src.rpm	curl
+curl	8.12.1-9.el10_3	x86_64	curl-8.12.1-9.el10_3.src.rpm	curl
+cyrus-sasl	2.1.28-30.el10_2	x86_64	cyrus-sasl-2.1.28-30.el10_2.src.rpm	BSD-Attribution-HPND-disclaimer
+cyrus-sasl-gssapi	2.1.28-30.el10_2	x86_64	cyrus-sasl-2.1.28-30.el10_2.src.rpm	BSD-Attribution-HPND-disclaimer
+cyrus-sasl-lib	2.1.28-30.el10_2	x86_64	cyrus-sasl-2.1.28-30.el10_2.src.rpm	BSD-Attribution-HPND-disclaimer
+cyrus-sasl-plain	2.1.28-30.el10_2	x86_64	cyrus-sasl-2.1.28-30.el10_2.src.rpm	BSD-Attribution-HPND-disclaimer
+dbus	1.14.10-6.el10	x86_64	dbus-1.14.10-6.el10.src.rpm	(AFL-2.1 OR GPL-2.0-or-later) AND GPL-2.0-or-later
+dbus	1.14.10-6.el10_3.1	x86_64	dbus-1.14.10-6.el10_3.1.src.rpm	(AFL-2.1 OR GPL-2.0-or-later) AND GPL-2.0-or-later
+dbus-broker	36-5.el10_3	x86_64	dbus-broker-36-5.el10_3.src.rpm	Apache-2.0 AND LGPL-2.0-or-later AND LGPL-2.1-or-later AND (Apache-2.0 OR LGPL-2.1-or-later)
+dbus-common	1.14.10-6.el10	noarch	dbus-1.14.10-6.el10.src.rpm	(AFL-2.1 OR GPL-2.0-or-later) AND GPL-2.0-or-later
+dbus-common	1.14.10-6.el10_3.1	noarch	dbus-1.14.10-6.el10_3.1.src.rpm	(AFL-2.1 OR GPL-2.0-or-later) AND GPL-2.0-or-later
+dbus-libs	1.14.10-6.el10	x86_64	dbus-1.14.10-6.el10.src.rpm	(AFL-2.1 OR GPL-2.0-or-later) AND GPL-2.0-or-later
+dbus-libs	1.14.10-6.el10_3.1	x86_64	dbus-1.14.10-6.el10_3.1.src.rpm	(AFL-2.1 OR GPL-2.0-or-later) AND GPL-2.0-or-later
+default-fonts-core-mono	4.1-3.el10	noarch	langpacks-4.1-3.el10.src.rpm	GPL-2.0-or-later
+default-fonts-core-sans	4.1-3.el10	noarch	langpacks-4.1-3.el10.src.rpm	GPL-2.0-or-later
+default-fonts-core-serif	4.1-3.el10	noarch	langpacks-4.1-3.el10.src.rpm	GPL-2.0-or-later
+dejavu-sans-fonts	2.37-25.el10	noarch	dejavu-fonts-2.37-25.el10.src.rpm	Bitstream-Vera AND LicenseRef-Fedora-Public-Domain
+dejavu-sans-mono-fonts	2.37-25.el10	noarch	dejavu-fonts-2.37-25.el10.src.rpm	Bitstream-Vera AND LicenseRef-Fedora-Public-Domain
+dejavu-serif-fonts	2.37-25.el10	noarch	dejavu-fonts-2.37-25.el10.src.rpm	Bitstream-Vera AND LicenseRef-Fedora-Public-Domain
+device-mapper	1.02.215-3.el10	x86_64	lvm2-2.03.41-3.el10.src.rpm	GPL-2.0-only
+device-mapper-event	1.02.215-3.el10	x86_64	lvm2-2.03.41-3.el10.src.rpm	GPL-2.0-only
+device-mapper-event-libs	1.02.215-3.el10	x86_64	lvm2-2.03.41-3.el10.src.rpm	LGPL-2.1-only
+device-mapper-libs	1.02.215-3.el10	x86_64	lvm2-2.03.41-3.el10.src.rpm	LGPL-2.1-only
+device-mapper-multipath	0.9.9-19.el10	x86_64	device-mapper-multipath-0.9.9-19.el10.src.rpm	GPLv2
+device-mapper-multipath-libs	0.9.9-19.el10	x86_64	device-mapper-multipath-0.9.9-19.el10.src.rpm	GPLv2 and LGPLv2+
+device-mapper-persistent-data	1.3.2-1.el10	x86_64	device-mapper-persistent-data-1.3.2-1.el10.src.rpm	GPL-3.0-only AND (0BSD OR MIT OR Apache-2.0) AND Apache-2.0 AND (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND BSD-3-Clause AND MIT AND (MIT OR Apache-2.0) AND (MIT OR Zlib OR Apache-2.0) AND (Unlicense OR MIT) AND (Zlib OR Apache-2.0 OR MIT)
+dhcpcd	10.0.6-13.el10	x86_64	dhcpcd-10.0.6-13.el10.src.rpm	BSD-2-Clause AND ISC AND MIT
+diffutils	3.10-8.el10	x86_64	diffutils-3.10-8.el10.src.rpm	GPL-3.0-or-later
+dmidecode	3.6-5.el10	x86_64	dmidecode-3.6-5.el10.src.rpm	GPL-2.0-or-later
+dnf	4.20.0-28.el10.alma.1	noarch	dnf-4.20.0-28.el10.alma.1.src.rpm	GPL-2.0-or-later AND GPL-1.0-only
+dnf-automatic	4.20.0-28.el10.alma.1	noarch	dnf-4.20.0-28.el10.alma.1.src.rpm	GPL-2.0-or-later AND GPL-1.0-only
+dnf-data	4.20.0-28.el10.alma.1	noarch	dnf-4.20.0-28.el10.alma.1.src.rpm	GPL-2.0-or-later AND GPL-1.0-only
+dnf-plugins-core	4.7.0-12.el10	noarch	dnf-plugins-core-4.7.0-12.el10.src.rpm	GPL-2.0-or-later
+dos2unix	7.5.2-3.el10	x86_64	dos2unix-7.5.2-3.el10.src.rpm	BSD-3-Clause
+dosfstools	4.2-12.el10	x86_64	dosfstools-4.2-12.el10.src.rpm	GPL-3.0-or-later
+dracut	107-11.el10	x86_64	dracut-107-11.el10.src.rpm	GPL-2.0-or-later AND LGPL-2.1-or-later AND GPL-2.0-only
+dracut-config-generic	107-11.el10	x86_64	dracut-107-11.el10.src.rpm	GPL-2.0-or-later AND LGPL-2.1-or-later AND GPL-2.0-only
+dracut-config-rescue	107-11.el10	x86_64	dracut-107-11.el10.src.rpm	GPL-2.0-or-later AND LGPL-2.1-or-later AND GPL-2.0-only
+dracut-network	107-11.el10	x86_64	dracut-107-11.el10.src.rpm	GPL-2.0-or-later AND LGPL-2.1-or-later AND GPL-2.0-only
+dracut-squash	107-11.el10	x86_64	dracut-107-11.el10.src.rpm	GPL-2.0-or-later AND LGPL-2.1-or-later AND GPL-2.0-only
+duktape	2.7.0-10.el10	x86_64	duktape-2.7.0-10.el10.src.rpm	MIT
+e2fsprogs	1.47.1-5.el10	x86_64	e2fsprogs-1.47.1-5.el10.src.rpm	GPL-2.0-only
+e2fsprogs-libs	1.47.1-5.el10	x86_64	e2fsprogs-1.47.1-5.el10.src.rpm	GPL-2.0-only AND LGPL-2.0-only
+ed	1.20-5.el10	x86_64	ed-1.20-5.el10.src.rpm	GPL-2.0-only AND GFDL-1.3-no-invariants-or-later
+efi-filesystem	6-8.el10.alma.2	noarch	efi-rpm-macros-6-8.el10.alma.2.src.rpm	GPL-3.0-or-later
+efibootmgr	18-9.el10	x86_64	efibootmgr-18-9.el10.src.rpm	GPL-2.0-or-later
+efivar-libs	39-3.el10	x86_64	efivar-39-3.el10.src.rpm	LGPL-2.1-only
+elfutils	0.195-1.el10	x86_64	elfutils-0.195-1.el10.src.rpm	GPL-3.0-or-later AND (GPL-2.0-or-later OR LGPL-3.0-or-later) AND GFDL-1.3-no-invariants-or-later
+elfutils-debuginfod-client	0.195-1.el10	x86_64	elfutils-0.195-1.el10.src.rpm	GPL-3.0-or-later AND (GPL-2.0-or-later OR LGPL-3.0-or-later)
+elfutils-default-yama-scope	0.195-1.el10	noarch	elfutils-0.195-1.el10.src.rpm	GPL-2.0-or-later OR LGPL-3.0-or-later
+elfutils-libelf	0.195-1.el10	x86_64	elfutils-0.195-1.el10.src.rpm	GPL-2.0-or-later OR LGPL-3.0-or-later
+elfutils-libs	0.195-1.el10	x86_64	elfutils-0.195-1.el10.src.rpm	GPL-2.0-or-later OR LGPL-3.0-or-later
+emacs-filesystem	29.4-14.el10_2.4	noarch	emacs-29.4-14.el10_2.4.src.rpm	GPL-3.0-or-later AND CC0-1.0
+emacs-filesystem	29.4-19.el10_3	noarch	emacs-29.4-19.el10_3.src.rpm	GPL-3.0-or-later AND CC0-1.0
+environment-modules	5.6.1-3.el10_3	x86_64	environment-modules-5.6.1-3.el10_3.src.rpm	GPL-2.0-or-later
+epel-release	10-9.el10_3	noarch	epel-release-10-9.el10_3.src.rpm	GPL-2.0-only
+erofs-utils	1.8.10-1.el10	x86_64	erofs-utils-1.8.10-1.el10.src.rpm	GPL-2.0-only AND GPL-2.0-or-later AND (GPL-2.0-only OR Apache-2.0) AND (GPL-2.0-or-later OR Apache-2.0) AND (GPL-2.0-only OR BSD-2-Clause) AND (GPL-2.0-or-later OR BSD-2-Clause) AND Unlicense
+ethtool	6.19-1.el10	x86_64	ethtool-6.19-1.el10.src.rpm	GPL-2.0-only AND GPL-2.0-or-later
+expat	2.7.3-2.el10_3.11	x86_64	expat-2.7.3-2.el10_3.11.src.rpm	MIT
+expat	2.7.3-2.el10_3.4	x86_64	expat-2.7.3-2.el10_3.4.src.rpm	MIT
+fapolicyd	2.0.1-1.el10	x86_64	fapolicyd-2.0.1-1.el10.src.rpm	GPL-3.0-or-later
+fcoe-utils	1.0.34-11.gitb233050.el10	x86_64	fcoe-utils-1.0.34-11.gitb233050.el10.src.rpm	GPL-2.0-only
+file	5.45-12.el10	x86_64	file-5.45-12.el10.src.rpm	BSD-2-Clause-Darwin AND BSD-2-Clause
+file-libs	5.45-12.el10	x86_64	file-5.45-12.el10.src.rpm	BSD-2-Clause-Darwin AND BSD-2-Clause
+filesystem	3.18-17.el10	x86_64	filesystem-3.18-17.el10.src.rpm	LicenseRef-Fedora-Public-Domain
+findutils	4.10.0-5.el10	x86_64	findutils-4.10.0-5.el10.src.rpm	GPL-3.0-or-later
+firewalld	2.4.3-4.el10_2	noarch	firewalld-2.4.3-4.el10_2.src.rpm	GPL-2.0-or-later
+firewalld-filesystem	2.4.3-4.el10_2	noarch	firewalld-2.4.3-4.el10_2.src.rpm	GPL-2.0-or-later
+fonts-filesystem	2.0.5-18.el10	noarch	fonts-rpm-macros-2.0.5-18.el10.src.rpm	MIT
+freetype	2.13.2-8.el10	x86_64	freetype-2.13.2-8.el10.src.rpm	(FTL OR GPL-2.0-or-later) AND BSD-3-Clause AND MIT AND MIT-Modern-Variant AND LicenseRef-Fedora-Public-Domain AND Zlib
+fuse	2.9.9-25.el10	x86_64	fuse-2.9.9-25.el10.src.rpm	GPL-1.0-or-later
+fuse-common	3.16.2-5.el10	x86_64	fuse3-3.16.2-5.el10.src.rpm	GPL-1.0-or-later
+fuse-libs	2.9.9-25.el10	x86_64	fuse-2.9.9-25.el10.src.rpm	LGPL-2.1-or-later
+fuse3-libs	3.16.2-5.el10	x86_64	fuse3-3.16.2-5.el10.src.rpm	LGPL-2.1-or-later
+fwupd	2.1.6-1.el10	x86_64	fwupd-2.1.6-1.el10.src.rpm	LGPL-2.1-or-later
+gawk	5.3.0-7.el10	x86_64	gawk-5.3.0-7.el10.src.rpm	GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-3-Clause
+gawk-all-langpacks	5.3.0-7.el10	x86_64	gawk-5.3.0-7.el10.src.rpm	GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-3-Clause
+gdbm	1.23-12.el10_0	x86_64	gdbm-1.23-12.el10_0.src.rpm	GPL-3.0-or-later
+gdbm-libs	1.23-12.el10_0	x86_64	gdbm-1.23-12.el10_0.src.rpm	GPL-3.0-or-later
+gettext-envsubst	0.22.5-6.el10	x86_64	gettext-0.22.5-6.el10.src.rpm	GPL-3.0-or-later AND LGPL-2.0-or-later AND GFDL-1.2-or-later
+gettext-libs	0.22.5-6.el10	x86_64	gettext-0.22.5-6.el10.src.rpm	LGPL-2.0-or-later AND GPL-3.0-or-later
+gettext-runtime	0.22.5-6.el10	x86_64	gettext-0.22.5-6.el10.src.rpm	GPL-3.0-or-later AND LGPL-2.0-or-later
+glib-networking	2.80.0-3.el10	x86_64	glib-networking-2.80.0-3.el10.src.rpm	LGPL-2.1-or-later WITH cryptsetup-OpenSSL-exception
+glib2	2.80.4-22.el10_3.23	x86_64	glib2-2.80.4-22.el10_3.23.src.rpm	LGPL-2.1-or-later
+glib2	2.80.4-22.el10_3.24	x86_64	glib2-2.80.4-22.el10_3.24.src.rpm	LGPL-2.1-or-later
+glibc	2.39-147.el10_3.3.alma.1	x86_64	glibc-2.39-147.el10_3.3.alma.1.src.rpm	LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.1-only AND LGPL-2.0-or-later AND Unicode-DFS-2015 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception
+glibc	2.39-147.el10_3.alma.1	x86_64	glibc-2.39-147.el10_3.alma.1.src.rpm	LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.1-only AND LGPL-2.0-or-later AND Unicode-DFS-2015 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception
+glibc-all-langpacks	2.39-147.el10_3.alma.1	x86_64	glibc-2.39-147.el10_3.alma.1.src.rpm	LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.1-only AND LGPL-2.0-or-later AND Unicode-DFS-2015 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception
+glibc-common	2.39-147.el10_3.3.alma.1	x86_64	glibc-2.39-147.el10_3.3.alma.1.src.rpm	LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.1-only AND LGPL-2.0-or-later AND Unicode-DFS-2015 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception
+glibc-common	2.39-147.el10_3.alma.1	x86_64	glibc-2.39-147.el10_3.alma.1.src.rpm	LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.1-only AND LGPL-2.0-or-later AND Unicode-DFS-2015 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception
+glibc-gconv-extra	2.39-147.el10_3.3.alma.1	x86_64	glibc-2.39-147.el10_3.3.alma.1.src.rpm	LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.1-only AND LGPL-2.0-or-later AND Unicode-DFS-2015 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception
+glibc-gconv-extra	2.39-147.el10_3.alma.1	x86_64	glibc-2.39-147.el10_3.alma.1.src.rpm	LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.1-only AND LGPL-2.0-or-later AND Unicode-DFS-2015 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception
+glibc-langpack-en	2.39-147.el10_3.3.alma.1	x86_64	glibc-2.39-147.el10_3.3.alma.1.src.rpm	LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.1-only AND LGPL-2.0-or-later AND Unicode-DFS-2015 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception
+glibc-minimal-langpack	2.39-147.el10_3.3.alma.1	x86_64	glibc-2.39-147.el10_3.3.alma.1.src.rpm	LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.1-only AND LGPL-2.0-or-later AND Unicode-DFS-2015 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception
+glibc-minimal-langpack	2.39-147.el10_3.alma.1	x86_64	glibc-2.39-147.el10_3.alma.1.src.rpm	LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.1-only AND LGPL-2.0-or-later AND Unicode-DFS-2015 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception
+gmp	6.2.1-12.el10	x86_64	gmp-6.2.1-12.el10.src.rpm	(LGPL-3.0-or-later OR GPL-2.0-or-later OR (LGPL-3.0-or-later AND GPL-2.0-or-later)) AND GFDL-1.3-invariants-or-later
+gnupg2	2.4.5-5.el10	x86_64	gnupg2-2.4.5-5.el10.src.rpm	CC0-1.0 AND GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later AND (BSD-3-Clause OR LGPL-3.0-or-later OR GPL-2.0-or-later) AND CC-BY-4.0 AND MIT
+gnutls	3.8.10-5.el10_2	x86_64	gnutls-3.8.10-5.el10_2.src.rpm	GPL-3.0-or-later AND LGPL-2.1-or-later
+gnutls-dane	3.8.10-5.el10_2	x86_64	gnutls-3.8.10-5.el10_2.src.rpm	GPL-3.0-or-later AND LGPL-2.1-or-later
+gnutls-utils	3.8.10-5.el10_2	x86_64	gnutls-3.8.10-5.el10_2.src.rpm	GPL-3.0-or-later
+gobject-introspection	1.79.1-7.el10	x86_64	gobject-introspection-1.79.1-7.el10.src.rpm	GPL-2.0-or-later AND LGPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-2-Clause
+google-noto-fonts-common	20240401-5.el10	noarch	google-noto-fonts-20240401-5.el10.src.rpm	OFL-1.1
+google-noto-sans-mono-vf-fonts	20240401-5.el10	noarch	google-noto-fonts-20240401-5.el10.src.rpm	OFL-1.1
+google-noto-sans-vf-fonts	20240401-5.el10	noarch	google-noto-fonts-20240401-5.el10.src.rpm	OFL-1.1
+google-noto-serif-vf-fonts	20240401-5.el10	noarch	google-noto-fonts-20240401-5.el10.src.rpm	OFL-1.1
+gpgme	1.23.2-6.el10.alma.1	x86_64	gpgme-1.23.2-6.el10.alma.1.src.rpm	LGPL-2.1-or-later AND MIT
+graphite2	1.3.14-17.el10	x86_64	graphite2-1.3.14-17.el10.src.rpm	LGPL-2.1-or-later OR MPL-2.0 OR GPL-2.0-or-later
+grep	3.11-10.el10	x86_64	grep-3.11-10.el10.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later AND LGPL-2.1-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND GFDL-1.3-no-invariants-or-later
+groff-base	1.23.0-10.el10	x86_64	groff-1.23.0-10.el10.src.rpm	GPL-3.0-or-later AND GFDL-1.3-or-later AND BSD-4-Clause-UC AND MIT AND X11 AND LicenseRef-Fedora-Public-Domain
+grub2-common	2.12-56.el10.alma.1	noarch	grub2-2.12-56.el10.alma.1.src.rpm	GPL-3.0-or-later
+grub2-common	2.12-56.el10_3.1.alma.1	noarch	grub2-2.12-56.el10_3.1.alma.1.src.rpm	GPL-3.0-or-later
+grub2-efi-x64	2.12-56.el10.alma.1	x86_64	grub2-2.12-56.el10.alma.1.src.rpm	GPL-3.0-or-later
+grub2-efi-x64	2.12-56.el10_3.1.alma.1	x86_64	grub2-2.12-56.el10_3.1.alma.1.src.rpm	GPL-3.0-or-later
+grub2-efi-x64-cdboot	2.12-56.el10.alma.1	x86_64	grub2-2.12-56.el10.alma.1.src.rpm	GPL-3.0-or-later
+grub2-efi-x64-modules	2.12-56.el10.alma.1	noarch	grub2-2.12-56.el10.alma.1.src.rpm	GPL-3.0-or-later
+grub2-efi-x64-modules	2.12-56.el10_3.1.alma.1	noarch	grub2-2.12-56.el10_3.1.alma.1.src.rpm	GPL-3.0-or-later
+grub2-pc	2.12-56.el10.alma.1	x86_64	grub2-2.12-56.el10.alma.1.src.rpm	GPL-3.0-or-later
+grub2-pc	2.12-56.el10_3.1.alma.1	x86_64	grub2-2.12-56.el10_3.1.alma.1.src.rpm	GPL-3.0-or-later
+grub2-pc-modules	2.12-56.el10.alma.1	noarch	grub2-2.12-56.el10.alma.1.src.rpm	GPL-3.0-or-later
+grub2-pc-modules	2.12-56.el10_3.1.alma.1	noarch	grub2-2.12-56.el10_3.1.alma.1.src.rpm	GPL-3.0-or-later
+grub2-tools	2.12-56.el10.alma.1	x86_64	grub2-2.12-56.el10.alma.1.src.rpm	GPL-3.0-or-later
+grub2-tools	2.12-56.el10_3.1.alma.1	x86_64	grub2-2.12-56.el10_3.1.alma.1.src.rpm	GPL-3.0-or-later
+grub2-tools-efi	2.12-56.el10.alma.1	x86_64	grub2-2.12-56.el10.alma.1.src.rpm	GPL-3.0-or-later
+grub2-tools-efi	2.12-56.el10_3.1.alma.1	x86_64	grub2-2.12-56.el10_3.1.alma.1.src.rpm	GPL-3.0-or-later
+grub2-tools-extra	2.12-56.el10.alma.1	x86_64	grub2-2.12-56.el10.alma.1.src.rpm	GPL-3.0-or-later
+grub2-tools-extra	2.12-56.el10_3.1.alma.1	x86_64	grub2-2.12-56.el10_3.1.alma.1.src.rpm	GPL-3.0-or-later
+grub2-tools-minimal	2.12-56.el10.alma.1	x86_64	grub2-2.12-56.el10.alma.1.src.rpm	GPL-3.0-or-later
+grub2-tools-minimal	2.12-56.el10_3.1.alma.1	x86_64	grub2-2.12-56.el10_3.1.alma.1.src.rpm	GPL-3.0-or-later
+grubby	8.40-83.el10.alma.1	x86_64	grubby-8.40-83.el10.alma.1.src.rpm	GPL-2.0-or-later
+gsettings-desktop-schemas	47.1-4.el10	x86_64	gsettings-desktop-schemas-47.1-4.el10.src.rpm	LGPL-2.1-or-later
+gssproxy	0.9.2-10.el10	x86_64	gssproxy-0.9.2-10.el10.src.rpm	MIT
+gzip	1.13-4.el10_2	x86_64	gzip-1.13-4.el10_2.src.rpm	GPL-3.0-or-later AND GFDL-1.3-only
+harfbuzz	8.4.0-6.el10	x86_64	harfbuzz-8.4.0-6.el10.src.rpm	MIT-Modern-Variant
+hdparm	9.65-6.el10	x86_64	hdparm-9.65-6.el10.src.rpm	hdparm
+hostname	3.23-14.el10	x86_64	hostname-3.23-14.el10.src.rpm	GPL-2.0-or-later
+hwdata	0.379-10.10.el10	noarch	hwdata-0.379-10.10.el10.src.rpm	GPL-2.0-or-later
+hwloc	2.11.1-4.el10	x86_64	hwloc-2.11.1-4.el10.src.rpm	BSD-2-Clause
+hwloc-libs	2.11.1-4.el10	x86_64	hwloc-2.11.1-4.el10.src.rpm	BSD-2-Clause
+ibacm	61.0-2.el10_2	x86_64	rdma-core-61.0-2.el10_2.src.rpm	GPLv2 or BSD
+ima-evm-utils	1.6.2-6.el10	x86_64	ima-evm-utils-1.6.2-6.el10.src.rpm	GPLv2
+info	7.1-6.el10	x86_64	texinfo-7.1-6.el10.src.rpm	GPL-3.0-or-later
+inih	58-3.el10	x86_64	inih-58-3.el10.src.rpm	BSD-3-Clause
+initscripts	10.26-2.el10	x86_64	initscripts-10.26-2.el10.src.rpm	GPL-2.0-only
+initscripts-rename-device	10.26-2.el10	x86_64	initscripts-10.26-2.el10.src.rpm	GPL-2.0-only
+initscripts-service	10.26-2.el10	noarch	initscripts-10.26-2.el10.src.rpm	GPL-2.0-only
+intel-audio-firmware	20261111-26.1.el10_3	noarch	linux-firmware-20261111-26.1.el10_3.src.rpm	Redistributable, no modification permitted
+intel-cmt-cat	26.03-2.el10	x86_64	intel-cmt-cat-26.03-2.el10.src.rpm	BSD-3-Clause
+intel-gpu-firmware	20261111-26.1.el10_3	noarch	linux-firmware-20261111-26.1.el10_3.src.rpm	Redistributable, no modification permitted
+iotop-c	1.26-4.el10	x86_64	iotop-c-1.26-4.el10.src.rpm	GPL-2.0-or-later
+ipcalc	1.0.3-12.el10	x86_64	ipcalc-1.0.3-12.el10.src.rpm	GPL-2.0-or-later
+iproute	7.0.0-2.el10	x86_64	iproute-7.0.0-2.el10.src.rpm	GPL-2.0-or-later AND NIST-PD
+iproute-tc	7.0.0-2.el10	x86_64	iproute-7.0.0-2.el10.src.rpm	GPL-2.0-or-later
+ipset	7.22-13.el10_2	x86_64	ipset-7.22-13.el10_2.src.rpm	GPL-2.0-only
+ipset-libs	7.22-13.el10_2	x86_64	ipset-7.22-13.el10_2.src.rpm	GPL-2.0-only
+iptables-libs	1.8.11-16.el10_2	x86_64	iptables-1.8.11-16.el10_2.src.rpm	GPL-2.0-only AND Artistic-2.0 AND ISC
+iptables-nft	1.8.11-16.el10_2	x86_64	iptables-1.8.11-16.el10_2.src.rpm	GPL-2.0-only AND Artistic-2.0 AND ISC
+iptraf-ng	1.2.2-2.el10	x86_64	iptraf-ng-1.2.2-2.el10.src.rpm	GPL-2.0-or-later
+iputils	20240905-5.el10	x86_64	iputils-20240905-5.el10.src.rpm	BSD-4-Clause-UC AND GPL-2.0-or-later
+irqbalance	1.9.4-6.el10	x86_64	irqbalance-1.9.4-6.el10.src.rpm	GPL-2.0-only
+iscsi-initiator-utils	6.2.1.11-4.git4b3e853.el10	x86_64	iscsi-initiator-utils-6.2.1.11-4.git4b3e853.el10.src.rpm	GPL-2.0-or-later
+iscsi-initiator-utils-iscsiuio	6.2.1.11-4.git4b3e853.el10	x86_64	iscsi-initiator-utils-6.2.1.11-4.git4b3e853.el10.src.rpm	BSD-4-Clause
+isns-utils	0.103-2.el10	x86_64	isns-utils-0.103-2.el10.src.rpm	LGPL-2.1-or-later
+isns-utils-libs	0.103-2.el10	x86_64	isns-utils-0.103-2.el10.src.rpm	LGPL-2.1-or-later
+iw	6.17-1.el10	x86_64	iw-6.17-1.el10.src.rpm	ISC
+iwlwifi-dvm-firmware	20261026-23.5.el10_2	noarch	linux-firmware-20261026-23.5.el10_2.src.rpm	Redistributable, no modification permitted
+iwlwifi-mvm-firmware	20261026-23.5.el10_2	noarch	linux-firmware-20261026-23.5.el10_2.src.rpm	Redistributable, no modification permitted
+iwpmd	61.0-2.el10_2	x86_64	rdma-core-61.0-2.el10_2.src.rpm	GPLv2 or BSD
+jansson	2.14-3.el10	x86_64	jansson-2.14-3.el10.src.rpm	MIT AND LicenseRef-Fedora-Public-Domain
+jitterentropy	3.7.0-1.el10.alma.1	x86_64	jitterentropy-3.7.0-1.el10.alma.1.src.rpm	BSD-3-Clause OR GPL-2.0-only
+jq	1.7.1-13.el10_3	x86_64	jq-1.7.1-13.el10_3.src.rpm	MIT and ASL 2.0 and CC-BY and GPLv3
+json-c	0.18-3.el10	x86_64	json-c-0.18-3.el10.src.rpm	MIT
+json-glib	1.8.0-5.el10	x86_64	json-glib-1.8.0-5.el10.src.rpm	LGPL-2.1-or-later
+json-glib	1.8.0-6.el10_3	x86_64	json-glib-1.8.0-6.el10_3.src.rpm	LGPL-2.1-or-later
+kbd	2.6.4-8.el10_2	x86_64	kbd-2.6.4-8.el10_2.src.rpm	GPL-2.0-or-later
+kbd-legacy	2.6.4-8.el10_2	noarch	kbd-2.6.4-8.el10_2.src.rpm	GPL-2.0-or-later
+kbd-misc	2.6.4-8.el10_2	noarch	kbd-2.6.4-8.el10_2.src.rpm	GPL-2.0-or-later
+kdump-utils	1.0.61-1.el10	x86_64	kdump-utils-1.0.61-1.el10.src.rpm	GPL-2.0-only
+kea	3.0.3-1.el10_2	x86_64	kea-3.0.3-1.el10_2.src.rpm	MPL-2.0 AND BSL-1.0
+kea-libs	3.0.3-1.el10_2	x86_64	kea-3.0.3-1.el10_2.src.rpm	MPL-2.0 AND BSL-1.0
+kernel	6.12.0-264.16.1.el10_3	x86_64	kernel-6.12.0-264.16.1.el10_3.src.rpm	((GPL-2.0-only WITH Linux-syscall-note) OR BSD-2-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR CDDL-1.0) AND ((GPL-2.0-only WITH Linux-syscall-note) OR Linux-OpenIB) AND ((GPL-2.0-only WITH Linux-syscall-note) OR MIT) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR MIT) AND 0BSD AND BSD-2-Clause AND (BSD-2-Clause OR Apache-2.0) AND BSD-3-Clause AND BSD-3-Clause-Clear AND CC0-1.0 AND GFDL-1.1-no-invariants-or-later AND GPL-1.0-or-later AND (GPL-1.0-or-later OR BSD-3-Clause) AND (GPL-1.0-or-later WITH Linux-syscall-note) AND GPL-2.0-only AND (GPL-2.0-only OR Apache-2.0) AND (GPL-2.0-only OR BSD-2-Clause) AND (GPL-2.0-only OR BSD-3-Clause) AND (GPL-2.0-only OR CDDL-1.0) AND (GPL-2.0-only OR GFDL-1.1-no-invariants-or-later) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-only) AND (GPL-2.0-only WITH Linux-syscall-note) AND GPL-2.0-or-later AND (GPL-2.0-or-later OR BSD-2-Clause) AND (GPL-2.0-or-later OR BSD-3-Clause) AND (GPL-2.0-or-later OR CC-BY-4.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH Linux-syscall-note) AND ISC AND LGPL-2.0-or-later AND (LGPL-2.0-or-later OR BSD-2-Clause) AND (LGPL-2.0-or-later WITH Linux-syscall-note) AND LGPL-2.1-only AND (LGPL-2.1-only OR BSD-2-Clause) AND (LGPL-2.1-only WITH Linux-syscall-note) AND LGPL-2.1-or-later AND (LGPL-2.1-or-later WITH Linux-syscall-note) AND (Linux-OpenIB OR GPL-2.0-only) AND (Linux-OpenIB OR GPL-2.0-only OR BSD-2-Clause) AND Linux-man-pages-copyleft AND MIT AND (MIT OR Apache-2.0) AND (MIT OR GPL-2.0-only) AND (MIT OR GPL-2.0-or-later) AND (MIT OR LGPL-2.1-only) AND (MPL-1.1 OR GPL-2.0-only) AND (X11 OR GPL-2.0-only) AND (X11 OR GPL-2.0-or-later) AND Zlib AND (copyleft-next-0.3.1 OR GPL-2.0-or-later)
+kernel	6.12.0-264.24.1.el10_3	x86_64	kernel-6.12.0-264.24.1.el10_3.src.rpm	((GPL-2.0-only WITH Linux-syscall-note) OR BSD-2-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR CDDL-1.0) AND ((GPL-2.0-only WITH Linux-syscall-note) OR Linux-OpenIB) AND ((GPL-2.0-only WITH Linux-syscall-note) OR MIT) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR MIT) AND 0BSD AND BSD-2-Clause AND (BSD-2-Clause OR Apache-2.0) AND BSD-3-Clause AND BSD-3-Clause-Clear AND CC0-1.0 AND GFDL-1.1-no-invariants-or-later AND GPL-1.0-or-later AND (GPL-1.0-or-later OR BSD-3-Clause) AND (GPL-1.0-or-later WITH Linux-syscall-note) AND GPL-2.0-only AND (GPL-2.0-only OR Apache-2.0) AND (GPL-2.0-only OR BSD-2-Clause) AND (GPL-2.0-only OR BSD-3-Clause) AND (GPL-2.0-only OR CDDL-1.0) AND (GPL-2.0-only OR GFDL-1.1-no-invariants-or-later) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-only) AND (GPL-2.0-only WITH Linux-syscall-note) AND GPL-2.0-or-later AND (GPL-2.0-or-later OR BSD-2-Clause) AND (GPL-2.0-or-later OR BSD-3-Clause) AND (GPL-2.0-or-later OR CC-BY-4.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH Linux-syscall-note) AND ISC AND LGPL-2.0-or-later AND (LGPL-2.0-or-later OR BSD-2-Clause) AND (LGPL-2.0-or-later WITH Linux-syscall-note) AND LGPL-2.1-only AND (LGPL-2.1-only OR BSD-2-Clause) AND (LGPL-2.1-only WITH Linux-syscall-note) AND LGPL-2.1-or-later AND (LGPL-2.1-or-later WITH Linux-syscall-note) AND (Linux-OpenIB OR GPL-2.0-only) AND (Linux-OpenIB OR GPL-2.0-only OR BSD-2-Clause) AND Linux-man-pages-copyleft AND MIT AND (MIT OR Apache-2.0) AND (MIT OR GPL-2.0-only) AND (MIT OR GPL-2.0-or-later) AND (MIT OR LGPL-2.1-only) AND (MPL-1.1 OR GPL-2.0-only) AND (X11 OR GPL-2.0-only) AND (X11 OR GPL-2.0-or-later) AND Zlib AND (copyleft-next-0.3.1 OR GPL-2.0-or-later)
+kernel-core	6.12.0-264.16.1.el10_3	x86_64	kernel-6.12.0-264.16.1.el10_3.src.rpm	((GPL-2.0-only WITH Linux-syscall-note) OR BSD-2-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR CDDL-1.0) AND ((GPL-2.0-only WITH Linux-syscall-note) OR Linux-OpenIB) AND ((GPL-2.0-only WITH Linux-syscall-note) OR MIT) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR MIT) AND 0BSD AND BSD-2-Clause AND (BSD-2-Clause OR Apache-2.0) AND BSD-3-Clause AND BSD-3-Clause-Clear AND CC0-1.0 AND GFDL-1.1-no-invariants-or-later AND GPL-1.0-or-later AND (GPL-1.0-or-later OR BSD-3-Clause) AND (GPL-1.0-or-later WITH Linux-syscall-note) AND GPL-2.0-only AND (GPL-2.0-only OR Apache-2.0) AND (GPL-2.0-only OR BSD-2-Clause) AND (GPL-2.0-only OR BSD-3-Clause) AND (GPL-2.0-only OR CDDL-1.0) AND (GPL-2.0-only OR GFDL-1.1-no-invariants-or-later) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-only) AND (GPL-2.0-only WITH Linux-syscall-note) AND GPL-2.0-or-later AND (GPL-2.0-or-later OR BSD-2-Clause) AND (GPL-2.0-or-later OR BSD-3-Clause) AND (GPL-2.0-or-later OR CC-BY-4.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH Linux-syscall-note) AND ISC AND LGPL-2.0-or-later AND (LGPL-2.0-or-later OR BSD-2-Clause) AND (LGPL-2.0-or-later WITH Linux-syscall-note) AND LGPL-2.1-only AND (LGPL-2.1-only OR BSD-2-Clause) AND (LGPL-2.1-only WITH Linux-syscall-note) AND LGPL-2.1-or-later AND (LGPL-2.1-or-later WITH Linux-syscall-note) AND (Linux-OpenIB OR GPL-2.0-only) AND (Linux-OpenIB OR GPL-2.0-only OR BSD-2-Clause) AND Linux-man-pages-copyleft AND MIT AND (MIT OR Apache-2.0) AND (MIT OR GPL-2.0-only) AND (MIT OR GPL-2.0-or-later) AND (MIT OR LGPL-2.1-only) AND (MPL-1.1 OR GPL-2.0-only) AND (X11 OR GPL-2.0-only) AND (X11 OR GPL-2.0-or-later) AND Zlib AND (copyleft-next-0.3.1 OR GPL-2.0-or-later)
+kernel-core	6.12.0-264.24.1.el10_3	x86_64	kernel-6.12.0-264.24.1.el10_3.src.rpm	((GPL-2.0-only WITH Linux-syscall-note) OR BSD-2-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR CDDL-1.0) AND ((GPL-2.0-only WITH Linux-syscall-note) OR Linux-OpenIB) AND ((GPL-2.0-only WITH Linux-syscall-note) OR MIT) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR MIT) AND 0BSD AND BSD-2-Clause AND (BSD-2-Clause OR Apache-2.0) AND BSD-3-Clause AND BSD-3-Clause-Clear AND CC0-1.0 AND GFDL-1.1-no-invariants-or-later AND GPL-1.0-or-later AND (GPL-1.0-or-later OR BSD-3-Clause) AND (GPL-1.0-or-later WITH Linux-syscall-note) AND GPL-2.0-only AND (GPL-2.0-only OR Apache-2.0) AND (GPL-2.0-only OR BSD-2-Clause) AND (GPL-2.0-only OR BSD-3-Clause) AND (GPL-2.0-only OR CDDL-1.0) AND (GPL-2.0-only OR GFDL-1.1-no-invariants-or-later) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-only) AND (GPL-2.0-only WITH Linux-syscall-note) AND GPL-2.0-or-later AND (GPL-2.0-or-later OR BSD-2-Clause) AND (GPL-2.0-or-later OR BSD-3-Clause) AND (GPL-2.0-or-later OR CC-BY-4.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH Linux-syscall-note) AND ISC AND LGPL-2.0-or-later AND (LGPL-2.0-or-later OR BSD-2-Clause) AND (LGPL-2.0-or-later WITH Linux-syscall-note) AND LGPL-2.1-only AND (LGPL-2.1-only OR BSD-2-Clause) AND (LGPL-2.1-only WITH Linux-syscall-note) AND LGPL-2.1-or-later AND (LGPL-2.1-or-later WITH Linux-syscall-note) AND (Linux-OpenIB OR GPL-2.0-only) AND (Linux-OpenIB OR GPL-2.0-only OR BSD-2-Clause) AND Linux-man-pages-copyleft AND MIT AND (MIT OR Apache-2.0) AND (MIT OR GPL-2.0-only) AND (MIT OR GPL-2.0-or-later) AND (MIT OR LGPL-2.1-only) AND (MPL-1.1 OR GPL-2.0-only) AND (X11 OR GPL-2.0-only) AND (X11 OR GPL-2.0-or-later) AND Zlib AND (copyleft-next-0.3.1 OR GPL-2.0-or-later)
+kernel-modules	6.12.0-264.16.1.el10_3	x86_64	kernel-6.12.0-264.16.1.el10_3.src.rpm	((GPL-2.0-only WITH Linux-syscall-note) OR BSD-2-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR CDDL-1.0) AND ((GPL-2.0-only WITH Linux-syscall-note) OR Linux-OpenIB) AND ((GPL-2.0-only WITH Linux-syscall-note) OR MIT) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR MIT) AND 0BSD AND BSD-2-Clause AND (BSD-2-Clause OR Apache-2.0) AND BSD-3-Clause AND BSD-3-Clause-Clear AND CC0-1.0 AND GFDL-1.1-no-invariants-or-later AND GPL-1.0-or-later AND (GPL-1.0-or-later OR BSD-3-Clause) AND (GPL-1.0-or-later WITH Linux-syscall-note) AND GPL-2.0-only AND (GPL-2.0-only OR Apache-2.0) AND (GPL-2.0-only OR BSD-2-Clause) AND (GPL-2.0-only OR BSD-3-Clause) AND (GPL-2.0-only OR CDDL-1.0) AND (GPL-2.0-only OR GFDL-1.1-no-invariants-or-later) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-only) AND (GPL-2.0-only WITH Linux-syscall-note) AND GPL-2.0-or-later AND (GPL-2.0-or-later OR BSD-2-Clause) AND (GPL-2.0-or-later OR BSD-3-Clause) AND (GPL-2.0-or-later OR CC-BY-4.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH Linux-syscall-note) AND ISC AND LGPL-2.0-or-later AND (LGPL-2.0-or-later OR BSD-2-Clause) AND (LGPL-2.0-or-later WITH Linux-syscall-note) AND LGPL-2.1-only AND (LGPL-2.1-only OR BSD-2-Clause) AND (LGPL-2.1-only WITH Linux-syscall-note) AND LGPL-2.1-or-later AND (LGPL-2.1-or-later WITH Linux-syscall-note) AND (Linux-OpenIB OR GPL-2.0-only) AND (Linux-OpenIB OR GPL-2.0-only OR BSD-2-Clause) AND Linux-man-pages-copyleft AND MIT AND (MIT OR Apache-2.0) AND (MIT OR GPL-2.0-only) AND (MIT OR GPL-2.0-or-later) AND (MIT OR LGPL-2.1-only) AND (MPL-1.1 OR GPL-2.0-only) AND (X11 OR GPL-2.0-only) AND (X11 OR GPL-2.0-or-later) AND Zlib AND (copyleft-next-0.3.1 OR GPL-2.0-or-later)
+kernel-modules	6.12.0-264.24.1.el10_3	x86_64	kernel-6.12.0-264.24.1.el10_3.src.rpm	((GPL-2.0-only WITH Linux-syscall-note) OR BSD-2-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR CDDL-1.0) AND ((GPL-2.0-only WITH Linux-syscall-note) OR Linux-OpenIB) AND ((GPL-2.0-only WITH Linux-syscall-note) OR MIT) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR MIT) AND 0BSD AND BSD-2-Clause AND (BSD-2-Clause OR Apache-2.0) AND BSD-3-Clause AND BSD-3-Clause-Clear AND CC0-1.0 AND GFDL-1.1-no-invariants-or-later AND GPL-1.0-or-later AND (GPL-1.0-or-later OR BSD-3-Clause) AND (GPL-1.0-or-later WITH Linux-syscall-note) AND GPL-2.0-only AND (GPL-2.0-only OR Apache-2.0) AND (GPL-2.0-only OR BSD-2-Clause) AND (GPL-2.0-only OR BSD-3-Clause) AND (GPL-2.0-only OR CDDL-1.0) AND (GPL-2.0-only OR GFDL-1.1-no-invariants-or-later) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-only) AND (GPL-2.0-only WITH Linux-syscall-note) AND GPL-2.0-or-later AND (GPL-2.0-or-later OR BSD-2-Clause) AND (GPL-2.0-or-later OR BSD-3-Clause) AND (GPL-2.0-or-later OR CC-BY-4.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH Linux-syscall-note) AND ISC AND LGPL-2.0-or-later AND (LGPL-2.0-or-later OR BSD-2-Clause) AND (LGPL-2.0-or-later WITH Linux-syscall-note) AND LGPL-2.1-only AND (LGPL-2.1-only OR BSD-2-Clause) AND (LGPL-2.1-only WITH Linux-syscall-note) AND LGPL-2.1-or-later AND (LGPL-2.1-or-later WITH Linux-syscall-note) AND (Linux-OpenIB OR GPL-2.0-only) AND (Linux-OpenIB OR GPL-2.0-only OR BSD-2-Clause) AND Linux-man-pages-copyleft AND MIT AND (MIT OR Apache-2.0) AND (MIT OR GPL-2.0-only) AND (MIT OR GPL-2.0-or-later) AND (MIT OR LGPL-2.1-only) AND (MPL-1.1 OR GPL-2.0-only) AND (X11 OR GPL-2.0-only) AND (X11 OR GPL-2.0-or-later) AND Zlib AND (copyleft-next-0.3.1 OR GPL-2.0-or-later)
+kernel-modules-core	6.12.0-264.16.1.el10_3	x86_64	kernel-6.12.0-264.16.1.el10_3.src.rpm	((GPL-2.0-only WITH Linux-syscall-note) OR BSD-2-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR CDDL-1.0) AND ((GPL-2.0-only WITH Linux-syscall-note) OR Linux-OpenIB) AND ((GPL-2.0-only WITH Linux-syscall-note) OR MIT) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR MIT) AND 0BSD AND BSD-2-Clause AND (BSD-2-Clause OR Apache-2.0) AND BSD-3-Clause AND BSD-3-Clause-Clear AND CC0-1.0 AND GFDL-1.1-no-invariants-or-later AND GPL-1.0-or-later AND (GPL-1.0-or-later OR BSD-3-Clause) AND (GPL-1.0-or-later WITH Linux-syscall-note) AND GPL-2.0-only AND (GPL-2.0-only OR Apache-2.0) AND (GPL-2.0-only OR BSD-2-Clause) AND (GPL-2.0-only OR BSD-3-Clause) AND (GPL-2.0-only OR CDDL-1.0) AND (GPL-2.0-only OR GFDL-1.1-no-invariants-or-later) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-only) AND (GPL-2.0-only WITH Linux-syscall-note) AND GPL-2.0-or-later AND (GPL-2.0-or-later OR BSD-2-Clause) AND (GPL-2.0-or-later OR BSD-3-Clause) AND (GPL-2.0-or-later OR CC-BY-4.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH Linux-syscall-note) AND ISC AND LGPL-2.0-or-later AND (LGPL-2.0-or-later OR BSD-2-Clause) AND (LGPL-2.0-or-later WITH Linux-syscall-note) AND LGPL-2.1-only AND (LGPL-2.1-only OR BSD-2-Clause) AND (LGPL-2.1-only WITH Linux-syscall-note) AND LGPL-2.1-or-later AND (LGPL-2.1-or-later WITH Linux-syscall-note) AND (Linux-OpenIB OR GPL-2.0-only) AND (Linux-OpenIB OR GPL-2.0-only OR BSD-2-Clause) AND Linux-man-pages-copyleft AND MIT AND (MIT OR Apache-2.0) AND (MIT OR GPL-2.0-only) AND (MIT OR GPL-2.0-or-later) AND (MIT OR LGPL-2.1-only) AND (MPL-1.1 OR GPL-2.0-only) AND (X11 OR GPL-2.0-only) AND (X11 OR GPL-2.0-or-later) AND Zlib AND (copyleft-next-0.3.1 OR GPL-2.0-or-later)
+kernel-modules-core	6.12.0-264.24.1.el10_3	x86_64	kernel-6.12.0-264.24.1.el10_3.src.rpm	((GPL-2.0-only WITH Linux-syscall-note) OR BSD-2-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR CDDL-1.0) AND ((GPL-2.0-only WITH Linux-syscall-note) OR Linux-OpenIB) AND ((GPL-2.0-only WITH Linux-syscall-note) OR MIT) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR MIT) AND 0BSD AND BSD-2-Clause AND (BSD-2-Clause OR Apache-2.0) AND BSD-3-Clause AND BSD-3-Clause-Clear AND CC0-1.0 AND GFDL-1.1-no-invariants-or-later AND GPL-1.0-or-later AND (GPL-1.0-or-later OR BSD-3-Clause) AND (GPL-1.0-or-later WITH Linux-syscall-note) AND GPL-2.0-only AND (GPL-2.0-only OR Apache-2.0) AND (GPL-2.0-only OR BSD-2-Clause) AND (GPL-2.0-only OR BSD-3-Clause) AND (GPL-2.0-only OR CDDL-1.0) AND (GPL-2.0-only OR GFDL-1.1-no-invariants-or-later) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-only) AND (GPL-2.0-only WITH Linux-syscall-note) AND GPL-2.0-or-later AND (GPL-2.0-or-later OR BSD-2-Clause) AND (GPL-2.0-or-later OR BSD-3-Clause) AND (GPL-2.0-or-later OR CC-BY-4.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH Linux-syscall-note) AND ISC AND LGPL-2.0-or-later AND (LGPL-2.0-or-later OR BSD-2-Clause) AND (LGPL-2.0-or-later WITH Linux-syscall-note) AND LGPL-2.1-only AND (LGPL-2.1-only OR BSD-2-Clause) AND (LGPL-2.1-only WITH Linux-syscall-note) AND LGPL-2.1-or-later AND (LGPL-2.1-or-later WITH Linux-syscall-note) AND (Linux-OpenIB OR GPL-2.0-only) AND (Linux-OpenIB OR GPL-2.0-only OR BSD-2-Clause) AND Linux-man-pages-copyleft AND MIT AND (MIT OR Apache-2.0) AND (MIT OR GPL-2.0-only) AND (MIT OR GPL-2.0-or-later) AND (MIT OR LGPL-2.1-only) AND (MPL-1.1 OR GPL-2.0-only) AND (X11 OR GPL-2.0-only) AND (X11 OR GPL-2.0-or-later) AND Zlib AND (copyleft-next-0.3.1 OR GPL-2.0-or-later)
+kernel-modules-extra	6.12.0-264.16.1.el10_3	x86_64	kernel-6.12.0-264.16.1.el10_3.src.rpm	((GPL-2.0-only WITH Linux-syscall-note) OR BSD-2-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR CDDL-1.0) AND ((GPL-2.0-only WITH Linux-syscall-note) OR Linux-OpenIB) AND ((GPL-2.0-only WITH Linux-syscall-note) OR MIT) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR MIT) AND 0BSD AND BSD-2-Clause AND (BSD-2-Clause OR Apache-2.0) AND BSD-3-Clause AND BSD-3-Clause-Clear AND CC0-1.0 AND GFDL-1.1-no-invariants-or-later AND GPL-1.0-or-later AND (GPL-1.0-or-later OR BSD-3-Clause) AND (GPL-1.0-or-later WITH Linux-syscall-note) AND GPL-2.0-only AND (GPL-2.0-only OR Apache-2.0) AND (GPL-2.0-only OR BSD-2-Clause) AND (GPL-2.0-only OR BSD-3-Clause) AND (GPL-2.0-only OR CDDL-1.0) AND (GPL-2.0-only OR GFDL-1.1-no-invariants-or-later) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-only) AND (GPL-2.0-only WITH Linux-syscall-note) AND GPL-2.0-or-later AND (GPL-2.0-or-later OR BSD-2-Clause) AND (GPL-2.0-or-later OR BSD-3-Clause) AND (GPL-2.0-or-later OR CC-BY-4.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH Linux-syscall-note) AND ISC AND LGPL-2.0-or-later AND (LGPL-2.0-or-later OR BSD-2-Clause) AND (LGPL-2.0-or-later WITH Linux-syscall-note) AND LGPL-2.1-only AND (LGPL-2.1-only OR BSD-2-Clause) AND (LGPL-2.1-only WITH Linux-syscall-note) AND LGPL-2.1-or-later AND (LGPL-2.1-or-later WITH Linux-syscall-note) AND (Linux-OpenIB OR GPL-2.0-only) AND (Linux-OpenIB OR GPL-2.0-only OR BSD-2-Clause) AND Linux-man-pages-copyleft AND MIT AND (MIT OR Apache-2.0) AND (MIT OR GPL-2.0-only) AND (MIT OR GPL-2.0-or-later) AND (MIT OR LGPL-2.1-only) AND (MPL-1.1 OR GPL-2.0-only) AND (X11 OR GPL-2.0-only) AND (X11 OR GPL-2.0-or-later) AND Zlib AND (copyleft-next-0.3.1 OR GPL-2.0-or-later)
+kernel-modules-extra	6.12.0-264.24.1.el10_3	x86_64	kernel-6.12.0-264.24.1.el10_3.src.rpm	((GPL-2.0-only WITH Linux-syscall-note) OR BSD-2-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR CDDL-1.0) AND ((GPL-2.0-only WITH Linux-syscall-note) OR Linux-OpenIB) AND ((GPL-2.0-only WITH Linux-syscall-note) OR MIT) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR MIT) AND 0BSD AND BSD-2-Clause AND (BSD-2-Clause OR Apache-2.0) AND BSD-3-Clause AND BSD-3-Clause-Clear AND CC0-1.0 AND GFDL-1.1-no-invariants-or-later AND GPL-1.0-or-later AND (GPL-1.0-or-later OR BSD-3-Clause) AND (GPL-1.0-or-later WITH Linux-syscall-note) AND GPL-2.0-only AND (GPL-2.0-only OR Apache-2.0) AND (GPL-2.0-only OR BSD-2-Clause) AND (GPL-2.0-only OR BSD-3-Clause) AND (GPL-2.0-only OR CDDL-1.0) AND (GPL-2.0-only OR GFDL-1.1-no-invariants-or-later) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-only) AND (GPL-2.0-only WITH Linux-syscall-note) AND GPL-2.0-or-later AND (GPL-2.0-or-later OR BSD-2-Clause) AND (GPL-2.0-or-later OR BSD-3-Clause) AND (GPL-2.0-or-later OR CC-BY-4.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH Linux-syscall-note) AND ISC AND LGPL-2.0-or-later AND (LGPL-2.0-or-later OR BSD-2-Clause) AND (LGPL-2.0-or-later WITH Linux-syscall-note) AND LGPL-2.1-only AND (LGPL-2.1-only OR BSD-2-Clause) AND (LGPL-2.1-only WITH Linux-syscall-note) AND LGPL-2.1-or-later AND (LGPL-2.1-or-later WITH Linux-syscall-note) AND (Linux-OpenIB OR GPL-2.0-only) AND (Linux-OpenIB OR GPL-2.0-only OR BSD-2-Clause) AND Linux-man-pages-copyleft AND MIT AND (MIT OR Apache-2.0) AND (MIT OR GPL-2.0-only) AND (MIT OR GPL-2.0-or-later) AND (MIT OR LGPL-2.1-only) AND (MPL-1.1 OR GPL-2.0-only) AND (X11 OR GPL-2.0-only) AND (X11 OR GPL-2.0-or-later) AND Zlib AND (copyleft-next-0.3.1 OR GPL-2.0-or-later)
+kernel-tools	6.12.0-264.16.1.el10_3	x86_64	kernel-6.12.0-264.16.1.el10_3.src.rpm	((GPL-2.0-only WITH Linux-syscall-note) OR BSD-2-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR CDDL-1.0) AND ((GPL-2.0-only WITH Linux-syscall-note) OR Linux-OpenIB) AND ((GPL-2.0-only WITH Linux-syscall-note) OR MIT) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR MIT) AND 0BSD AND BSD-2-Clause AND (BSD-2-Clause OR Apache-2.0) AND BSD-3-Clause AND BSD-3-Clause-Clear AND CC0-1.0 AND GFDL-1.1-no-invariants-or-later AND GPL-1.0-or-later AND (GPL-1.0-or-later OR BSD-3-Clause) AND (GPL-1.0-or-later WITH Linux-syscall-note) AND GPL-2.0-only AND (GPL-2.0-only OR Apache-2.0) AND (GPL-2.0-only OR BSD-2-Clause) AND (GPL-2.0-only OR BSD-3-Clause) AND (GPL-2.0-only OR CDDL-1.0) AND (GPL-2.0-only OR GFDL-1.1-no-invariants-or-later) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-only) AND (GPL-2.0-only WITH Linux-syscall-note) AND GPL-2.0-or-later AND (GPL-2.0-or-later OR BSD-2-Clause) AND (GPL-2.0-or-later OR BSD-3-Clause) AND (GPL-2.0-or-later OR CC-BY-4.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH Linux-syscall-note) AND ISC AND LGPL-2.0-or-later AND (LGPL-2.0-or-later OR BSD-2-Clause) AND (LGPL-2.0-or-later WITH Linux-syscall-note) AND LGPL-2.1-only AND (LGPL-2.1-only OR BSD-2-Clause) AND (LGPL-2.1-only WITH Linux-syscall-note) AND LGPL-2.1-or-later AND (LGPL-2.1-or-later WITH Linux-syscall-note) AND (Linux-OpenIB OR GPL-2.0-only) AND (Linux-OpenIB OR GPL-2.0-only OR BSD-2-Clause) AND Linux-man-pages-copyleft AND MIT AND (MIT OR Apache-2.0) AND (MIT OR GPL-2.0-only) AND (MIT OR GPL-2.0-or-later) AND (MIT OR LGPL-2.1-only) AND (MPL-1.1 OR GPL-2.0-only) AND (X11 OR GPL-2.0-only) AND (X11 OR GPL-2.0-or-later) AND Zlib AND (copyleft-next-0.3.1 OR GPL-2.0-or-later)
+kernel-tools-libs	6.12.0-264.16.1.el10_3	x86_64	kernel-6.12.0-264.16.1.el10_3.src.rpm	((GPL-2.0-only WITH Linux-syscall-note) OR BSD-2-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR CDDL-1.0) AND ((GPL-2.0-only WITH Linux-syscall-note) OR Linux-OpenIB) AND ((GPL-2.0-only WITH Linux-syscall-note) OR MIT) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR MIT) AND 0BSD AND BSD-2-Clause AND (BSD-2-Clause OR Apache-2.0) AND BSD-3-Clause AND BSD-3-Clause-Clear AND CC0-1.0 AND GFDL-1.1-no-invariants-or-later AND GPL-1.0-or-later AND (GPL-1.0-or-later OR BSD-3-Clause) AND (GPL-1.0-or-later WITH Linux-syscall-note) AND GPL-2.0-only AND (GPL-2.0-only OR Apache-2.0) AND (GPL-2.0-only OR BSD-2-Clause) AND (GPL-2.0-only OR BSD-3-Clause) AND (GPL-2.0-only OR CDDL-1.0) AND (GPL-2.0-only OR GFDL-1.1-no-invariants-or-later) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-only) AND (GPL-2.0-only WITH Linux-syscall-note) AND GPL-2.0-or-later AND (GPL-2.0-or-later OR BSD-2-Clause) AND (GPL-2.0-or-later OR BSD-3-Clause) AND (GPL-2.0-or-later OR CC-BY-4.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH Linux-syscall-note) AND ISC AND LGPL-2.0-or-later AND (LGPL-2.0-or-later OR BSD-2-Clause) AND (LGPL-2.0-or-later WITH Linux-syscall-note) AND LGPL-2.1-only AND (LGPL-2.1-only OR BSD-2-Clause) AND (LGPL-2.1-only WITH Linux-syscall-note) AND LGPL-2.1-or-later AND (LGPL-2.1-or-later WITH Linux-syscall-note) AND (Linux-OpenIB OR GPL-2.0-only) AND (Linux-OpenIB OR GPL-2.0-only OR BSD-2-Clause) AND Linux-man-pages-copyleft AND MIT AND (MIT OR Apache-2.0) AND (MIT OR GPL-2.0-only) AND (MIT OR GPL-2.0-or-later) AND (MIT OR LGPL-2.1-only) AND (MPL-1.1 OR GPL-2.0-only) AND (X11 OR GPL-2.0-only) AND (X11 OR GPL-2.0-or-later) AND Zlib AND (copyleft-next-0.3.1 OR GPL-2.0-or-later)
+kexec-tools	2.0.32-3.el10	x86_64	kexec-tools-2.0.32-3.el10.src.rpm	GPL-2.0-only
+keyutils	1.6.3-5.el10	x86_64	keyutils-1.6.3-5.el10.src.rpm	GPL-2.0-or-later AND LGPL-2.1-or-later
+keyutils-libs	1.6.3-5.el10	x86_64	keyutils-1.6.3-5.el10.src.rpm	GPL-2.0-or-later AND LGPL-2.1-or-later
+kmod	31-13.el10	x86_64	kmod-31-13.el10.src.rpm	GPL-2.0-or-later AND GPL-3.0-or-later AND FSFUL AND FSFULLRWD AND LGPL-2.1-only AND LGPL-2.1-or-later AND X11
+kmod-libs	31-13.el10	x86_64	kmod-31-13.el10.src.rpm	GPL-2.0-or-later AND GPL-3.0-or-later AND FSFUL AND FSFULLRWD AND LGPL-2.1-only AND LGPL-2.1-or-later AND X11
+kmod-zfs	2.4.5-1.el10	x86_64	zfs-kmod-2.4.5-1.el10.src.rpm	CDDL
+kpartx	0.9.9-19.el10	x86_64	device-mapper-multipath-0.9.9-19.el10.src.rpm	GPLv2
+kpatch	0.9.10-20.el10	noarch	kpatch-0.9.10-20.el10.src.rpm	GPLv2
+kpatch-dnf	0.9.10_0.5-20.el10	noarch	kpatch-0.9.10-20.el10.src.rpm	GPLv2
+krb5-libs	1.21.3-11.el10	x86_64	krb5-1.21.3-11.el10.src.rpm	Brian-Gladman-2-Clause AND BSD-2-Clause AND (BSD-2-Clause OR GPL-2.0-or-later) AND BSD-2-Clause-first-lines AND BSD-3-Clause AND BSD-4-Clause AND CMU-Mach-nodoc AND FSFULLRWD AND HPND AND HPND-export2-US AND HPND-export-US AND HPND-export-US-acknowledgement AND HPND-export-US-modify AND ISC AND MIT AND MIT-CMU AND OLDAP-2.8 AND OpenVision
+krb5-libs	1.21.3-11.el10_3.2	x86_64	krb5-1.21.3-11.el10_3.2.src.rpm	Brian-Gladman-2-Clause AND BSD-2-Clause AND (BSD-2-Clause OR GPL-2.0-or-later) AND BSD-2-Clause-first-lines AND BSD-3-Clause AND BSD-4-Clause AND CMU-Mach-nodoc AND FSFULLRWD AND HPND AND HPND-export2-US AND HPND-export-US AND HPND-export-US-acknowledgement AND HPND-export-US-modify AND ISC AND MIT AND MIT-CMU AND OLDAP-2.8 AND OpenVision
+krb5-pkinit	1.21.3-11.el10	x86_64	krb5-1.21.3-11.el10.src.rpm	Brian-Gladman-2-Clause AND BSD-2-Clause AND (BSD-2-Clause OR GPL-2.0-or-later) AND BSD-2-Clause-first-lines AND BSD-3-Clause AND BSD-4-Clause AND CMU-Mach-nodoc AND FSFULLRWD AND HPND AND HPND-export2-US AND HPND-export-US AND HPND-export-US-acknowledgement AND HPND-export-US-modify AND ISC AND MIT AND MIT-CMU AND OLDAP-2.8 AND OpenVision
+krb5-server	1.21.3-11.el10	x86_64	krb5-1.21.3-11.el10.src.rpm	Brian-Gladman-2-Clause AND BSD-2-Clause AND (BSD-2-Clause OR GPL-2.0-or-later) AND BSD-2-Clause-first-lines AND BSD-3-Clause AND BSD-4-Clause AND CMU-Mach-nodoc AND FSFULLRWD AND HPND AND HPND-export2-US AND HPND-export-US AND HPND-export-US-acknowledgement AND HPND-export-US-modify AND ISC AND MIT AND MIT-CMU AND OLDAP-2.8 AND OpenVision
+langpacks-core-en	4.1-3.el10	noarch	langpacks-4.1-3.el10.src.rpm	GPL-2.0-or-later
+langpacks-en	4.1-3.el10	noarch	langpacks-4.1-3.el10.src.rpm	GPL-2.0-or-later
+langpacks-fonts-en	4.1-3.el10	noarch	langpacks-4.1-3.el10.src.rpm	GPL-2.0-or-later
+ldns	1.8.3-18.el10_2.1	x86_64	ldns-1.8.3-18.el10_2.1.src.rpm	BSD-3-Clause
+ledmon	1.1.0-2.el10	x86_64	ledmon-1.1.0-2.el10.src.rpm	GPL-2.0-only AND LGPL-2.1-only
+less	661-3.el10	x86_64	less-661-3.el10.src.rpm	GPL-3.0-only AND BSD-2-Clause
+lftp	4.9.2-20.el10	x86_64	lftp-4.9.2-20.el10.src.rpm	GPL-3.0-or-later
+libacl	2.4.0-2.el10	x86_64	acl-2.4.0-2.el10.src.rpm	LGPL-2.1-or-later
+libaio	0.3.112-1.el10	x86_64	libaio-0.3.112-1.el10.src.rpm	LGPL-2.0-or-later
+libarchive	3.7.7-11.el10_2	x86_64	libarchive-3.7.7-11.el10_2.src.rpm	BSD-2-Clause AND FSFULLR AND GPL-2.0-or-later WITH Libtool-exception AND BSD-3-Clause AND FSFUL
+libassuan	2.5.6-6.el10	x86_64	libassuan-2.5.6-6.el10.src.rpm	GPL-3.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later
+libattr	2.6.0-2.el10	x86_64	attr-2.6.0-2.el10.src.rpm	LGPL-2.1-or-later
+libbasicobjects	0.1.1-58.el10	x86_64	ding-libs-0.6.2-58.el10.src.rpm	GPL-3.0-or-later
+libblkid	2.40.2-24.el10_3.24	x86_64	util-linux-2.40.2-24.el10_3.24.src.rpm	LGPL-2.1-or-later
+libbpf	1.7.0-2.el10	x86_64	libbpf-1.7.0-2.el10.src.rpm	LGPL-2.1-only OR BSD-2-Clause
+libbrotli	1.1.0-8.el10_2.1	x86_64	brotli-1.1.0-8.el10_2.1.src.rpm	MIT
+libburn	1.5.6-6.el10	x86_64	libburn-1.5.6-6.el10.src.rpm	GPL-2.0-or-later
+libcap	2.69-7.el10_2.1	x86_64	libcap-2.69-7.el10_2.1.src.rpm	BSD-3-Clause OR GPL-2.0-only
+libcap-ng	0.9.3-2.el10	x86_64	libcap-ng-0.9.3-2.el10.src.rpm	LGPL-2.0-or-later
+libcap-ng-python3	0.9.3-2.el10	x86_64	libcap-ng-0.9.3-2.el10.src.rpm	LGPL-2.0-or-later
+libcbor	0.11.0-3.el10	x86_64	libcbor-0.11.0-3.el10.src.rpm	MIT
+libcollection	0.7.0-58.el10	x86_64	ding-libs-0.6.2-58.el10.src.rpm	LGPL-3.0-or-later
+libcom_err	1.47.1-5.el10	x86_64	e2fsprogs-1.47.1-5.el10.src.rpm	MIT
+libcomps	0.1.21-3.el10	x86_64	libcomps-0.1.21-3.el10.src.rpm	GPL-2.0-or-later
+libconfig	1.7.3-10.el10	x86_64	libconfig-1.7.3-10.el10.src.rpm	LGPL-2.1-or-later AND GPL-3.0-or-later WITH Bison-exception-2.2
+libcurl	8.12.1-6.el10	x86_64	curl-8.12.1-6.el10.src.rpm	curl
+libcurl	8.12.1-9.el10_3	x86_64	curl-8.12.1-9.el10_3.src.rpm	curl
+libcurl-minimal	8.12.1-6.el10	x86_64	curl-8.12.1-6.el10.src.rpm	curl
+libdaemon	0.14-31.el10	x86_64	libdaemon-0.14-31.el10.src.rpm	LGPL-2.1-or-later
+libdhash	0.5.0-58.el10	x86_64	ding-libs-0.6.2-58.el10.src.rpm	LGPL-3.0-or-later
+libdnf	0.73.1-17.el10.alma.1	x86_64	libdnf-0.73.1-17.el10.alma.1.src.rpm	LGPL-2.1-or-later
+libdnf-plugin-subscription-manager	1.30.16-1.el10.alma.1	x86_64	subscription-manager-1.30.16-1.el10.alma.1.src.rpm	GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.1-or-later
+libdrm	2.4.128-1.el10	x86_64	libdrm-2.4.128-1.el10.src.rpm	MIT
+libeconf	0.6.2-4.el10	x86_64	libeconf-0.6.2-4.el10.src.rpm	MIT
+libedit	3.1-52.20230828cvs.el10	x86_64	libedit-3.1-52.20230828cvs.el10.src.rpm	BSD-3-Clause AND BSD-2-Clause AND ISC
+libertas-firmware	20261026-23.5.el10_2	noarch	linux-firmware-20261026-23.5.el10_2.src.rpm	Redistributable, no modification permitted
+libestr	0.1.11-11.el10	x86_64	libestr-0.1.11-11.el10.src.rpm	LGPL-2.1-or-later
+libev	4.33-15.el10	x86_64	libev-4.33-15.el10.src.rpm	BSD-2-Clause OR GPL-2.0-or-later
+libevent	2.1.13-1.el10_2	x86_64	libevent-2.1.13-1.el10_2.src.rpm	BSD-3-Clause AND ISC AND LicenseRef-Fedora-Public-Domain
+libfastjson	1.2304.0-6.el10	x86_64	libfastjson-1.2304.0-6.el10.src.rpm	MIT
+libfdisk	2.40.2-24.el10_3.24	x86_64	util-linux-2.40.2-24.el10_3.24.src.rpm	LGPL-2.1-or-later
+libffi	3.4.4-10.el10	x86_64	libffi-3.4.4-10.el10.src.rpm	MIT
+libfido2	1.14.0-7.el10	x86_64	libfido2-1.14.0-7.el10.src.rpm	BSD-2-Clause
+libgcc	14.4.1-5.el10_3.alma.3	x86_64	gcc-14.4.1-5.el10_3.alma.3.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later AND (GPL-3.0-or-later WITH GCC-exception-3.1) AND (GPL-3.0-or-later WITH Texinfo-exception) AND (LGPL-2.1-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GNU-compiler-exception) AND BSL-1.0 AND GFDL-1.3-or-later AND Linux-man-pages-copyleft-2-para AND SunPro AND BSD-1-Clause AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND BSD-4-Clause AND BSD-Source-Code AND Zlib AND MIT AND Apache-2.0 AND (Apache-2.0 WITH LLVM-Exception) AND ZPL-2.1 AND ISC AND LicenseRef-Fedora-Public-Domain AND HP-1986 AND curl AND Martin-Birgmeier AND HPND-Markus-Kuhn AND dtoa AND SMLNJ AND AMD-newlib AND OAR AND HPND-merchantability-variant AND HPND-Intel
+libgcrypt	1.11.0-7.el10_2	x86_64	libgcrypt-1.11.0-7.el10_2.src.rpm	BSD-3-Clause AND (BSD-3-Clause OR GPL-2.0-only) AND GPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.0-or-later AND MIT-Modern-Variant
+libgomp	14.4.1-5.el10_3.alma.3	x86_64	gcc-14.4.1-5.el10_3.alma.3.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later AND (GPL-3.0-or-later WITH GCC-exception-3.1) AND (GPL-3.0-or-later WITH Texinfo-exception) AND (LGPL-2.1-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GNU-compiler-exception) AND BSL-1.0 AND GFDL-1.3-or-later AND Linux-man-pages-copyleft-2-para AND SunPro AND BSD-1-Clause AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND BSD-4-Clause AND BSD-Source-Code AND Zlib AND MIT AND Apache-2.0 AND (Apache-2.0 WITH LLVM-Exception) AND ZPL-2.1 AND ISC AND LicenseRef-Fedora-Public-Domain AND HP-1986 AND curl AND Martin-Birgmeier AND HPND-Markus-Kuhn AND dtoa AND SMLNJ AND AMD-newlib AND OAR AND HPND-merchantability-variant AND HPND-Intel
+libgpg-error	1.50-2.el10	x86_64	libgpg-error-1.50-2.el10.src.rpm	LGPL-2.1-or-later AND (BSD-3-Clause OR LGPL-2.1-or-later) AND FSFULLR AND GPL-2.0-or-later
+libgsasl	1.10.0-17.el10_3	x86_64	libgsasl-1.10.0-17.el10_3.src.rpm	LGPL-2.1-or-later
+libgudev	238-7.el10	x86_64	libgudev-238-7.el10.src.rpm	LGPL-2.1-or-later
+libibumad	61.0-2.el10_2	x86_64	rdma-core-61.0-2.el10_2.src.rpm	GPLv2 or BSD
+libibverbs	61.0-2.el10_2	x86_64	rdma-core-61.0-2.el10_2.src.rpm	GPLv2 or BSD
+libibverbs-utils	61.0-2.el10_2	x86_64	rdma-core-61.0-2.el10_2.src.rpm	GPLv2 or BSD
+libicu	74.2-5.el10_0	x86_64	icu-74.2-5.el10_0.src.rpm	Unicode-DFS-2016 AND BSD-2-Clause AND BSD-3-Clause AND LicenseRef-Fedora-Public-Domain
+libidn	1.44-1.el10_3	x86_64	libidn-1.44-1.el10_3.src.rpm	(LGPL-3.0-or-later OR GPL-2.0-or-later) AND GPL-3.0-or-later AND GFDL-1.3-or-later
+libidn2	2.3.7-3.el10	x86_64	libidn2-2.3.7-3.el10.src.rpm	(GPL-2.0-or-later OR LGPL-3.0-or-later) AND GPL-3.0-or-later
+libini_config	1.3.1-58.el10	x86_64	ding-libs-0.6.2-58.el10.src.rpm	LGPL-3.0-or-later
+libipa_hbac	2.13.1-3.el10_3	x86_64	sssd-2.13.1-3.el10_3.src.rpm	LGPL-3.0-or-later
+libisoburn	1.5.6-6.el10	x86_64	libisoburn-1.5.6-6.el10.src.rpm	GPL-2.0-or-later
+libisofs	1.5.6-6.el10	x86_64	libisofs-1.5.6-6.el10.src.rpm	GPL-2.0-or-later AND LGPL-2.0-or-later
+libjcat	0.2.2-2.el10	x86_64	libjcat-0.2.2-2.el10.src.rpm	LGPL-2.1-or-later
+libkadm5	1.21.3-11.el10	x86_64	krb5-1.21.3-11.el10.src.rpm	Brian-Gladman-2-Clause AND BSD-2-Clause AND (BSD-2-Clause OR GPL-2.0-or-later) AND BSD-2-Clause-first-lines AND BSD-3-Clause AND BSD-4-Clause AND CMU-Mach-nodoc AND FSFULLRWD AND HPND AND HPND-export2-US AND HPND-export-US AND HPND-export-US-acknowledgement AND HPND-export-US-modify AND ISC AND MIT AND MIT-CMU AND OLDAP-2.8 AND OpenVision
+libkcapi	1.5.1-1.el10_2	x86_64	libkcapi-1.5.1-1.el10_2.src.rpm	BSD-3-Clause OR GPL-2.0-only
+libkcapi-hasher	1.5.1-1.el10_2	x86_64	libkcapi-1.5.1-1.el10_2.src.rpm	BSD-3-Clause OR GPL-2.0-only
+libkcapi-hmaccalc	1.5.1-1.el10_2	x86_64	libkcapi-1.5.1-1.el10_2.src.rpm	BSD-3-Clause OR GPL-2.0-only
+libksba	1.6.7-2.el10	x86_64	libksba-1.6.7-2.el10.src.rpm	GPL-3.0-or-later AND LGPL-2.1-or-later AND (LGPL-3.0-or-later OR GPL-2.0-or-later)
+libldb	4.24.5-101.el10	x86_64	samba-4.24.5-101.el10.src.rpm	LGPL-3.0-or-later
+libldb	4.24.5-102.el10_3	x86_64	samba-4.24.5-102.el10_3.src.rpm	LGPL-3.0-or-later
+libmbim	1.32.0-1.el10	x86_64	libmbim-1.32.0-1.el10.src.rpm	LGPL-2.1-or-later
+libmbim-utils	1.32.0-1.el10	x86_64	libmbim-1.32.0-1.el10.src.rpm	GPL-2.0-or-later
+libmnl	1.0.5-7.el10	x86_64	libmnl-1.0.5-7.el10.src.rpm	LGPL-2.1-or-later
+libmodulemd	2.15.0-12.el10	x86_64	libmodulemd-2.15.0-12.el10.src.rpm	MIT
+libmodulemd	2.15.0-13.el10_3	x86_64	libmodulemd-2.15.0-13.el10_3.src.rpm	MIT
+libmount	2.40.2-24.el10_3.24	x86_64	util-linux-2.40.2-24.el10_3.24.src.rpm	LGPL-2.1-or-later
+libndp	1.9-2.el10	x86_64	libndp-1.9-2.el10.src.rpm	LGPL-2.1-or-later
+libnetapi	4.24.5-101.el10	x86_64	samba-4.24.5-101.el10.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+libnetapi	4.24.5-102.el10_3	x86_64	samba-4.24.5-102.el10_3.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+libnetfilter_conntrack	1.0.9-12.el10	x86_64	libnetfilter_conntrack-1.0.9-12.el10.src.rpm	GPL-2.0-or-later
+libnfnetlink	1.0.2-3.el10	x86_64	libnfnetlink-1.0.2-3.el10.src.rpm	GPL-2.0-or-later
+libnfsidmap	2.8.3-9.el10	x86_64	nfs-utils-2.8.3-9.el10.src.rpm	BSD
+libnftnl	1.3.0-3.el10	x86_64	libnftnl-1.3.0-3.el10.src.rpm	GPL-2.0-or-later
+libnghttp2	1.68.0-6.el10	x86_64	nghttp2-1.68.0-6.el10.src.rpm	MIT
+libnl3	3.11.0-1.el10	x86_64	libnl3-3.11.0-1.el10.src.rpm	LGPL-2.1-only
+libntlm	1.8-1.el10_0	x86_64	libntlm-1.8-1.el10_0.src.rpm	LGPL-2.0-or-later
+libnvme	1.16.2-1.el10	x86_64	libnvme-1.16.2-1.el10.src.rpm	LGPL-2.1-or-later
+libnvpair3	2.4.5-1.el10	x86_64	zfs-2.4.5-1.el10.src.rpm	CDDL
+libpath_utils	0.2.1-58.el10	x86_64	ding-libs-0.6.2-58.el10.src.rpm	LGPL-3.0-or-later
+libpcap	1.10.4-7.el10_2.1	x86_64	libpcap-1.10.4-7.el10_2.1.src.rpm	ISC AND BSD-2-Clause AND BSD-3-Clause AND BSD-4-Clause-UC
+libpciaccess	0.16-16.el10	x86_64	libpciaccess-0.16-16.el10.src.rpm	HPND AND MIT
+libpipeline	1.5.7-7.el10	x86_64	libpipeline-1.5.7-7.el10.src.rpm	GPL-3.0-or-later
+libpkgconf	2.1.0-3.el10	x86_64	pkgconf-2.1.0-3.el10.src.rpm	ISC
+libpng	1.6.40-11.el10_2.1	x86_64	libpng-1.6.40-11.el10_2.1.src.rpm	zlib
+libpq	16.14-1.el10_2	x86_64	libpq-16.14-1.el10_2.src.rpm	PostgreSQL
+libproxy	0.5.5-4.el10	x86_64	libproxy-0.5.5-4.el10.src.rpm	LGPL-2.1-or-later
+libpsl	0.21.5-6.el10	x86_64	libpsl-0.21.5-6.el10.src.rpm	MIT
+libpwquality	1.4.5-13.el10	x86_64	libpwquality-1.4.5-13.el10.src.rpm	BSD-3-Clause OR GPL-2.0-or-later
+libqb	2.0.8-6.el10	x86_64	libqb-2.0.8-6.el10.src.rpm	LGPL-2.1-or-later
+libqmi	1.34.0-9.el10	x86_64	libqmi-1.34.0-9.el10.src.rpm	LGPL-2.1-or-later
+libqmi-utils	1.34.0-9.el10	x86_64	libqmi-1.34.0-9.el10.src.rpm	GPL-2.0-or-later
+libqrtr-glib	1.2.2-7.el10	x86_64	libqrtr-glib-1.2.2-7.el10.src.rpm	LGPL-2.1-or-later
+librdmacm	61.0-2.el10_2	x86_64	rdma-core-61.0-2.el10_2.src.rpm	GPLv2 or BSD
+librdmacm-utils	61.0-2.el10_2	x86_64	rdma-core-61.0-2.el10_2.src.rpm	GPLv2 or BSD
+libref_array	0.1.5-58.el10	x86_64	ding-libs-0.6.2-58.el10.src.rpm	LGPL-3.0-or-later
+librepo	1.19.0-1.el10	x86_64	librepo-1.19.0-1.el10.src.rpm	LGPL-2.1-or-later
+libreswan	5.4.1-1.el10_3	x86_64	libreswan-5.4.1-1.el10_3.src.rpm	GPL-2.0-or-later AND MPL-2.0
+libreswan-minimal	5.4.1-1.el10_3	x86_64	libreswan-5.4.1-1.el10_3.src.rpm	GPL-2.0-or-later AND MPL-2.0
+libseccomp	2.5.6-1.el10	x86_64	libseccomp-2.5.6-1.el10.src.rpm	LGPL-2.1-only
+libsecret	0.21.2-8.el10	x86_64	libsecret-0.21.2-8.el10.src.rpm	LGPL-2.1-or-later AND Apache-2.0 AND (GPL-2.0-or-later OR TGPPL-1.0) AND LicenseRef-Fedora-Public-Domain
+libselinux	3.11-2.el10	x86_64	libselinux-3.11-2.el10.src.rpm	LicenseRef-Fedora-Public-Domain
+libselinux-utils	3.11-2.el10	x86_64	libselinux-3.11-2.el10.src.rpm	LicenseRef-Fedora-Public-Domain
+libsemanage	3.11-1.el10	x86_64	libsemanage-3.11-1.el10.src.rpm	LGPL-2.1-or-later
+libsepol	3.11-2.el10	x86_64	libsepol-3.11-2.el10.src.rpm	LGPL-2.1-or-later
+libsmartcols	2.40.2-24.el10_3.24	x86_64	util-linux-2.40.2-24.el10_3.24.src.rpm	LGPL-2.1-or-later
+libsmbclient	4.24.5-101.el10	x86_64	samba-4.24.5-101.el10.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+libsmbclient	4.24.5-102.el10_3	x86_64	samba-4.24.5-102.el10_3.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+libsolv	0.7.33-5.el10_2.alma.1	x86_64	libsolv-0.7.33-5.el10_2.alma.1.src.rpm	BSD-3-Clause
+libss	1.47.1-5.el10	x86_64	e2fsprogs-1.47.1-5.el10.src.rpm	MIT
+libssh	0.12.2-2.el10	x86_64	libssh-0.12.2-2.el10.src.rpm	LGPL-2.1-or-later
+libssh-config	0.12.2-2.el10	noarch	libssh-0.12.2-2.el10.src.rpm	LGPL-2.1-or-later
+libsss_autofs	2.13.1-3.el10_3	x86_64	sssd-2.13.1-3.el10_3.src.rpm	LGPL-3.0-or-later
+libsss_certmap	2.13.1-3.el10_3	x86_64	sssd-2.13.1-3.el10_3.src.rpm	LGPL-3.0-or-later
+libsss_idmap	2.13.1-3.el10_3	x86_64	sssd-2.13.1-3.el10_3.src.rpm	LGPL-3.0-or-later
+libsss_nss_idmap	2.13.1-3.el10_3	x86_64	sssd-2.13.1-3.el10_3.src.rpm	LGPL-3.0-or-later
+libsss_sudo	2.13.1-3.el10_3	x86_64	sssd-2.13.1-3.el10_3.src.rpm	LGPL-3.0-or-later
+libstdc++	14.4.1-5.el10_3.alma.3	x86_64	gcc-14.4.1-5.el10_3.alma.3.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later AND (GPL-3.0-or-later WITH GCC-exception-3.1) AND (GPL-3.0-or-later WITH Texinfo-exception) AND (LGPL-2.1-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GNU-compiler-exception) AND BSL-1.0 AND GFDL-1.3-or-later AND Linux-man-pages-copyleft-2-para AND SunPro AND BSD-1-Clause AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND BSD-4-Clause AND BSD-Source-Code AND Zlib AND MIT AND Apache-2.0 AND (Apache-2.0 WITH LLVM-Exception) AND ZPL-2.1 AND ISC AND LicenseRef-Fedora-Public-Domain AND HP-1986 AND curl AND Martin-Birgmeier AND HPND-Markus-Kuhn AND dtoa AND SMLNJ AND AMD-newlib AND OAR AND HPND-merchantability-variant AND HPND-Intel
+libsysfs	2.1.1-15.el10	x86_64	sysfsutils-2.1.1-15.el10.src.rpm	LGPL-2.1-or-later
+libtalloc	2.4.4-100.el10	x86_64	libtalloc-2.4.4-100.el10.src.rpm	LGPL-3.0-or-later
+libtasn1	4.20.0-5.el10_2	x86_64	libtasn1-4.20.0-5.el10_2.src.rpm	GPL-3.0-or-later AND LGPL-2.1-or-later
+libtdb	1.4.15-100.el10	x86_64	libtdb-1.4.15-100.el10.src.rpm	LGPL-3.0-or-later
+libtevent	0.17.1-100.el10	x86_64	libtevent-0.17.1-100.el10.src.rpm	LGPL-3.0-or-later
+libtirpc	1.3.5-1.el10	x86_64	libtirpc-1.3.5-1.el10.src.rpm	SISSL AND BSD-3-Clause
+libtool-ltdl	2.4.7-13.el10	x86_64	libtool-2.4.7-13.el10.src.rpm	LGPLv2+
+libunistring	1.1-10.el10	x86_64	libunistring-1.1-10.el10.src.rpm	GPL-2.0-or-later OR LGPL-3.0-or-later
+liburing	2.12-1.el10	x86_64	liburing-2.12-1.el10.src.rpm	(GPLv2 with exceptions and LGPLv2+) or MIT
+libusb1	1.0.30-1.el10_2	x86_64	libusb1-1.0.30-1.el10_2.src.rpm	LGPL-2.1-or-later
+libutempter	1.2.1-15.el10	x86_64	libutempter-1.2.1-15.el10.src.rpm	LGPL-2.1-or-later AND LGPL-2.1-only AND BSD-2-Clause
+libuuid	2.40.2-24.el10_3.24	x86_64	util-linux-2.40.2-24.el10_3.24.src.rpm	BSD-3-Clause
+libuutil3	2.4.5-1.el10	x86_64	zfs-2.4.5-1.el10.src.rpm	CDDL
+libuv	1.52.1-1.el10_2	x86_64	libuv-1.52.1-1.el10_2.src.rpm	MIT AND CC-BY-4.0 AND ISC AND BSD-2-Clause
+libverto	0.3.2-10.el10	x86_64	libverto-0.3.2-10.el10.src.rpm	MIT
+libverto-libev	0.3.2-10.el10	x86_64	libverto-0.3.2-10.el10.src.rpm	MIT
+libwbclient	4.24.5-101.el10	x86_64	samba-4.24.5-101.el10.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+libwbclient	4.24.5-102.el10_3	x86_64	samba-4.24.5-102.el10_3.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+libxcrypt	4.4.36-10.el10	x86_64	libxcrypt-4.4.36-10.el10.src.rpm	LGPL-2.1-or-later AND BSD-3-Clause AND BSD-2-Clause AND BSD-2-Clause-FreeBSD AND 0BSD AND CC0-1.0 AND LicenseRef-Fedora-Public-Domain
+libxkbcommon	1.7.0-4.el10	x86_64	libxkbcommon-1.7.0-4.el10.src.rpm	MIT AND X11 AND MIT-CMU
+libxml2	2.12.5-15.el10_3.2	x86_64	libxml2-2.12.5-15.el10_3.2.src.rpm	MIT AND ISC-Veillard AND W3C
+libxml2	2.12.5-15.el10_3.3	x86_64	libxml2-2.12.5-15.el10_3.3.src.rpm	MIT AND ISC-Veillard AND W3C
+libxmlb	0.3.28-1.el10	x86_64	libxmlb-0.3.28-1.el10.src.rpm	LGPL-2.1-or-later
+libxslt	1.1.39-9.el10	x86_64	libxslt-1.1.39-9.el10.src.rpm	MIT
+libyaml	0.2.5-16.el10	x86_64	libyaml-0.2.5-16.el10.src.rpm	MIT
+libzfs7	2.4.5-1.el10	x86_64	zfs-2.4.5-1.el10.src.rpm	CDDL
+libzpool7	2.4.5-1.el10	x86_64	zfs-2.4.5-1.el10.src.rpm	CDDL
+libzstd	1.5.5-9.el10	x86_64	zstd-1.5.5-9.el10.src.rpm	BSD-3-Clause AND GPL-2.0-only
+libzstd	1.5.5-9.el10_3.1	x86_64	zstd-1.5.5-9.el10_3.1.src.rpm	BSD-3-Clause AND GPL-2.0-only
+linux-firmware	20261026-23.5.el10_2	noarch	linux-firmware-20261026-23.5.el10_2.src.rpm	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
+linux-firmware	20261111-26.1.el10_3	noarch	linux-firmware-20261111-26.1.el10_3.src.rpm	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
+linux-firmware-whence	20261026-23.5.el10_2	noarch	linux-firmware-20261026-23.5.el10_2.src.rpm	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
+linux-firmware-whence	20261111-26.1.el10_3	noarch	linux-firmware-20261111-26.1.el10_3.src.rpm	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
+lksctp-tools	1.0.21-1.el10	x86_64	lksctp-tools-1.0.21-1.el10.src.rpm	GPLv2 and GPLv2+ and LGPLv2 and MIT
+lldpad	1.1.1-4.gitf1dd9eb.el10	x86_64	lldpad-1.1.1-4.gitf1dd9eb.el10.src.rpm	GPL-2.0-only
+lm_sensors-libs	3.6.0-20.el10	x86_64	lm_sensors-3.6.0-20.el10.src.rpm	LGPL-2.1-or-later
+lmdb-libs	0.9.32-4.el10	x86_64	lmdb-0.9.32-4.el10.src.rpm	OLDAP-2.8
+lockdev	1.0.4-0.46.20111007git.el10	x86_64	lockdev-1.0.4-0.46.20111007git.el10.src.rpm	LGPL-2.1-or-later
+log4cplus	2.1.1-10.el10	x86_64	log4cplus-2.1.1-10.el10.src.rpm	(BSD-2-Clause OR Apache-2.0) AND Zlib AND BSL-1.0
+logrotate	3.22.0-5.el10	x86_64	logrotate-3.22.0-5.el10.src.rpm	GPL-2.0-or-later
+lrzsz	0.12.20-69.el10_2	x86_64	lrzsz-0.12.20-69.el10_2.src.rpm	GPL-2.0-or-later AND GPL-2.0-only
+lshw	B.02.20-9.el10	x86_64	lshw-B.02.20-9.el10.src.rpm	GPL-2.0-only
+lsof	4.98.0-7.el10	x86_64	lsof-4.98.0-7.el10.src.rpm	lsof
+lsscsi	0.32-17.el10	x86_64	lsscsi-0.32-17.el10.src.rpm	GPL-2.0-or-later
+lua-libs	5.4.8-1.el10	x86_64	lua-5.4.8-1.el10.src.rpm	MIT
+lvm2	2.03.41-3.el10	x86_64	lvm2-2.03.41-3.el10.src.rpm	GPL-2.0-only
+lvm2-libs	2.03.41-3.el10	x86_64	lvm2-2.03.41-3.el10.src.rpm	LGPL-2.1-only
+lz4	1.9.4-8.el10	x86_64	lz4-1.9.4-8.el10.src.rpm	GPL-2.0-or-later AND BSD-2-Clause
+lz4-libs	1.9.4-8.el10	x86_64	lz4-1.9.4-8.el10.src.rpm	GPL-2.0-or-later AND BSD-2-Clause
+lzo	2.10-14.el10	x86_64	lzo-2.10-14.el10.src.rpm	gpl-2.0-or-later
+lzop	1.04-16.el10	x86_64	lzop-1.04-16.el10.src.rpm	GPL-2.0-or-later
+mailcap	2.1.54-8.el10	noarch	mailcap-2.1.54-8.el10.src.rpm	LicenseRef-Fedora-Public-Domain AND MIT AND metamail
+make	4.4.1-9.el10	x86_64	make-4.4.1-9.el10.src.rpm	GPL-3.0-or-later AND LGPL-2.1-or-later AND GFDL-1.3-or-later AND FSFULLR
+makedumpfile	1.7.8-2.el10	x86_64	makedumpfile-1.7.8-2.el10.src.rpm	GPL-2.0-only
+man-db	2.12.0-10.el10	x86_64	man-db-2.12.0-10.el10.src.rpm	GPL-2.0-or-later AND GPL-3.0-or-later
+man-pages	6.06-13.el10_2	noarch	man-pages-6.06-13.el10_2.src.rpm	BSD-2-Clause AND BSD-3-Clause AND BSD-4.3TAHOE AND BSD-4-Clause-UC AND GPL-1.0-or-later AND GPL-2.0-only AND GPL-2.0-or-later AND LicenseRef-Fedora-Public-Domain AND LicenseRef-Fedora-UltraPermissive AND Linux-man-pages-1-para AND Linux-man-pages-copyleft AND Linux-man-pages-copyleft-2-para AND Linux-man-pages-copyleft-var AND MIT AND Spencer-94
+mariadb-connector-c	3.4.4-2.el10_2	x86_64	mariadb-connector-c-3.4.4-2.el10_2.src.rpm	LGPL-2.1-or-later
+mariadb-connector-c-config	3.4.4-2.el10_2	noarch	mariadb-connector-c-3.4.4-2.el10_2.src.rpm	LGPL-2.1-or-later
+mbuffer	20260511-1.el10_3	x86_64	mbuffer-20260511-1.el10_3.src.rpm	GPL-3.0-or-later
+mcelog	210-1.el10	x86_64	mcelog-210-1.el10.src.rpm	GPL-2.0-only
+mcstrans	3.11-1.el10	x86_64	mcstrans-3.11-1.el10.src.rpm	GPL-2.0-or-later
+mdadm	4.4-4.el10	x86_64	mdadm-4.4-4.el10.src.rpm	GPLv2+
+memstrack	0.2.5-6.el10	x86_64	memstrack-0.2.5-6.el10.src.rpm	GPL-3.0-only
+microcode_ctl	20260812-1.el10	noarch	microcode_ctl-20260812-1.el10.src.rpm	CC0 and Redistributable, no modification permitted
+minicom	2.9-5.el10	x86_64	minicom-2.9-5.el10.src.rpm	GPL-2.0-or-later AND LGPL-2.0-or-later AND LicenseRef-Fedora-Public-Domain
+mksh	59c-13.el10	x86_64	mksh-59c-13.el10.src.rpm	MirOS AND ISC
+mokutil	0.7.2-7.el10_3.alma.1	x86_64	mokutil-0.7.2-7.el10_3.alma.1.src.rpm	GPL-3.0-or-later
+mpdecimal	2.5.1-12.el10	x86_64	mpdecimal-2.5.1-12.el10.src.rpm	BSD-2-Clause
+mpfr	4.2.1-8.el10	x86_64	mpfr-4.2.1-8.el10.src.rpm	LGPL-3.0-or-later
+msmtp	1.8.25-6.el10_1	x86_64	msmtp-1.8.25-6.el10_1.src.rpm	GPL-3.0-or-later
+mt7xxx-firmware	20261111-26.1.el10_3	noarch	linux-firmware-20261111-26.1.el10_3.src.rpm	Redistributable, no modification permitted
+mtools	4.0.43-7.el10	x86_64	mtools-4.0.43-7.el10.src.rpm	GPL-3.0-or-later
+mtr	0.95-11.el10	x86_64	mtr-0.95-11.el10.src.rpm	GPL-2.0-only
+nano	8.1-3.el10	x86_64	nano-8.1-3.el10.src.rpm	GPL-3.0-or-later
+ncurses	6.4-15.20240127.el10_1	x86_64	ncurses-6.4-15.20240127.el10_1.src.rpm	MIT-open-group
+ncurses-base	6.4-15.20240127.el10_1	noarch	ncurses-6.4-15.20240127.el10_1.src.rpm	MIT-open-group
+ncurses-libs	6.4-15.20240127.el10_1	x86_64	ncurses-6.4-15.20240127.el10_1.src.rpm	MIT-open-group
+net-tools	2.0-0.73.20160912git.el10	x86_64	net-tools-2.0-0.73.20160912git.el10.src.rpm	GPL-2.0-or-later
+netconsole-service	10.26-2.el10	noarch	initscripts-10.26-2.el10.src.rpm	GPL-2.0-only
+netlabel_tools	0.30.0-21.el10	x86_64	netlabel_tools-0.30.0-21.el10.src.rpm	GPL-2.0-only
+netronome-firmware	20261026-23.5.el10_2	noarch	linux-firmware-20261026-23.5.el10_2.src.rpm	Redistributable, no modification permitted
+nettle	3.10.1-1.el10	x86_64	nettle-3.10.1-1.el10.src.rpm	LGPL-3.0-or-later OR GPL-2.0-or-later
+newt	0.52.24-5.el10	x86_64	newt-0.52.24-5.el10.src.rpm	LGPL-2.0-only
+nfs-utils	2.8.3-9.el10	x86_64	nfs-utils-2.8.3-9.el10.src.rpm	MIT and GPLv2 and GPLv2+ and BSD
+nfs4-acl-tools	0.4.2-7.el10	x86_64	nfs4-acl-tools-0.4.2-7.el10.src.rpm	LGPL-2.1-or-later
+nftables	1.1.5-6.el10_2	x86_64	nftables-1.1.5-6.el10_2.src.rpm	GPL-2.0-only
+npth	1.6-21.el10	x86_64	npth-1.6-21.el10.src.rpm	LGPL-2.1-or-later
+nspr	4.39.0-5.el10_0	x86_64	nss-3.124.0-5.el10_0.src.rpm	MPL-2.0
+nss	3.124.0-5.el10_0	x86_64	nss-3.124.0-5.el10_0.src.rpm	MPL-2.0
+nss-softokn	3.124.0-5.el10_0	x86_64	nss-3.124.0-5.el10_0.src.rpm	MPL-2.0
+nss-softokn-freebl	3.124.0-5.el10_0	x86_64	nss-3.124.0-5.el10_0.src.rpm	MPL-2.0
+nss-sysinit	3.124.0-5.el10_0	x86_64	nss-3.124.0-5.el10_0.src.rpm	MPL-2.0
+nss-tools	3.124.0-5.el10_0	x86_64	nss-3.124.0-5.el10_0.src.rpm	MPL-2.0
+nss-util	3.124.0-5.el10_0	x86_64	nss-3.124.0-5.el10_0.src.rpm	MPL-2.0
+numactl	2.0.19-3.el10	x86_64	numactl-2.0.19-3.el10.src.rpm	GPL-2.0-only
+numactl-libs	2.0.19-3.el10	x86_64	numactl-2.0.19-3.el10.src.rpm	LGPL-2.1-only AND GPL-2.0-only
+numatop	2.4-7.el10	x86_64	numatop-2.4-7.el10.src.rpm	BSD-3-Clause
+nvidia-gpu-firmware	20261111-26.1.el10_3	noarch	linux-firmware-20261111-26.1.el10_3.src.rpm	Redistributable, no modification permitted
+nvme-cli	2.16-2.el10	x86_64	nvme-cli-2.16-2.el10.src.rpm	GPL-2.0-only
+nvmetcli	0.8-1.el10	noarch	nvmetcli-0.8-1.el10.src.rpm	ASL 2.0
+nxpwireless-firmware	20261111-26.1.el10_3	noarch	linux-firmware-20261111-26.1.el10_3.src.rpm	Redistributable, no modification permitted
+ocl-icd	2.3.2-8.el10	x86_64	ocl-icd-2.3.2-8.el10.src.rpm	BSD-2-Clause
+oniguruma	6.9.9-7.el10	x86_64	oniguruma-6.9.9-7.el10.src.rpm	BSD-2-Clause
+opencryptoki	3.27.0-1.el10	x86_64	opencryptoki-3.27.0-1.el10.src.rpm	CPL-1.0
+opencryptoki-ccatok	3.27.0-1.el10	x86_64	opencryptoki-3.27.0-1.el10.src.rpm	CPL-1.0
+opencryptoki-icsftok	3.27.0-1.el10	x86_64	opencryptoki-3.27.0-1.el10.src.rpm	CPL-1.0
+opencryptoki-libs	3.27.0-1.el10	x86_64	opencryptoki-3.27.0-1.el10.src.rpm	CPL-1.0
+opencryptoki-swtok	3.27.0-1.el10	x86_64	opencryptoki-3.27.0-1.el10.src.rpm	CPL-1.0
+openldap	2.6.13-1.el10	x86_64	openldap-2.6.13-1.el10.src.rpm	OLDAP-2.8
+openldap-clients	2.6.13-1.el10	x86_64	openldap-2.6.13-1.el10.src.rpm	OLDAP-2.8
+opensc	0.27.1-1.el10	x86_64	opensc-0.27.1-1.el10.src.rpm	LGPL-2.1-or-later AND BSD-3-Clause
+opensc-libs	0.27.1-1.el10	x86_64	opensc-0.27.1-1.el10.src.rpm	LGPL-2.1-or-later AND BSD-3-Clause
+openscap	1.4.4-1.el10_2.alma.1	x86_64	openscap-1.4.4-1.el10_2.alma.1.src.rpm	LGPL-2.1-or-later
+openscap-scanner	1.4.4-1.el10_2.alma.1	x86_64	openscap-1.4.4-1.el10_2.alma.1.src.rpm	LGPL-2.1-or-later
+opensm	3.3.24-14.el10_2	x86_64	opensm-3.3.24-14.el10_2.src.rpm	GPL-2.0-only OR Linux-OpenIB
+opensm-libs	3.3.24-14.el10_2	x86_64	opensm-3.3.24-14.el10_2.src.rpm	GPL-2.0-only OR Linux-OpenIB
+openssh	9.9p1-33.el10_3.alma.1	x86_64	openssh-9.9p1-33.el10_3.alma.1.src.rpm	BSD-3-Clause AND BSD-2-Clause AND ISC AND SSH-OpenSSH AND ssh-keyscan AND snprintf AND LicenseRef-Fedora-Public-Domain AND X11-distribute-modifications-variant
+openssh	9.9p1-34.el10_3.alma.1	x86_64	openssh-9.9p1-34.el10_3.alma.1.src.rpm	BSD-3-Clause AND BSD-2-Clause AND ISC AND SSH-OpenSSH AND ssh-keyscan AND snprintf AND LicenseRef-Fedora-Public-Domain AND X11-distribute-modifications-variant
+openssh-clients	9.9p1-33.el10_3.alma.1	x86_64	openssh-9.9p1-33.el10_3.alma.1.src.rpm	BSD-3-Clause AND BSD-2-Clause AND ISC AND SSH-OpenSSH AND ssh-keyscan AND snprintf AND LicenseRef-Fedora-Public-Domain AND X11-distribute-modifications-variant
+openssh-clients	9.9p1-34.el10_3.alma.1	x86_64	openssh-9.9p1-34.el10_3.alma.1.src.rpm	BSD-3-Clause AND BSD-2-Clause AND ISC AND SSH-OpenSSH AND ssh-keyscan AND snprintf AND LicenseRef-Fedora-Public-Domain AND X11-distribute-modifications-variant
+openssh-server	9.9p1-33.el10_3.alma.1	x86_64	openssh-9.9p1-33.el10_3.alma.1.src.rpm	BSD-3-Clause AND BSD-2-Clause AND ISC AND SSH-OpenSSH AND ssh-keyscan AND snprintf AND LicenseRef-Fedora-Public-Domain AND X11-distribute-modifications-variant
+openssh-server	9.9p1-34.el10_3.alma.1	x86_64	openssh-9.9p1-34.el10_3.alma.1.src.rpm	BSD-3-Clause AND BSD-2-Clause AND ISC AND SSH-OpenSSH AND ssh-keyscan AND snprintf AND LicenseRef-Fedora-Public-Domain AND X11-distribute-modifications-variant
+openssl	3.5.10-1.el10_3.alma.1	x86_64	openssl-3.5.10-1.el10_3.alma.1.src.rpm	Apache-2.0
+openssl	3.5.9-1.el10_3.alma.1	x86_64	openssl-3.5.9-1.el10_3.alma.1.src.rpm	Apache-2.0
+openssl-fips-provider	3.5.10-1.el10_3.alma.1	x86_64	openssl-3.5.10-1.el10_3.alma.1.src.rpm	Apache-2.0
+openssl-fips-provider	3.5.9-1.el10_3.alma.1	x86_64	openssl-3.5.9-1.el10_3.alma.1.src.rpm	Apache-2.0
+openssl-libs	3.5.10-1.el10_3.alma.1	x86_64	openssl-3.5.10-1.el10_3.alma.1.src.rpm	Apache-2.0
+openssl-libs	3.5.9-1.el10_3.alma.1	x86_64	openssl-3.5.9-1.el10_3.alma.1.src.rpm	Apache-2.0
+os-prober	1.81-9.el10	x86_64	os-prober-1.81-9.el10.src.rpm	GPL-2.0-or-later AND GPL-1.0-or-later
+p11-kit	0.26.4-1.el10_2	x86_64	p11-kit-0.26.4-1.el10_2.src.rpm	BSD-3-Clause
+p11-kit-trust	0.26.4-1.el10_2	x86_64	p11-kit-0.26.4-1.el10_2.src.rpm	BSD-3-Clause
+pam	1.6.1-11.el10	x86_64	pam-1.6.1-11.el10.src.rpm	BSD-3-Clause AND GPL-2.0-or-later
+pam-libs	1.6.1-11.el10	x86_64	pam-1.6.1-11.el10.src.rpm	BSD-3-Clause AND GPL-2.0-or-later
+parted	3.6-7.el10	x86_64	parted-3.6-7.el10.src.rpm	GPL-3.0-or-later
+pciutils	3.13.0-6.el10	x86_64	pciutils-3.13.0-6.el10.src.rpm	GPL-2.0-or-later
+pciutils-libs	3.13.0-6.el10	x86_64	pciutils-3.13.0-6.el10.src.rpm	GPL-2.0-or-later
+pcp-conf	7.1.5-7.el10_3	x86_64	pcp-7.1.5-7.el10_3.src.rpm	LGPL-2.1-or-later
+pcp-libs	7.1.5-7.el10_3	x86_64	pcp-7.1.5-7.el10_3.src.rpm	LGPL-2.1-or-later
+pcre2	10.44-1.5.el10_2	x86_64	pcre2-10.44-1.5.el10_2.src.rpm	BSD-3-Clause AND FSFULLR AND X11 AND GPL-2.0-or-later AND FSFAP AND FSFUL AND GPL-3.0-or-later
+pcre2-syntax	10.44-1.5.el10_2	noarch	pcre2-10.44-1.5.el10_2.src.rpm	BSD-3-Clause AND FSFULLR AND X11 AND GPL-2.0-or-later AND FSFAP AND FSFUL AND GPL-3.0-or-later
+pcsc-lite	2.2.3-2.el10	x86_64	pcsc-lite-2.2.3-2.el10.src.rpm	BSD-3-Clause AND BSD-2-Clause AND GPL-3.0-or-later
+pcsc-lite-ccid	1.6.0-2.el10	x86_64	pcsc-lite-ccid-1.6.0-2.el10.src.rpm	BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later
+pcsc-lite-libs	2.2.3-2.el10	x86_64	pcsc-lite-2.2.3-2.el10.src.rpm	BSD-3-Clause AND BSD-2-Clause AND GPL-3.0-or-later
+perftest	25.10.0.0.128-2.el10_2	x86_64	perftest-25.10.0.0.128-2.el10_2.src.rpm	GPL-2.0-only OR BSD-2-Clause
+pigz	2.8-7.el10	x86_64	pigz-2.8-7.el10.src.rpm	Zlib
+pkcs11-provider	1.0-3.el10_0	x86_64	pkcs11-provider-1.0-3.el10_0.src.rpm	Apache-2.0
+pkgconf	2.1.0-3.el10	x86_64	pkgconf-2.1.0-3.el10.src.rpm	ISC
+pkgconf-m4	2.1.0-3.el10	noarch	pkgconf-2.1.0-3.el10.src.rpm	GPLv2+ with exceptions
+pkgconf-pkg-config	2.1.0-3.el10	x86_64	pkgconf-2.1.0-3.el10.src.rpm	ISC
+plocate	1.1.22-11.el10	x86_64	plocate-1.1.22-11.el10.src.rpm	GPL-2.0-or-later AND GPL-2.0-only
+policycoreutils	3.11-1.el10	x86_64	policycoreutils-3.11-1.el10.src.rpm	GPL-2.0-or-later
+policycoreutils-newrole	3.11-1.el10	x86_64	policycoreutils-3.11-1.el10.src.rpm	GPL-2.0-or-later
+policycoreutils-python-utils	3.11-1.el10	noarch	policycoreutils-3.11-1.el10.src.rpm	GPL-2.0-or-later
+polkit	125-6.el10	x86_64	polkit-125-6.el10.src.rpm	LGPL-2.0-or-later
+polkit-libs	125-6.el10	x86_64	polkit-125-6.el10.src.rpm	LGPL-2.0-or-later
+polkit-pkla-compat	0.1-30.el10	x86_64	polkit-pkla-compat-0.1-30.el10.src.rpm	LGPL-2.0-or-later
+popt	1.19-8.el10	x86_64	popt-1.19-8.el10.src.rpm	MIT AND LicenseRef-Fedora-Public-Domain
+ppp	2.5.0-13.el10	x86_64	ppp-2.5.0-13.el10.src.rpm	bsd-3-clause AND zlib AND licenseref-fedora-public-domain AND bsd-attribution-hpnd-disclaimer AND bsd-4.3tahoe AND bsd-4-clause-uc AND apache-2.0 AND lgpl-2.0-or-later AND (gpl-2.0-or-later OR bsd-2-clause OR bsd-3-clause OR bsd-4-clause) AND gpl-2.0-or-later AND xlock AND gpl-1.0-or-later AND mackerras-3-clause-acknowledgment AND mackerras-3-clause AND hpnd-fenneberg-Livingston AND sun-ppp AND hpnd-inria-imag AND sun-ppp-2000
+prefixdevname	0.2.0-4.el10	x86_64	rust-prefixdevname-0.2.0-4.el10.src.rpm	MIT AND (MIT OR Apache-2.0) AND (Unlicense OR MIT) AND Unicode-DFS-2016
+procps-ng	4.0.4-13.el10	x86_64	procps-ng-4.0.4-13.el10.src.rpm	GPL-2.0-or-later AND LGPL-2.0-or-later AND LGPL-2.1-or-later
+protobuf	3.19.6-15.el10_1	x86_64	protobuf-3.19.6-15.el10_1.src.rpm	BSD-3-Clause
+protobuf-c	1.5.0-6.el10	x86_64	protobuf-c-1.5.0-6.el10.src.rpm	BSD-2-Clause
+psacct	6.6.4-26.el10	x86_64	psacct-6.6.4-26.el10.src.rpm	GPL-3.0-or-later
+psmisc	23.6-8.el10	x86_64	psmisc-23.6-8.el10.src.rpm	GPL-2.0-or-later
+publicsuffix-list-dafsa	20240107-5.el10	noarch	publicsuffix-list-20240107-5.el10.src.rpm	MPL-2.0
+python-unversioned-command	3.12.16-3.el10_3	noarch	python3.12-3.12.16-3.el10_3.src.rpm	Python-2.0.1
+python3	3.12.16-2.el10_3	x86_64	python3.12-3.12.16-2.el10_3.src.rpm	Python-2.0.1
+python3	3.12.16-3.el10_3	x86_64	python3.12-3.12.16-3.el10_3.src.rpm	Python-2.0.1
+python3-attrs	23.2.0-7.el10	noarch	python-attrs-23.2.0-7.el10.src.rpm	MIT
+python3-audit	4.2.1-3.el10	x86_64	audit-4.2.1-3.el10.src.rpm	LGPL-2.0-or-later
+python3-botocore	1.35.81-1.el10_0	noarch	python-botocore-1.35.81-1.el10_0.src.rpm	Apache-2.0
+python3-charset-normalizer	3.4.2-1.el10	noarch	python-charset-normalizer-3.4.2-1.el10.src.rpm	MIT
+python3-cloud-what	1.30.16-1.el10.alma.1	x86_64	subscription-manager-1.30.16-1.el10.alma.1.src.rpm	GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.1-or-later
+python3-configshell	1.1.30-9.el10	noarch	python-configshell-1.1.30-9.el10.src.rpm	Apache-2.0
+python3-dasbus	1.7-8.el10	noarch	python-dasbus-1.7-8.el10.src.rpm	LGPL-2.1-or-later
+python3-dateutil	2.9.0.post0-1.el10_0	noarch	python-dateutil-2.9.0.post0-1.el10_0.src.rpm	(Apache-2.0 AND BSD-3-Clause) OR BSD-3-Clause
+python3-dbus	1.3.2-8.el10	x86_64	dbus-python-1.3.2-8.el10.src.rpm	MIT
+python3-decorator	5.1.1-12.el10	noarch	python-decorator-5.1.1-12.el10.src.rpm	BSD-2-Clause
+python3-distro	1.9.0-5.el10	noarch	python-distro-1.9.0-5.el10.src.rpm	Apache-2.0
+python3-dnf	4.20.0-28.el10.alma.1	noarch	dnf-4.20.0-28.el10.alma.1.src.rpm	GPL-2.0-or-later AND GPL-1.0-only
+python3-dnf-plugins-core	4.7.0-12.el10	noarch	dnf-plugins-core-4.7.0-12.el10.src.rpm	GPL-2.0-or-later
+python3-file-magic	5.45-12.el10	noarch	file-5.45-12.el10.src.rpm	BSD-2-Clause-Darwin AND BSD-2-Clause
+python3-firewall	2.4.3-4.el10_2	noarch	firewalld-2.4.3-4.el10_2.src.rpm	GPL-2.0-or-later
+python3-gobject-base	3.46.0-7.el10	x86_64	pygobject3-3.46.0-7.el10.src.rpm	LGPL-2.1-or-later
+python3-gobject-base-noarch	3.46.0-7.el10	noarch	pygobject3-3.46.0-7.el10.src.rpm	LGPL-2.1-or-later
+python3-hawkey	0.73.1-17.el10.alma.1	x86_64	libdnf-0.73.1-17.el10.alma.1.src.rpm	LGPL-2.1-or-later
+python3-idna	3.7-6.el10_2	noarch	python-idna-3.7-6.el10_2.src.rpm	BSD-3-Clause
+python3-iniparse	0.5-10.el10	noarch	python-iniparse-0.5-10.el10.src.rpm	MIT and Python
+python3-inotify	0.9.6-36.el10	noarch	python-inotify-0.9.6-36.el10.src.rpm	MIT
+python3-jmespath	1.0.1-8.el10	noarch	python-jmespath-1.0.1-8.el10.src.rpm	MIT
+python3-jsonschema	4.19.1-7.el10	noarch	python-jsonschema-4.19.1-7.el10.src.rpm	MIT
+python3-jsonschema-specifications	2023.11.2-6.el10	noarch	python-jsonschema-specifications-2023.11.2-6.el10.src.rpm	MIT
+python3-kmod	0.9.2-6.el10	x86_64	python-kmod-0.9.2-6.el10.src.rpm	LGPL-2.0-or-later
+python3-libcomps	0.1.21-3.el10	x86_64	libcomps-0.1.21-3.el10.src.rpm	GPL-2.0-or-later
+python3-libdnf	0.73.1-17.el10.alma.1	x86_64	libdnf-0.73.1-17.el10.alma.1.src.rpm	LGPL-2.1-or-later
+python3-librepo	1.19.0-1.el10	x86_64	librepo-1.19.0-1.el10.src.rpm	LGPL-2.1-or-later
+python3-libs	3.12.16-2.el10_3	x86_64	python3.12-3.12.16-2.el10_3.src.rpm	Python-2.0.1 AND CC0-1.0
+python3-libs	3.12.16-3.el10_3	x86_64	python3.12-3.12.16-3.el10_3.src.rpm	Python-2.0.1 AND CC0-1.0
+python3-libselinux	3.11-2.el10	x86_64	libselinux-3.11-2.el10.src.rpm	LicenseRef-Fedora-Public-Domain
+python3-libsemanage	3.11-1.el10	x86_64	libsemanage-3.11-1.el10.src.rpm	LGPL-2.1-or-later
+python3-libxml2	2.12.5-15.el10_3.3	x86_64	libxml2-2.12.5-15.el10_3.3.src.rpm	MIT AND ISC-Veillard AND W3C
+python3-libzfs	2.4.2-2.lab1.el10	x86_64	python3-libzfs-2.4.2-2.lab1.el10.src.rpm	BSD-2-Clause
+python3-linux-procfs	0.7.4-1.el10	noarch	python-linux-procfs-0.7.4-1.el10.src.rpm	GPL-2.0-only
+python3-nftables	1.1.5-6.el10_2	x86_64	nftables-1.1.5-6.el10_2.src.rpm	GPL-2.0-only
+python3-packaging	24.2-2.el10	noarch	python-packaging-24.2-2.el10.src.rpm	BSD-2-Clause OR Apache-2.0
+python3-pexpect	4.9.0-6.el10	noarch	python-pexpect-4.9.0-6.el10.src.rpm	ISC AND BSD-3-Clause
+python3-pip	23.3.2-11.el10_2	noarch	python-pip-23.3.2-11.el10_2.src.rpm	MIT AND Python-2.0.1 AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND LGPL-2.1-only AND MPL-2.0 AND (Apache-2.0 OR BSD-2-Clause)
+python3-pip-wheel	23.3.2-11.el10_2	noarch	python-pip-23.3.2-11.el10_2.src.rpm	MIT AND Python-2.0.1 AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND LGPL-2.1-only AND MPL-2.0 AND (Apache-2.0 OR BSD-2-Clause)
+python3-policycoreutils	3.11-1.el10	noarch	policycoreutils-3.11-1.el10.src.rpm	GPL-2.0-or-later
+python3-ptyprocess	0.7.0-9.el10	noarch	python-ptyprocess-0.7.0-9.el10.src.rpm	ISC
+python3-pyparsing	3.1.1-7.el10	noarch	pyparsing-3.1.1-7.el10.src.rpm	MIT
+python3-pyudev	0.24.1-10.el10	noarch	python-pyudev-0.24.1-10.el10.src.rpm	LGPL-2.1-or-later
+python3-pyyaml	6.0.1-19.el10	x86_64	PyYAML-6.0.1-19.el10.src.rpm	MIT
+python3-referencing	0.31.1-6.el10	noarch	python-referencing-0.31.1-6.el10.src.rpm	MIT
+python3-requests	2.32.4-1.el10_0	noarch	python-requests-2.32.4-1.el10_0.src.rpm	Apache-2.0
+python3-rpds-py	0.17.1-6.el10	x86_64	python-rpds-py-0.17.1-6.el10.src.rpm	MIT AND Apache-2.0 AND (MIT OR Apache-2.0) AND MPL-2.0
+python3-rpm	4.19.1.1-29.el10_3.alma.1	x86_64	rpm-4.19.1.1-29.el10_3.alma.1.src.rpm	GPL-2.0-or-later
+python3-rpm	4.19.1.1-31.el10_3.alma.2	x86_64	rpm-4.19.1.1-31.el10_3.alma.2.src.rpm	GPL-2.0-or-later
+python3-setools	4.7.1-1.1.el10_3	x86_64	setools-4.7.1-1.1.el10_3.src.rpm	LGPL-2.1-only
+python3-setuptools	69.0.3-12.el10_0	noarch	python-setuptools-69.0.3-12.el10_0.src.rpm	MIT AND Apache-2.0 AND (BSD-2-Clause OR Apache-2.0) AND Python-2.0.1
+python3-six	1.16.0-16.el10	noarch	python-six-1.16.0-16.el10.src.rpm	MIT
+python3-subscription-manager-rhsm	1.30.16-1.el10.alma.1	x86_64	subscription-manager-1.30.16-1.el10.alma.1.src.rpm	GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.1-or-later
+python3-systemd	235-11.el10	x86_64	python-systemd-235-11.el10.src.rpm	LGPL-2.1-or-later
+python3-typing-extensions	4.9.0-6.el10	noarch	python-typing-extensions-4.9.0-6.el10.src.rpm	PSF-2.0
+python3-urllib3	1.26.19-4.el10_2.2	noarch	python-urllib3-1.26.19-4.el10_2.2.src.rpm	MIT
+python3-urllib3	1.26.19-7.el10_3	noarch	python-urllib3-1.26.19-7.el10_3.src.rpm	MIT
+python3-urwid	2.5.3-4.el10_2.5	x86_64	python-urwid-2.5.3-4.el10_2.5.src.rpm	LGPL-2.1-or-later AND MIT
+python3-wcwidth	0.2.13-1.el10	noarch	python-wcwidth-0.2.13-1.el10.src.rpm	MIT
+quota	4.09-10.el10	x86_64	quota-4.09-10.el10.src.rpm	GPL-2.0-only AND GPL-2.0-or-later
+quota-nls	4.09-10.el10	noarch	quota-4.09-10.el10.src.rpm	LGPL-2.1-or-later AND GPL-2.0-only AND GPL-2.0-or-later
+rdma-core	61.0-2.el10_2	x86_64	rdma-core-61.0-2.el10_2.src.rpm	GPLv2 or BSD
+readline	8.2-11.el10	x86_64	readline-8.2-11.el10.src.rpm	GPL-3.0-or-later AND GPL-2.0-or-later AND GFDL-1.3-no-invariants-or-later
+readonly-root	10.26-2.el10	noarch	initscripts-10.26-2.el10.src.rpm	GPL-2.0-only
+realmd	0.17.1-14.el10	x86_64	realmd-0.17.1-14.el10.src.rpm	LGPL-2.1-or-later
+realtek-firmware	20261111-26.1.el10_3	noarch	linux-firmware-20261111-26.1.el10_3.src.rpm	Redistributable, no modification permitted
+rear	2.9-6.el10	x86_64	rear-2.9-6.el10.src.rpm	GPL-3.0-or-later AND LGPL-2.1-or-later
+redhat-mono-vf-fonts	4.1.0-1.el10	noarch	redhat-fonts-4.1.0-1.el10.src.rpm	OFL-1.1-RFN AND CC-BY-SA-4.0
+redhat-text-vf-fonts	4.1.0-1.el10	noarch	redhat-fonts-4.1.0-1.el10.src.rpm	OFL-1.1-RFN AND CC-BY-SA-4.0
+restore	0.4-0.59.b47.el10	x86_64	restore-0.4-0.59.b47.el10.src.rpm	BSD-3-Clause
+rmt	1.6-18.el10_0.alma.1	x86_64	star-1.6-18.el10_0.alma.1.src.rpm	CDDL-1.0 AND GPL-2.0-only
+rng-tools	6.17-10.el10	x86_64	rng-tools-6.17-10.el10.src.rpm	GPL-2.0-or-later
+rootfiles	8.1-54.el10	noarch	rootfiles-8.1-54.el10.src.rpm	LicenseRef-Not-Copyrightable
+rpcbind	1.2.9-0.el10_3.2	x86_64	rpcbind-1.2.9-0.el10_3.2.src.rpm	BSD-3-Clause
+rpm	4.19.1.1-29.el10_3.alma.1	x86_64	rpm-4.19.1.1-29.el10_3.alma.1.src.rpm	GPL-2.0-or-later
+rpm	4.19.1.1-31.el10_3.alma.2	x86_64	rpm-4.19.1.1-31.el10_3.alma.2.src.rpm	GPL-2.0-or-later
+rpm-build-libs	4.19.1.1-29.el10_3.alma.1	x86_64	rpm-4.19.1.1-29.el10_3.alma.1.src.rpm	GPL-2.0-or-later
+rpm-build-libs	4.19.1.1-31.el10_3.alma.2	x86_64	rpm-4.19.1.1-31.el10_3.alma.2.src.rpm	GPL-2.0-or-later
+rpm-libs	4.19.1.1-29.el10_3.alma.1	x86_64	rpm-4.19.1.1-29.el10_3.alma.1.src.rpm	GPL-2.0-or-later OR LGPL-2.1-or-later
+rpm-libs	4.19.1.1-31.el10_3.alma.2	x86_64	rpm-4.19.1.1-31.el10_3.alma.2.src.rpm	GPL-2.0-or-later OR LGPL-2.1-or-later
+rpm-plugin-audit	4.19.1.1-29.el10_3.alma.1	x86_64	rpm-4.19.1.1-29.el10_3.alma.1.src.rpm	GPL-2.0-or-later
+rpm-plugin-audit	4.19.1.1-31.el10_3.alma.2	x86_64	rpm-4.19.1.1-31.el10_3.alma.2.src.rpm	GPL-2.0-or-later
+rpm-plugin-fapolicyd	4.19.1.1-29.el10_3.alma.1	x86_64	rpm-4.19.1.1-29.el10_3.alma.1.src.rpm	GPL-2.0-or-later
+rpm-plugin-selinux	4.19.1.1-29.el10_3.alma.1	x86_64	rpm-4.19.1.1-29.el10_3.alma.1.src.rpm	GPL-2.0-or-later
+rpm-plugin-selinux	4.19.1.1-31.el10_3.alma.2	x86_64	rpm-4.19.1.1-31.el10_3.alma.2.src.rpm	GPL-2.0-or-later
+rpm-plugin-syslog	4.19.1.1-29.el10_3.alma.1	x86_64	rpm-4.19.1.1-29.el10_3.alma.1.src.rpm	GPL-2.0-or-later
+rpm-plugin-syslog	4.19.1.1-31.el10_3.alma.2	x86_64	rpm-4.19.1.1-31.el10_3.alma.2.src.rpm	GPL-2.0-or-later
+rpm-plugin-systemd-inhibit	4.19.1.1-31.el10_3.alma.2	x86_64	rpm-4.19.1.1-31.el10_3.alma.2.src.rpm	GPL-2.0-or-later
+rpm-sequoia	1.10.2.3-1.el10	x86_64	rust-rpm-sequoia-1.10.2.3-1.el10.src.rpm	LGPL-2.0-or-later AND Apache-2.0 AND BSL-1.0 AND MIT AND Unicode-DFS-2016 AND (Apache-2.0 OR MIT) AND (MIT OR Apache-2.0 OR Zlib) AND (Unlicense OR MIT)
+rpm-sign	4.19.1.1-29.el10_3.alma.1	x86_64	rpm-4.19.1.1-29.el10_3.alma.1.src.rpm	GPL-2.0-or-later
+rpm-sign-libs	4.19.1.1-29.el10_3.alma.1	x86_64	rpm-4.19.1.1-29.el10_3.alma.1.src.rpm	GPL-2.0-or-later
+rpm-sign-libs	4.19.1.1-31.el10_3.alma.2	x86_64	rpm-4.19.1.1-31.el10_3.alma.2.src.rpm	GPL-2.0-or-later
+rsync	3.5.0-3.el10_2	x86_64	rsync-3.5.0-3.el10_2.src.rpm	GPL-3.0-or-later
+rsyslog	8.2604.0-5.el10_3.1	x86_64	rsyslog-8.2604.0-5.el10_3.1.src.rpm	GPL-3.0-or-later AND Apache-2.0
+rsyslog-gnutls	8.2604.0-5.el10_3.1	x86_64	rsyslog-8.2604.0-5.el10_3.1.src.rpm	GPL-3.0-or-later AND Apache-2.0
+samba	4.24.5-101.el10	x86_64	samba-4.24.5-101.el10.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+samba	4.24.5-102.el10_3	x86_64	samba-4.24.5-102.el10_3.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+samba-client	4.24.5-102.el10_3	x86_64	samba-4.24.5-102.el10_3.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+samba-client-libs	4.24.5-101.el10	x86_64	samba-4.24.5-101.el10.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+samba-client-libs	4.24.5-102.el10_3	x86_64	samba-4.24.5-102.el10_3.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+samba-common	4.24.5-101.el10	noarch	samba-4.24.5-101.el10.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+samba-common	4.24.5-102.el10_3	noarch	samba-4.24.5-102.el10_3.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+samba-common-tools	4.24.5-101.el10	x86_64	samba-4.24.5-101.el10.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+samba-common-tools	4.24.5-102.el10_3	x86_64	samba-4.24.5-102.el10_3.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+samba-core-libs	4.24.5-101.el10	x86_64	samba-4.24.5-101.el10.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+samba-core-libs	4.24.5-102.el10_3	x86_64	samba-4.24.5-102.el10_3.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+samba-dcerpc	4.24.5-101.el10	x86_64	samba-4.24.5-101.el10.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+samba-dcerpc	4.24.5-102.el10_3	x86_64	samba-4.24.5-102.el10_3.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+samba-ldb-ldap-modules	4.24.5-101.el10	x86_64	samba-4.24.5-101.el10.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+samba-ldb-ldap-modules	4.24.5-102.el10_3	x86_64	samba-4.24.5-102.el10_3.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+samba-libs	4.24.5-101.el10	x86_64	samba-4.24.5-101.el10.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+samba-libs	4.24.5-102.el10_3	x86_64	samba-4.24.5-102.el10_3.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+samba-ndr-libs	4.24.5-101.el10	x86_64	samba-4.24.5-101.el10.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+samba-ndr-libs	4.24.5-102.el10_3	x86_64	samba-4.24.5-102.el10_3.src.rpm	GPL-3.0-or-later AND LGPL-3.0-or-later
+scap-security-guide	0.1.82-2.el10_2.alma.1	noarch	scap-security-guide-0.1.82-2.el10_2.alma.1.src.rpm	BSD-3-Clause
+sed	4.9-5.el10	x86_64	sed-4.9-5.el10.src.rpm	GPL-3.0-or-later
+selinux-policy	42.1.27-2.el10_3.2	noarch	selinux-policy-42.1.27-2.el10_3.2.src.rpm	GPL-2.0-or-later
+selinux-policy-mls	42.1.27-2.el10_3.2	noarch	selinux-policy-42.1.27-2.el10_3.2.src.rpm	GPL-2.0-or-later
+selinux-policy-targeted	42.1.27-2.el10_3.2	noarch	selinux-policy-42.1.27-2.el10_3.2.src.rpm	GPL-2.0-or-later
+setroubleshoot-plugins	3.3.15-3.el10	noarch	setroubleshoot-plugins-3.3.15-3.el10.src.rpm	GPL-2.0-or-later
+setroubleshoot-server	3.3.37-2.el10	x86_64	setroubleshoot-3.3.37-2.el10.src.rpm	GPL-2.0-or-later
+setserial	2.17-63.el10	x86_64	setserial-2.17-63.el10.src.rpm	GPL-1.0-or-later
+setup	2.14.5-7.el10	noarch	setup-2.14.5-7.el10.src.rpm	LicenseRef-Fedora-Public-Domain
+sg3_utils	1.48-10.el10	x86_64	sg3_utils-1.48-10.el10.src.rpm	GPL-2.0-or-later AND BSD-2-Clause
+sg3_utils-libs	1.48-10.el10	x86_64	sg3_utils-1.48-10.el10.src.rpm	GPL-2.0-or-later AND BSD-2-Clause
+shadow-utils	4.15.0-13.el10	x86_64	shadow-utils-4.15.0-13.el10.src.rpm	BSD-3-Clause AND GPL-2.0-or-later
+shadow-utils	4.15.0-13.el10_3.1	x86_64	shadow-utils-4.15.0-13.el10_3.1.src.rpm	BSD-3-Clause AND GPL-2.0-or-later
+shared-mime-info	2.3-8.el10	x86_64	shared-mime-info-2.3-8.el10.src.rpm	GPL-2.0-or-later
+shim-x64	16.1-4.el10.alma.1	x86_64	shim-16.1-4.el10.alma.1.src.rpm	BSD
+slang	2.3.3-8.el10	x86_64	slang-2.3.3-8.el10.src.rpm	GPL-2.0-or-later
+smartmontools	7.4-9.el10	x86_64	smartmontools-7.4-9.el10.src.rpm	GPL-2.0-or-later
+smartmontools-selinux	7.4-9.el10	noarch	smartmontools-7.4-9.el10.src.rpm	GPL-2.0-or-later
+snappy	1.1.10-7.el10	x86_64	snappy-1.1.10-7.el10.src.rpm	BSD-3-Clause
+sos	4.11.2-7.el10_3	noarch	sos-4.11.2-7.el10_3.src.rpm	GPL-2.0-or-later
+sqlite	3.46.1-8.el10_3	x86_64	sqlite-3.46.1-8.el10_3.src.rpm	blessing
+sqlite-libs	3.46.1-6.el10_2	x86_64	sqlite-3.46.1-6.el10_2.src.rpm	blessing
+sqlite-libs	3.46.1-8.el10_3	x86_64	sqlite-3.46.1-8.el10_3.src.rpm	blessing
+squashfs-tools	4.6.1-6.el10	x86_64	squashfs-tools-4.6.1-6.el10.src.rpm	GPL-2.0-or-later
+srp_daemon	61.0-2.el10_2	x86_64	rdma-core-61.0-2.el10_2.src.rpm	GPLv2 or BSD
+sscg	4.0.3-2.el10	x86_64	sscg-4.0.3-2.el10.src.rpm	GPL-3.0-or-later WITH cryptsetup-OpenSSL-exception
+sssd	2.13.1-3.el10_3	x86_64	sssd-2.13.1-3.el10_3.src.rpm	GPL-3.0-or-later
+sssd-ad	2.13.1-3.el10_3	x86_64	sssd-2.13.1-3.el10_3.src.rpm	GPL-3.0-or-later
+sssd-client	2.13.1-3.el10_3	x86_64	sssd-2.13.1-3.el10_3.src.rpm	LGPL-3.0-or-later
+sssd-common	2.13.1-3.el10_3	x86_64	sssd-2.13.1-3.el10_3.src.rpm	GPL-3.0-or-later
+sssd-common-pac	2.13.1-3.el10_3	x86_64	sssd-2.13.1-3.el10_3.src.rpm	GPL-3.0-or-later
+sssd-ipa	2.13.1-3.el10_3	x86_64	sssd-2.13.1-3.el10_3.src.rpm	GPL-3.0-or-later
+sssd-kcm	2.13.1-3.el10_3	x86_64	sssd-2.13.1-3.el10_3.src.rpm	GPL-3.0-or-later
+sssd-krb5	2.13.1-3.el10_3	x86_64	sssd-2.13.1-3.el10_3.src.rpm	GPL-3.0-or-later
+sssd-krb5-common	2.13.1-3.el10_3	x86_64	sssd-2.13.1-3.el10_3.src.rpm	GPL-3.0-or-later
+sssd-ldap	2.13.1-3.el10_3	x86_64	sssd-2.13.1-3.el10_3.src.rpm	GPL-3.0-or-later
+sssd-nfs-idmap	2.13.1-3.el10_3	x86_64	sssd-2.13.1-3.el10_3.src.rpm	GPL-3.0-or-later
+sssd-proxy	2.13.1-3.el10_3	x86_64	sssd-2.13.1-3.el10_3.src.rpm	GPL-3.0-or-later
+strace	6.12-3.el10	x86_64	strace-6.12-3.el10.src.rpm	LGPL-2.1-or-later AND GPL-2.0-or-later AND GPL-3.0-or-later AND BSD-2-Clause AND BSD-3-Clause AND (GPL-1.0-or-later WITH Linux-syscall-note) AND (GPL-2.0-or-later WITH Linux-syscall-note) AND (GPL-2.0-only WITH Linux-syscall-note) AND (LGPL-2.0-or-later WITH Linux-syscall-note) AND (LGPL-2.1-or-later WITH Linux-syscall-note) AND ((GPL-2.0-only WITH Linux-syscall-note) OR Linux-OpenIB) AND ((GPL-2.0-only WITH Linux-syscall-note) OR MIT) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR BSD-3-Clause) AND ISC AND X11 AND FSFAP AND FSFUL AND FSFULLR AND FSFULLRWD
+stunnel	5.72-8.el10	x86_64	stunnel-5.72-8.el10.src.rpm	GPL-2.0-or-later WITH stunnel-exception AND MIT
+subscription-manager	1.30.16-1.el10.alma.1	x86_64	subscription-manager-1.30.16-1.el10.alma.1.src.rpm	GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.1-or-later
+subscription-manager-rhsm-certificates	20220623-6.el10	noarch	subscription-manager-rhsm-certificates-20220623-6.el10.src.rpm	GPL-2.0-only
+sudo	1.9.17-10.p2.el10_3.13	x86_64	sudo-1.9.17-10.p2.el10_3.13.src.rpm	ISC
+symlinks	1.7-13.el10	x86_64	symlinks-1.7-13.el10.src.rpm	Symlinks
+syslinux	6.04-0.35.el10.alma.2	x86_64	syslinux-6.04-0.35.el10.alma.2.src.rpm	GPL-2.0-or-later
+syslinux-extlinux	6.04-0.35.el10.alma.2	x86_64	syslinux-6.04-0.35.el10.alma.2.src.rpm	GPL-2.0-or-later
+syslinux-extlinux-nonlinux	6.04-0.35.el10.alma.2	noarch	syslinux-6.04-0.35.el10.alma.2.src.rpm	GPL-2.0-or-later
+syslinux-nonlinux	6.04-0.35.el10.alma.2	noarch	syslinux-6.04-0.35.el10.alma.2.src.rpm	GPL-2.0-or-later
+sysstat	12.7.6-4.el10	x86_64	sysstat-12.7.6-4.el10.src.rpm	GPL-2.0-or-later
+systemd	257-33.el10.alma.2	x86_64	systemd-257-33.el10.alma.2.src.rpm	LGPL-2.1-or-later AND MIT AND GPL-2.0-or-later
+systemd	257-33.el10_3.4.alma.1	x86_64	systemd-257-33.el10_3.4.alma.1.src.rpm	LGPL-2.1-or-later AND MIT AND GPL-2.0-or-later
+systemd-libs	257-33.el10.alma.2	x86_64	systemd-257-33.el10.alma.2.src.rpm	LGPL-2.1-or-later AND MIT
+systemd-libs	257-33.el10_3.4.alma.1	x86_64	systemd-257-33.el10_3.4.alma.1.src.rpm	LGPL-2.1-or-later AND MIT
+systemd-pam	257-33.el10.alma.2	x86_64	systemd-257-33.el10.alma.2.src.rpm	LGPL-2.1-or-later AND MIT AND GPL-2.0-or-later
+systemd-pam	257-33.el10_3.4.alma.1	x86_64	systemd-257-33.el10_3.4.alma.1.src.rpm	LGPL-2.1-or-later AND MIT AND GPL-2.0-or-later
+systemd-udev	257-33.el10.alma.2	x86_64	systemd-257-33.el10.alma.2.src.rpm	LGPL-2.1-or-later
+systemd-udev	257-33.el10_3.4.alma.1	x86_64	systemd-257-33.el10_3.4.alma.1.src.rpm	LGPL-2.1-or-later
+tar	1.35-13.el10_2	x86_64	tar-1.35-13.el10_2.src.rpm	GPL-3.0-or-later
+tboot	1.11.12-1.el10	x86_64	tboot-1.11.12-1.el10.src.rpm	BSD-3-Clause
+tcl	8.6.13-4.el10	x86_64	tcl-8.6.13-4.el10.src.rpm	TCL AND GPL-3.0-or-later WITH bison-exception-2.2 AND BSD-3-Clause
+time	1.9-25.el10	x86_64	time-1.9-25.el10.src.rpm	GPL-3.0-or-later AND GFDL-1.3-no-invariants-or-later
+tiwilink-firmware	20261111-26.1.el10_3	noarch	linux-firmware-20261111-26.1.el10_3.src.rpm	Redistributable, no modification permitted
+tmux	3.3a-14.20260304gitb202a2f.el10	x86_64	tmux-3.3a-14.20260304gitb202a2f.el10.src.rpm	ISC AND BSD-2-Clause AND BSD-3-Clause AND SSH-short AND LicenseRef-Fedora-Public-Domain
+tpm2-tools	5.7-6.el10	x86_64	tpm2-tools-5.7-6.el10.src.rpm	BSD-3-Clause
+tpm2-tss	4.1.3-6.el10	x86_64	tpm2-tss-4.1.3-6.el10.src.rpm	BSD-2-Clause
+tpm2-tss-fapi	4.1.3-6.el10	x86_64	tpm2-tss-4.1.3-6.el10.src.rpm	BSD-2-Clause
+traceroute	2.1.6-3.el10	x86_64	traceroute-2.1.6-3.el10.src.rpm	GPL-2.0-or-later
+tree	2.1.0-8.el10	x86_64	tree-pkg-2.1.0-8.el10.src.rpm	GPL-2.0-or-later AND LGPL-2.1-or-later
+tss2	2.3.2-4.el10	x86_64	tss2-2.3.2-4.el10.src.rpm	BSD-3-Clause AND LicenseRef-TCGL
+tuned	2.28.0-1.el10	noarch	tuned-2.28.0-1.el10.src.rpm	GPL-2.0-or-later AND CC-BY-SA-3.0
+tuned-profiles-cpu-partitioning	2.28.0-1.el10	noarch	tuned-2.28.0-1.el10.src.rpm	GPL-2.0-or-later AND CC-BY-SA-3.0
+tzdata	2026f-1.el10_3	noarch	tzdata-2026f-1.el10_3.src.rpm	LicenseRef-Fedora-Public-Domain AND (GPL-2.0-only WITH ClassPath-exception-2.0)
+unbound-libs	1.26.1-2.el10_3	x86_64	unbound-1.26.1-2.el10_3.src.rpm	BSD-3-Clause
+units	2.22-11.el10	x86_64	units-2.22-11.el10.src.rpm	GPL-3.0-or-later
+unzip	6.0-69.el10	x86_64	unzip-6.0-69.el10.src.rpm	Info-ZIP
+usbguard	1.1.4-2.el10	x86_64	usbguard-1.1.4-2.el10.src.rpm	GPL-2.0-or-later
+usbutils	018-1.el10	x86_64	usbutils-018-1.el10.src.rpm	GPL-2.0-or-later
+userspace-rcu	0.14.0-7.el10	x86_64	userspace-rcu-0.14.0-7.el10.src.rpm	LGPL-2.1-or-later
+util-linux	2.40.2-24.el10_3.24	x86_64	util-linux-2.40.2-24.el10_3.24.src.rpm	GPL-1.0-or-later AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-or-later AND EUPL-1.2 AND BSD-2-Clause AND BSD-3-Clause AND BSD-4-Clause-UC AND LicenseRef-Fedora-Public-Domain
+util-linux-core	2.40.2-24.el10_3.24	x86_64	util-linux-2.40.2-24.el10_3.24.src.rpm	GPL-2.0-only AND GPL-2.0-or-later AND BSD-2-Clause AND BSD-3-Clause AND BSD-4-Clause-UC AND LicenseRef-Fedora-Public-Domain
+vim-data	9.1.083-25.el10_3	noarch	vim-9.1.083-25.el10_3.src.rpm	Vim AND LGPL-2.1-or-later AND MIT AND GPL-1.0-only AND (GPL-2.0-only OR Vim) AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND GPL-2.0-or-later AND GPL-3.0-or-later AND OPUBL-1.0
+vim-filesystem	9.1.083-25.el10_3	noarch	vim-9.1.083-25.el10_3.src.rpm	Vim AND LGPL-2.1-or-later AND MIT AND GPL-1.0-only AND (GPL-2.0-only OR Vim) AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND GPL-2.0-or-later AND GPL-3.0-or-later AND OPUBL-1.0
+vim-minimal	9.1.083-25.el10_3	x86_64	vim-9.1.083-25.el10_3.src.rpm	Vim AND LGPL-2.1-or-later AND MIT AND GPL-1.0-only AND (GPL-2.0-only OR Vim) AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND GPL-2.0-or-later AND GPL-3.0-or-later AND OPUBL-1.0
+virt-what	1.27-3.el10	x86_64	virt-what-1.27-3.el10.src.rpm	GPL-2.0-or-later
+which	2.21-44.el10_0	x86_64	which-2.21-44.el10_0.src.rpm	GPL-3.0-only
+wireless-regdb	2025.10.07-1.el10	noarch	wireless-regdb-2025.10.07-1.el10.src.rpm	ISC
+words	3.0-47.el10	noarch	words-3.0-47.el10.src.rpm	LicenseRef-Fedora-Public-Domain
+wpa_supplicant	2.11-5.el10	x86_64	wpa_supplicant-2.11-5.el10.src.rpm	BSD-3-Clause
+x3270	4.3ga8-8.el10	x86_64	x3270-4.3ga8-8.el10.src.rpm	BSD-3-Clause AND MIT AND Apache-2.0
+x3270-text	4.3ga8-8.el10	x86_64	x3270-4.3ga8-8.el10.src.rpm	BSD-3-Clause AND MIT AND Apache-2.0
+xfsdump	3.2.0-2.el10	x86_64	xfsdump-3.2.0-2.el10.src.rpm	GPL-1.0-or-later
+xfsprogs	6.16.0-2.el10_3	x86_64	xfsprogs-6.16.0-2.el10_3.src.rpm	GPL-1.0-or-later AND LGPL-2.1-or-later
+xkeyboard-config	2.41-3.el10	noarch	xkeyboard-config-2.41-3.el10.src.rpm	HPND AND HPND-sell-variant AND X11 AND X11-distribute-modifications-variant AND MIT AND MIT-open-group AND xkeyboard-config-Zinoviev
+xml-common	0.6.3-65.el10	noarch	sgml-common-0.6.3-65.el10.src.rpm	GPL+
+xmlsec1	1.2.39-3.el10	x86_64	xmlsec1-1.2.39-3.el10.src.rpm	MIT
+xmlsec1-openssl	1.2.39-3.el10	x86_64	xmlsec1-1.2.39-3.el10.src.rpm	MIT
+xorriso	1.5.6-6.el10	x86_64	libisoburn-1.5.6-6.el10.src.rpm	GPL-2.0-or-later
+xz	5.6.2-5.el10	x86_64	xz-5.6.2-5.el10.src.rpm	0BSD AND GPL-2.0-or-later AND LicenseRef-Fedora-Public-Domain
+xz-libs	5.6.2-5.el10	x86_64	xz-5.6.2-5.el10.src.rpm	0BSD
+yum	4.20.0-28.el10.alma.1	noarch	dnf-4.20.0-28.el10.alma.1.src.rpm	GPL-2.0-or-later AND GPL-1.0-only
+zfs	2.4.5-1.el10	x86_64	zfs-2.4.5-1.el10.src.rpm	CDDL
+zfs-release	3-0.el10	noarch	zfs-release-3-0.el10.src.rpm	BSD
+zip	3.0-45.el10	x86_64	zip-3.0-45.el10.src.rpm	Info-ZIP
+zlib-ng-compat	2.2.3-3.el10_1	x86_64	zlib-ng-2.2.3-3.el10_1.src.rpm	Zlib
+zsh	5.9-15.el10	x86_64	zsh-5.9-15.el10.src.rpm	MIT-Modern-Variant AND ISC AND GPL-2.0-only
