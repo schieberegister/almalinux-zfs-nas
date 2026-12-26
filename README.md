@@ -22,6 +22,13 @@ sudo curl --fail --location --show-error \
   --output /etc/yum.repos.d/almalinux-zfs-nas.repo
 ```
 
+Alternatively, use DNF for both steps. This installs the configuration plugin if needed and adds the identical repository file.
+
+```bash
+sudo dnf install dnf-plugins-core
+sudo dnf config-manager --add-repo https://raw.githubusercontent.com/schieberegister/almalinux-zfs-nas/main/repository/almalinux-zfs-nas.repo
+```
+
 **2. Install the complete stack.** On the first transaction, compare DNF’s key fingerprints with the [signing keys](#repository-trust-and-package-sources) below. DNF can prompt separately for metadata and RPM verification.
 
 ```bash
@@ -34,6 +41,8 @@ The integration package pulls in the Cockpit plugins, Python binding, OpenZFS us
 **3. Finish boot and network setup.** With Secure Boot enabled, follow [Enroll the ZFS signing key](#enroll-the-zfs-signing-key). If DNF installed a new kernel, check the module for the default boot kernel before rebooting. Allow the desired services on your trusted network, then [open Cockpit](#connect-to-cockpit-and-configure-shares). Installation leaves pool creation, dataset keys, share permissions and firewall scope to the administrator.
 
 ## Install the ISO
+
+For automated downloads, the [current image manifest](https://raw.githubusercontent.com/schieberegister/almalinux-zfs-nas/main/installer/latest.json) gives the versioned URL, byte count and SHA-256, including when the newest build is a prerelease.
 
 1. Download the ISO and the matching `.sha256` file from the same release. Put both in one directory and run the following command there.
 

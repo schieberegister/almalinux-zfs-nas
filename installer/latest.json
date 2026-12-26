@@ -1,0 +1,8 @@
+{
+  "tag": "r5-rc1",
+  "prerelease": true,
+  "filename": "AlmaLinux-10.3-45Drives-NAS-Secure-Boot-r5-rc1-x86_64.iso",
+  "size_bytes": 2119065600,
+  "sha256": "2c9b32ae5ea837787a284c9593632174167bfe20f2992c17c1615c905b9dce5a",
+  "download_url": "https://github.com/schieberegister/almalinux-zfs-nas/releases/download/r5-rc1/AlmaLinux-10.3-45Drives-NAS-Secure-Boot-r5-rc1-x86_64.iso"
+}
