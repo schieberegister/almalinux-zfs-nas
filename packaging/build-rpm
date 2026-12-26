@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Build the integration RPM and its matching source RPM on AlmaLinux 10.
+set -euo pipefail
+src=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
+top=${1:?Usage: packaging/build-rpm /absolute/path/to/build-directory}
+[[ $top == /* ]]
+mkdir -p "$top"/{SOURCES,SPECS,BUILD,BUILDROOT,RPMS,SRPMS}
+stage=$(mktemp -d)
+trap 'rm -rf -- "$stage"' EXIT
+cp -a "$src/runtime" "$stage/runtime"
+cp "$src/repository/keys/openzfs.asc" "$stage/runtime/"
+tar -C "$stage" -czf "$top/SOURCES/almalinux-zfs-nas-runtime.tar.gz" runtime
+rpmbuild --define "_topdir $top" -ba "$src/packaging/almalinux-zfs-nas.spec"

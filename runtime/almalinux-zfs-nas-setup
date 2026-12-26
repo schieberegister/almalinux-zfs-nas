@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Configure the SMB registry once, then activate the installed NAS services.
+set -euo pipefail
+[[ $EUID -eq 0 ]] || { echo 'Run as root.' >&2; exit 1; }
+exec 9>/run/almalinux-zfs-nas-setup.lock
+flock -x 9
+config=/etc/samba/smb.conf
+testparm -s "$config" >/dev/null
+if ! awk '
+    /^[[:space:]]*\[/ { section=tolower($0); gsub(/[[:space:]]/, "", section) }
+    section=="[global]" && tolower($0) ~ /^[[:space:]]*include[[:space:]]*=[[:space:]]*registry[[:space:]]*$/ { found=1 }
+    END { exit !found }' "$config"; then
+    packaged=$(rpm -qf --dump "$config" | awk -v file="$config" '$1==file {print $4}')
+    actual=$(sha256sum < "$config" | cut -d' ' -f1)
+    if [[ -L $config || $actual != "$packaged" ]]; then
+        echo 'Custom smb.conf found. Add "include = registry" under [global], validate with testparm, then rerun this command.' >&2
+        exit 1
+    fi
+    tmp=$(mktemp /etc/samba/.nas-smb.XXXXXXXX)
+    trap 'rm -f -- "$tmp"' EXIT
+    sed '/^[[:space:]]*\[global\][[:space:]]*$/a\        include = registry' "$config" > "$tmp"
+    grep -Fq 'include = registry' "$tmp"
+    chown --reference="$config" "$tmp"
+    chmod --reference="$config" "$tmp"
+    testparm -s "$tmp" >/dev/null
+    cp -an -- "$config" "$config.before-almalinux-zfs-nas"
+    mv -fT -- "$tmp" "$config"
+    restorecon "$config"
+fi
+mkdir -p /etc/exports.d
+touch /etc/exports.d/cockpit-file-sharing.exports
+systemctl enable --now nas-zfs-load.service cockpit.socket smb.service nfs-server.service
+if mokutil --sb-state 2>/dev/null | grep -Fxq 'SecureBoot enabled' && [[ ! -d /sys/module/zfs ]]; then
+    echo 'Secure Boot is enabled. Run sudo almalinux-zfs-nas-enroll at an interactive terminal.'
+fi
+echo 'NAS services are enabled. Configure the firewall for your trusted clients and open Cockpit on HTTPS port 9090.'

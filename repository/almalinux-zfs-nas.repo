@@ -1,0 +1,12 @@
+[almalinux-zfs-nas]
+name=AlmaLinux 10 ZFS NAS - $basearch
+baseurl=https://raw.githubusercontent.com/schieberegister/almalinux-zfs-nas/main/repository/el10/$basearch/
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://raw.githubusercontent.com/schieberegister/almalinux-zfs-nas/main/repository/keys/project.asc
+       https://raw.githubusercontent.com/schieberegister/almalinux-zfs-nas/main/repository/keys/45drives.asc
+       https://raw.githubusercontent.com/schieberegister/almalinux-zfs-nas/main/repository/keys/openzfs.asc
+       https://raw.githubusercontent.com/schieberegister/almalinux-zfs-nas/main/repository/keys/epel10.asc
+metadata_expire=6h
+skip_if_unavailable=0
