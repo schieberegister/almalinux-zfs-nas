@@ -170,6 +170,7 @@ For a support report, include the OS release, architecture, running kernel, inst
 
 - [Installer inputs](installer/) include the RC1 Kickstart, UI configuration and first-login Secure Boot helpers.
 - [RPM packaging](packaging/) and [installed runtime scripts](runtime/) define the online installation path.
+- [Stock DNF verification](docs/stock-dnf-validation.md) covers the public repository, repeatable setup, two kernels, actual firmware enrollment, and encrypted SMB/NFS readbacks.
 - [ISO verification](docs/rc1-iso-validation.md) covers the offline install, Secure Boot, encrypted storage and SMB/NFS readbacks.
 - [Maintainer guide](docs/packaging.md) covers RPM builds, repository signing, metadata refresh and publishing.
 - [GitHub Releases](https://github.com/schieberegister/almalinux-zfs-nas/releases) carry versioned images, checksums and packaging sources. The ISO is distributed as a release asset.

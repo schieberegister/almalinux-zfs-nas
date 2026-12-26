@@ -11,7 +11,7 @@ project=$(gpg --batch --show-keys --with-colons "$repo/keys/project.asc" | awk -
 [[ ${key^^} == "$project" ]]
 stage=$(mktemp -d)
 trap 'rm -rf -- "$stage"' EXIT
-rpm --dbpath "$stage/rpmdb" --initdb
+mkdir -m 700 "$stage/rpmdb"
 rpmkeys --dbpath "$stage/rpmdb" --import "$repo"/keys/*.asc
 # Reject unsigned RPMs even when their embedded checksums are internally valid.
 for f in "$tree"/Packages/*.rpm; do
