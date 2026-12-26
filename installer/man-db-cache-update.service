@@ -1,0 +1,8 @@
+[Unit]
+Description=Build the installed NAS manual-page index
+ConditionPathIsDirectory=/mnt/sysroot/usr/share/man
+ConditionFileIsExecutable=/mnt/sysroot/usr/bin/mandb
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/chroot /mnt/sysroot /usr/bin/mandb -q

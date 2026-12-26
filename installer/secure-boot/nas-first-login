@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Run only from an interactive administrator login on the installed NAS.
+set -euo pipefail
+umask 077
+state=/var/lib/nas-first-boot
+cert=/root/nas-module-signing/MOK.der
+kit=/root/NAS-Secure-Boot
+[[ $EUID -eq 0 && -t 0 && -f $state/pending ]] || exit 0
+exec 8>"$state/lock"
+flock -n 8 || { echo 'NAS enrollment is open in another session.'; exit 0; }
+if ! mokutil --sb-state | grep -Fxq 'SecureBoot enabled'; then exit 0; fi
+if [[ -f $cert ]] && mokutil --test-key "$cert" >/dev/null 2>&1; then
+    modprobe zfs
+    rm -f -- "$state/enrollment-code" "$state/pending"
+    echo 'Secure Boot verified. ZFS storage is ready.'
+    exit 0
+fi
+echo 'One-time NAS storage setup for Secure Boot.'
+if [[ ! -f $state/signed || ! -s $cert ]]; then
+    echo 'Choose a private signing-key passphrase. Keep it for future ZFS module updates.'
+    "$kit/sign-nas-zfs"
+    touch "$state/signed"
+fi
+# Persist only this single-use enrollment code so interrupted sessions can resume.
+# The separate passphrase protecting the private signing key stays with the owner.
+if [[ ! -s $state/enrollment-code ]]; then
+    openssl rand -hex 5 > "$state/enrollment-code.new"
+    mv -fT "$state/enrollment-code.new" "$state/enrollment-code"
+fi
+hashfile=$(mktemp /run/nas-mok-auth.XXXXXXXX)
+trap 'rm -f -- "$hashfile"' EXIT
+openssl passwd -6 -stdin < "$state/enrollment-code" > "$hashfile"
+# A different owner's pending MOK request must survive this setup.
+fingerprint=$(openssl x509 -in "$cert" -inform DER -noout -fingerprint -sha1 | cut -d= -f2)
+requests=$(mokutil --list-new)
+if ! grep -Fiq "$fingerprint" <<< "$requests"; then
+    if grep -Fq '[key ' <<< "$requests"; then
+        echo 'Another key enrollment is pending. Finish it at the console, then log in again.'
+        exit 1
+    fi
+    mokutil --import "$cert" --hash-file "$hashfile"
+fi
+rm -f -- "$hashfile"
+echo 'At the next boot, choose Enroll MOK, Continue, Yes, enter the code, then choose Reboot.'
+printf 'Your one-time enrollment code is %s\n' "$(cat "$state/enrollment-code")"
+if read -r -p 'Reboot now to enroll the key? [Y/n] ' reply; then
+    case "$reply" in ''|Y|y|yes|YES) systemctl reboot ;; esac
+fi

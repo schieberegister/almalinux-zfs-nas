@@ -1,0 +1,16 @@
+[Unit]
+Description=Load the NAS ZFS module when its signing key is trusted
+DefaultDependencies=no
+After=systemd-modules-load.service systemd-remount-fs.service sys-firmware-efi-efivars.mount
+Before=sysinit.target zfs-import-cache.service zfs-import-scan.service zfs-import.service zfs-import.target zfs-mount.service zfs-zed.service
+Conflicts=shutdown.target
+Before=shutdown.target
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/local/libexec/nas-zfs-can-load
+ExecStart=/usr/sbin/modprobe zfs
+RemainAfterExit=yes
+
+[Install]
+WantedBy=sysinit.target

@@ -1,0 +1,13 @@
+#!/bin/sh
+# A false ExecCondition skips this boot's load while the owner key is pending.
+set -eu
+[ -d /sys/firmware/efi ] || exit 0
+state=$(mokutil --sb-state) || exit 1
+case "$state" in
+    *"SecureBoot disabled"*) exit 0 ;;
+    *"SecureBoot enabled"*)
+        cert=/root/nas-module-signing/MOK.der
+        [ -s "$cert" ] && mokutil --test-key "$cert" >/dev/null 2>&1 || exit 1
+        ;;
+    *) exit 1 ;;
+esac

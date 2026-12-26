@@ -1,0 +1,115 @@
+#!/usr/bin/env bash
+# Sign the OpenZFS kABI modules installed by the AlmaLinux 10.3 NAS image.
+set -euo pipefail
+export LC_ALL=C
+umask 077
+die() { printf '%s\n' "$*" >&2; exit 1; }
+
+[[ $EUID -eq 0 ]] || die 'Run this helper as root.'
+[[ $# -le 1 ]] || die 'Usage: sign-nas-zfs [matching-kmod-zfs.rpm]'
+mokutil --sb-state | grep -Fx 'SecureBoot enabled' >/dev/null || die 'Boot the NAS in UEFI mode with Secure Boot enabled first.'
+kit=$(cd -- "$(dirname -- "$0")" && pwd -P)
+kmod=$(realpath -- "${1:-$kit/kmod-zfs-2.4.5-1.el10.x86_64.rpm}")
+devel="$kit/kernel-devel-6.12.0-264.24.1.el10_3.x86_64.rpm"
+keys=/root/nas-module-signing
+install -d -m 700 "$keys"
+exec 9>"$keys/.lock"
+flock -x 9
+tmp=$(mktemp -d "$keys/.work.XXXXXXXX")
+staged=()
+cleanup() {
+    rm -rf -- "$tmp"
+    if (( ${#staged[@]} )); then rm -f -- "${staged[@]}"; fi
+}
+trap cleanup EXIT
+
+# Use the distro's RPM trust store and the vendor keys from installed release packages.
+rpmkeys --import /etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10 /etc/pki/rpm-gpg/RPM-GPG-KEY-openzfs-2022
+verify_rpm() {
+    local rpmfile=$1 keyid=$2 report
+    report=$(rpmkeys --checksig --verbose "$rpmfile") || die "RPM verification failed for $rpmfile"
+    grep -Ei "Signature, key ID ${keyid}: OK$" <<<"$report" >/dev/null || die "Missing trusted publisher signature on $rpmfile"
+}
+verify_rpm "$kmod" 9db84141
+verify_rpm "$devel" c2a1e572
+[[ $(sha256sum < "$devel" | cut -d' ' -f1) == bc6772de2e7b8065b67bfdebcc4838d3740b2c671c9c6a232607dc7f5f4d5188 ]] || die 'Unexpected signing-tool RPM.'
+[[ $(rpm -qp --qf '%{NAME}' "$kmod") == kmod-zfs ]] || die 'Expected an OpenZFS kmod-zfs RPM.'
+header=$(rpm -qp --qf '%{SHA256HEADER}' "$kmod")
+check_installed() {
+    rpm -q --qf '%{SHA256HEADER}\n' kmod-zfs | grep -Fx "$header" >/dev/null || die 'Supply the exact vendor RPM for the installed kmod-zfs build.'
+}
+check_installed
+cd "$tmp"
+rpm2cpio "$devel" | cpio --quiet -idm '*/scripts/sign-file'
+signer=$(find "$tmp/usr/src/kernels" -path '*/scripts/sign-file' -type f -print -quit)
+[[ -x $signer ]] || die 'Could not extract kernel sign-file.'
+mapfile -t modules < <(rpm -qpl "$kmod" | grep -E '\.ko(\.|$)')
+[[ ${#modules[@]} -eq 2 ]] || die 'This helper supports the two-module NAS kmod layout.'
+for name in spl zfs; do
+    printf '%s\n' "${modules[@]}" | grep -Ex "/(usr/)?lib/modules/[^/]+/extra/zfs/$name\.ko" >/dev/null || die "Expected an uncompressed $name.ko in the vendor RPM."
+done
+rpm2cpio "$kmod" | cpio --quiet -idm ".${modules[0]}" ".${modules[1]}"
+
+key="$keys/MOK.key"
+cert="$keys/MOK.der"
+read -r -s -p 'Signing-key passphrase: ' KBUILD_SIGN_PIN
+printf '\n'
+export KBUILD_SIGN_PIN
+if [[ ! -e $key && ! -e $cert ]]; then
+    [[ ${#KBUILD_SIGN_PIN} -ge 8 ]] || die 'Choose a signing-key passphrase of at least eight characters.'
+    read -r -s -p 'Confirm signing-key passphrase: ' confirmation
+    printf '\n'
+    [[ $KBUILD_SIGN_PIN == "$confirmation" ]] || die 'Passphrases must match.'
+    unset confirmation
+    openssl req -new -x509 -newkey rsa:3072 -sha256 -days 3650 -quiet \
+        -subj '/CN=NAS OpenZFS module signing/' \
+        -addext 'basicConstraints=critical,CA:FALSE' -addext 'keyUsage=critical,digitalSignature' \
+        -addext 'extendedKeyUsage=codeSigning,1.3.6.1.4.1.2312.16.1.2' \
+        -passout env:KBUILD_SIGN_PIN -keyout "$tmp/MOK.key" -outform DER -out "$tmp/MOK.der"
+    mv "$tmp/MOK.key" "$key"
+    mv "$tmp/MOK.der" "$cert"
+fi
+[[ -s $key && -s $cert ]] || die "Incomplete key pair in $keys. Restore your backed-up pair."
+openssl pkey -in "$key" -passin env:KBUILD_SIGN_PIN -pubout -out "$tmp/key.pub"
+openssl x509 -inform DER -in "$cert" -pubkey -noout > "$tmp/cert.pub"
+cmp -s "$tmp/key.pub" "$tmp/cert.pub" || die 'Signing key and public certificate do not match.'
+
+for target in "${modules[@]}"; do
+    [[ -f $target && ! -L $target ]] || die "Installed module missing or unexpectedly linked: $target"
+    original="$tmp${target}"
+    [[ -s $original ]] || die "Cannot extract $target"
+    "$signer" sha256 "$key" "$cert" "$original"
+    [[ $(modinfo -F signer "$original") == 'NAS OpenZFS module signing' ]] || die "Could not verify signer of $original"
+    stage=$(mktemp --tmpdir="$(dirname -- "$target")" .nas-module.XXXXXXXX)
+    staged+=("$stage")
+    cat "$original" > "$stage"
+    chmod --reference="$target" "$stage"
+    chown --reference="$target" "$stage"
+done
+unset KBUILD_SIGN_PIN
+check_installed
+for i in "${!modules[@]}"; do
+    mv -fT -- "${staged[i]}" "${modules[i]}"
+    restorecon "${modules[i]}"
+done
+
+# weak-updates links can resolve to modules packaged under an older kernel.
+umask 022
+mapfile -t kernels < <(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-core)
+for kernel in "${kernels[@]}"; do
+    depmod -a "$kernel"
+    image="/boot/initramfs-$kernel.img"
+    if [[ -f $image ]]; then
+        lsinitrd "$image" > "$tmp/initramfs.list"
+        if grep -Eq '/(spl|zfs)\.ko(\.(xz|gz|zst))?([[:space:]]|$)' "$tmp/initramfs.list"; then
+            dracut --force "$image" "$kernel"
+        fi
+    fi
+    for name in spl zfs; do
+        if [[ $(modinfo -k "$kernel" -F signer "$name" 2>/dev/null) != 'NAS OpenZFS module signing' ]]; then
+            die "No signed $name resolves for $kernel. Check the matching kmod before booting that kernel."
+        fi
+    done
+done
+openssl x509 -in "$cert" -inform DER -noout -subject -fingerprint -sha256
+echo "Signing complete. Public certificate: $cert"
