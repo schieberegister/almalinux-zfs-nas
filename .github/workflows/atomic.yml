@@ -28,7 +28,7 @@ jobs:
       - name: Check image and modules
         run: |
           sudo podman run --pull=never --rm --network=none localhost/nas-candidate:build bash -euc '
-            bootc container lint
+            bootc container lint --fatal-warnings
             rpm -q almalinux-zfs-nas cockpit-storaged cockpit-zfs cockpit-file-sharing cockpit-alerts zfs samba nfs-utils
             kernel=$(basename "$(dirname /usr/lib/modules/*/vmlinuz)")
             for name in spl zfs; do
@@ -44,3 +44,24 @@ jobs:
           sudo podman push --digestfile=/tmp/candidate.digest localhost/nas-candidate:build \
             "docker://$registry:build-$GITHUB_SHA"
           printf '%s@%s\n' "$registry" "$(cat /tmp/candidate.digest)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Build interactive offline installer
+        run: |
+          registry=ghcr.io/${GITHUB_REPOSITORY,,}
+          sudo podman tag localhost/nas-candidate:build "$registry:atomic"
+          mkdir -p "$RUNNER_TEMP/iso-output"
+          sudo podman run --rm --privileged --security-opt label=disable \
+            -v /var/lib/containers/storage:/var/lib/containers/storage \
+            -v "$GITHUB_WORKSPACE/atomic/installer.toml:/blueprint.toml:ro" \
+            -v "$RUNNER_TEMP/iso-output:/output" \
+            ghcr.io/osbuild/image-builder-cli@sha256:15c947c598ce1f4a58d051692c666958ba8a7362d9c562e53e1f69e8d7473c89 \
+            build --blueprint /blueprint.toml --bootc-ref "$registry:atomic" --output-dir /output anaconda-iso
+          iso=$(sudo find "$RUNNER_TEMP/iso-output" -type f -name '*.iso' -print -quit)
+          test -s "$iso"
+          sudo install -m644 "$iso" "$RUNNER_TEMP/AlmaLinux-10.3-Atomic-ZFS-NAS-x86_64.iso"
+      - name: Retain the ISO for VM testing
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atomic-nas-iso
+          path: ${{ runner.temp }}/AlmaLinux-10.3-Atomic-ZFS-NAS-x86_64.iso
+          compression-level: 0
+          if-no-files-found: error

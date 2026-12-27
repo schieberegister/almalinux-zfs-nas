@@ -8,4 +8,4 @@ COPY repository/keys/project.asc /usr/share/almalinux-zfs-nas/project.asc
 COPY atomic/registry.yaml /etc/containers/registries.d/nas.yaml
 COPY atomic/install.toml /usr/lib/bootc/install/90-nas.toml
 RUN --mount=type=bind,source=atomic/image-policy.py,target=/run/image-policy.py python3 /run/image-policy.py
-RUN bootc container lint
+RUN bootc container lint --fatal-warnings
