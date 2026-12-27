@@ -2,13 +2,16 @@ name: Build atomic NAS candidate
 on:
   workflow_dispatch:
   push:
-    branches: [atomic-nas]
+    branches: [main, atomic-nas]
     paths:
       - 'atomic/**'
       - '!atomic/signatures/**'
       - '!atomic/release.json'
       - '!atomic/README.md'
       - '!atomic/sign-image'
+      - '!atomic/RELEASE.md'
+      - '!atomic/installer.toml'
+      - '!atomic/*.iso.sha256*'
       - 'repository/**'
       - '.github/workflows/atomic.yml'
 permissions:

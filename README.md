@@ -1,8 +1,12 @@
 # AlmaLinux ZFS NAS
 
-Install OpenZFS, 45Drives Cockpit plugins, Samba and NFS on an AlmaLinux NAS. Use the offline installer for a new machine, or use DNF to add the same NAS software to a stock AlmaLinux installation. This independent community integration targets **AlmaLinux 10.3, x86_64, x86-64-v3**.
+The current NAS installer is **AlmaLinux Atomic ZFS NAS v1 RC1**, a headless AlmaLinux 10.3 bootc system for x86_64-v3. The OS kernel, OpenZFS, 45Drives Cockpit plugins, Cockpit Storage, Samba and NFS update as one image. Every atomic NAS enrolls the same public Secure Boot module certificate. [Atomic installation and migration guide](atomic/README.md) · [Atomic release and ISO](https://github.com/schieberegister/almalinux-zfs-nas/releases/tag/atomic-v1-rc1) · [Current ISO manifest](installer/latest.json)
 
-**Current image (r5 RC1).** [Download the ISO](https://github.com/schieberegister/almalinux-zfs-nas/releases/download/r5-rc1/AlmaLinux-10.3-45Drives-NAS-Secure-Boot-r5-rc1-x86_64.iso) · [Checksum](https://github.com/schieberegister/almalinux-zfs-nas/releases/download/r5-rc1/AlmaLinux-10.3-45Drives-NAS-Secure-Boot-r5-rc1-x86_64.iso.sha256) · [Release and sources](https://github.com/schieberegister/almalinux-zfs-nas/releases/tag/r5-rc1)
+## Conventional AlmaLinux installations
+
+The conventional installer and the signed DNF repository below support existing RC1 NAS machines and stock AlmaLinux 10.3 systems. If you are moving a conventional NAS to atomic, follow the [OS disk migration procedure](atomic/README.md#moving-an-existing-nas).
+
+**Conventional installer (r5 RC1).** [Download the ISO](https://github.com/schieberegister/almalinux-zfs-nas/releases/download/r5-rc1/AlmaLinux-10.3-45Drives-NAS-Secure-Boot-r5-rc1-x86_64.iso) · [Checksum](https://github.com/schieberegister/almalinux-zfs-nas/releases/download/r5-rc1/AlmaLinux-10.3-45Drives-NAS-Secure-Boot-r5-rc1-x86_64.iso.sha256) · [Release and sources](https://github.com/schieberegister/almalinux-zfs-nas/releases/tag/r5-rc1)
 
 | Starting point | Use this path |
 | --- | --- |
@@ -42,7 +46,7 @@ The integration package pulls in Cockpit Storage, the 45Drives plugins, the Pyth
 
 ## Install the ISO
 
-For automated downloads, the [current image manifest](https://raw.githubusercontent.com/schieberegister/almalinux-zfs-nas/main/installer/latest.json) gives the versioned URL, byte count and SHA-256, including when the newest build is a prerelease.
+These steps apply to the conventional r5 RC1 image. Its [versioned manifest](https://raw.githubusercontent.com/schieberegister/almalinux-zfs-nas/r5-rc1/installer/latest.json) gives the download URL, byte count and SHA-256.
 
 1. Download the ISO and the matching `.sha256` file from the same release. Put both in one directory and run the following command there.
 
