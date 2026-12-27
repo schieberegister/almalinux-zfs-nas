@@ -1,6 +1,6 @@
 {
-  "tag": "atomic-v1-rc3",
+  "tag": "atomic-v1-rc4",
   "image": "ghcr.io/schieberegister/almalinux-zfs-nas",
-  "digest": "sha256:38417a783ed752e1adce008784108e3a75f7b09db563e36adff9d478ec923076",
-  "iso_build_run": 52124236633
+  "digest": "sha256:b80a2e2d43b0351d3c70a0d36b829f66ab139217b0fade8d89dc6520c3851194",
+  "iso_build_run": null
 }
