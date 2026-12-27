@@ -1,0 +1,181 @@
+#!/usr/bin/python3 -I
+"""Provision a new automatic installation and finish binding it on the installed NAS."""
+
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import resource
+import runpy
+import subprocess
+import sys
+import tempfile
+from types import SimpleNamespace
+from uuid import UUID
+
+
+nas = SimpleNamespace(**runpy.run_path("/usr/sbin/nas-tpm"))
+STATE = Path("/etc/nas-tpm-install.json")
+# The DVD and disk have different bootloader, GRUB and initramfs measurements.
+# Only a new installation may use the firmware-bound key on its first boot.
+INSTALL = "0,2,7"
+WAIT_MOK = "4,7,8,9"
+FINAL = nas.PCRS
+
+
+def measured(pcrs):
+    nas.require(Path("/dev/tpmrm0").is_char_device(), "TPM2 unavailable.")
+    nas.require(nas.output("mokutil", "--sb-state") == "SecureBoot enabled",
+                "Secure Boot with shim validation is required.")
+    values = nas.output("tpm2_pcrread", "sha256:" + pcrs)
+    active = {i for i, v in re.findall(r"(\d+)\s*:\s*0x([\da-fA-F]{64})", values) if int(v, 16)}
+    nas.require(set(pcrs.split(",")) == active, "Required boot measurements unavailable.")
+
+
+def policy(pcrs):
+    return dict(nas.POLICY, pcr_ids=pcrs)
+
+
+def metadata(device):
+    return json.loads(nas.output("cryptsetup", "luksDump", "--dump-json-metadata", device))
+
+
+def bindings(device):
+    """Reject unexpected metadata. Never repurpose the installer recovery slot."""
+    meta = metadata(device)
+    found = {}
+    for entry in meta["tokens"].values():
+        nas.require(entry["type"] == "clevis" and len(entry["keyslots"]) == 1,
+                    "Unexpected LUKS token. Manual review required.")
+        slot = entry["keyslots"][0]
+        nas.require(slot in ("1", "2") and slot not in found, "Unexpected Clevis slot.")
+        listing = nas.output("clevis", "luks", "list", "-d", device, "-s", slot)
+        match = re.fullmatch(r"(\d+): tpm2 '(.+)'", listing)
+        nas.require(match and match[1] == slot, "Expected a unique TPM2 binding.")
+        cfg = json.loads(match[2])
+        pcrs = cfg.get("pcr_ids")
+        nas.require(pcrs in (INSTALL, WAIT_MOK, FINAL) and cfg == policy(pcrs),
+                    "Unexpected TPM2 policy.")
+        fingerprint = hashlib.sha256(json.dumps(entry, sort_keys=True).encode()).hexdigest()
+        found[slot] = {"slot": slot, "pcrs": pcrs, "token": fingerprint}
+    nas.require(set(meta["keyslots"]) == {"0", *found}, "Unexpected LUKS slots. Check recovery access.")
+    return found
+
+
+def save(state):
+    with tempfile.NamedTemporaryFile(mode="w", dir=STATE.parent, delete=False) as fp:
+        tmp = Path(fp.name)
+        try:
+            json.dump(state, fp)
+            fp.flush()
+            os.fsync(fp.fileno())
+            os.replace(tmp, STATE)
+        finally:
+            tmp.unlink(missing_ok=True)
+    fd = os.open(STATE.parent, os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def bind_command(device, slot, pcrs):
+    return ["clevis", "luks", "bind", "-k", "-", "-d", device, "-s", slot,
+            "tpm2", json.dumps(policy(pcrs))]
+
+
+def install(source):
+    # Invoked by the Anaconda post-install hook with a private stdin pipe.
+    nas.require(subprocess.run(["systemd-detect-virt", "--chroot", "--quiet"]).returncode == 0,
+                "Installer chroot required.")
+    nas.require(not STATE.exists() and not sys.stdin.isatty(), "Invalid installer invocation.")
+    measured(INSTALL)
+    device = nas.luks_parent(source)
+    volume = nas.Volume(device, system=True)
+    volume.entry(nas.CRYPTTAB.read_text())
+    nas.require(not bindings(device), "Refusing to alter an existing binding.")
+    subprocess.run(bind_command(device, "1", INSTALL), check=True)
+    record = bindings(device)["1"]
+    nas.require(record["pcrs"] == INSTALL, "Unexpected installation policy.")
+    save({"uuid": volume.uuid, "active": record})
+    nas.verify(device, "1")
+    print("System LUKS2 enrolled. The installed OS will verify its own measurements.")
+
+
+def rotate(device, state, target):
+    """Test a new binding before retiring only our recorded temporary token."""
+    old = state["active"]
+    nas.require((old["pcrs"], target) in ((INSTALL, WAIT_MOK), (INSTALL, FINAL), (WAIT_MOK, FINAL)),
+                "Invalid TPM policy transition.")
+    slot = "2" if old["slot"] == "1" else "1"
+    found = bindings(device)
+    if old["slot"] in found:
+        nas.require(found[old["slot"]] == old, "Installer token changed. No slots removed.")
+        if slot not in found:
+            nas.require("pending" not in state, "Missing pending TPM token.")
+            with subprocess.Popen(["clevis", "luks", "pass", "-d", device, "-s", old["slot"]],
+                                  stdout=subprocess.PIPE) as unseal:
+                with unseal.stdout:
+                    subprocess.run(bind_command(device, slot, target), stdin=unseal.stdout, check=True)
+                nas.require(unseal.wait() == 0, "Installer key could not be unsealed.")
+            found = bindings(device)
+        new = found[slot]
+        nas.require(new["pcrs"] == target and state.get("pending", new) == new,
+                    "Unexpected replacement token. No slots removed.")
+        nas.verify(device, slot)
+        save(dict(state, pending=new))
+        nas.require(bindings(device) == {old["slot"]: old, slot: new}, "LUKS metadata changed.")
+        subprocess.run(["clevis", "luks", "unbind", "-d", device, "-s", old["slot"], "-f"],
+                       check=True)
+    else:
+        new = state.get("pending")
+        nas.require(new is not None and found == {slot: new} and new["pcrs"] == target,
+                    "Missing installer token. Manual review required.")
+        nas.verify(device, slot)
+    nas.require(bindings(device) == {slot: new}, "Unexpected LUKS slots after enrollment.")
+    if target == FINAL:
+        nas.require(nas.token(device) == slot, "Final TPM policy failed validation.")
+        STATE.unlink()
+        print("System disk bound to the installed boot chain and enrolled certificate.")
+    else:
+        save({"uuid": state["uuid"], "active": new})
+        print("System disk bound to installed boot measurements. Complete certificate enrollment.")
+
+
+def finish():
+    if not STATE.exists():
+        return
+    nas.require(not STATE.is_symlink() and STATE.stat().st_uid == 0, "Invalid installer record.")
+    state = json.loads(STATE.read_text())
+    device = nas.system_device()
+    nas.require(str(UUID(nas.output("cryptsetup", "luksUUID", device))) == state["uuid"],
+                "System device differs from the installation record.")
+    trusted = subprocess.run(["mokutil", "--test-key", nas.CERT]).returncode == 0
+    target = FINAL if trusted else WAIT_MOK
+    if trusted:
+        nas.preflight()
+    else:
+        measured(WAIT_MOK)
+    if state["active"]["pcrs"] == target:
+        nas.require(bindings(device) == {state["active"]["slot"]: state["active"]},
+                    "Installer binding changed.")
+        print("Waiting for ZFS certificate enrollment.")
+        return
+    rotate(device, state, target)
+
+
+if __name__ == "__main__":
+    os.umask(0o077)
+    os.environ.clear()
+    os.environ.update(PATH="/usr/sbin:/usr/bin", LC_ALL="C", HOME="/root")
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    with open("/run/nas-tpm.lock", "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if sys.argv[1:] == ["finish"]:
+            finish()
+        elif len(sys.argv) == 3 and sys.argv[1] == "install":
+            install(sys.argv[2])
+        else:
+            sys.exit("Internal installer helper. Use nas-tpm for existing disks.")

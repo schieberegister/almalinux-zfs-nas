@@ -33,6 +33,7 @@ jobs:
           gpg --batch --dearmor -o "$RUNNER_TEMP/nas.gpg" repository/keys/project.asc
           gpgv --keyring "$RUNNER_TEMP/nas.gpg" atomic/nas-tpm.asc atomic/nas-tpm
           python3 -B atomic/test-nas-tpm.py
+          python3 -B atomic/test-provision-tpm.py
       - name: Compose amd64 bootc image
         run: |
           sudo podman build --network=host --format oci -f atomic/Containerfile \
@@ -43,6 +44,9 @@ jobs:
             bootc container lint --fatal-warnings
             nas-tpm --help
             systemctl is-enabled clevis-luks-askpass.path
+            systemctl is-enabled nas-tpm-finish.service
+            test ! -e /etc/nas-tpm-install.json
+            /usr/libexec/almalinux-zfs-nas/provision-tpm finish
             rpm -q almalinux-zfs-nas cockpit-storaged cockpit-zfs cockpit-file-sharing cockpit-alerts zfs samba nfs-utils
             kernel=$(basename "$(dirname /usr/lib/modules/*/vmlinuz)")
             for name in spl zfs; do

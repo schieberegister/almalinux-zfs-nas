@@ -38,7 +38,9 @@ install -m755 /run/nas-build/enroll /usr/sbin/almalinux-zfs-nas-enroll
 # The pinned bootc base supplies the equivalent Clevis unlocker in the initramfs.
 rpm -q clevis-dracut clevis-luks clevis-pin-tpm2 clevis-systemd tpm2-tools cryptsetup
 install -m755 /run/nas-build/nas-tpm /usr/sbin/nas-tpm
-systemctl enable clevis-luks-askpass.path
+install -Dm755 /run/nas-build/provision-tpm /usr/libexec/almalinux-zfs-nas/provision-tpm
+install -m644 /run/nas-build/nas-tpm-finish.service /usr/lib/systemd/system/
+systemctl enable clevis-luks-askpass.path nas-tpm-finish.service
 install -m755 /run/nas-build/can-load /usr/libexec/almalinux-zfs-nas/nas-zfs-can-load
 install -d /etc/exports.d
 touch /etc/exports.d/cockpit-file-sharing.exports

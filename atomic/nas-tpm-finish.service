@@ -1,0 +1,14 @@
+[Unit]
+Description=Bind the new NAS system volume to the installed boot measurements
+ConditionPathExists=/etc/nas-tpm-install.json
+After=local-fs.target
+Before=systemd-user-sessions.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/almalinux-zfs-nas/provision-tpm finish
+TimeoutStartSec=5min
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target
