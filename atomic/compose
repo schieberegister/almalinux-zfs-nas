@@ -12,6 +12,8 @@ sed 's|https://raw.githubusercontent.com/schieberegister/almalinux-zfs-nas/main/
 dnf -y --setopt=install_weak_deps=False install "kernel-$kernel" "kernel-modules-$kernel" "kernel-devel-$kernel" almalinux-zfs-nas
 rm "$repo"
 dnf clean all
+# Give Cockpit a writable ZFS mount root on bootc deployments.
+python3 /run/nas-build/cockpit-zfs.py /usr/share/cockpit/zfs/assets
 # Verify the approved module bytes and their detached signatures before assembly.
 signatures=/run/nas-build/modules
 install -Dm644 "$signatures/nas-module.der" /usr/share/almalinux-zfs-nas/nas-module.der
