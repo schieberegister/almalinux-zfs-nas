@@ -1,0 +1,3 @@
+docker:
+  ghcr.io/schieberegister/almalinux-zfs-nas:
+    lookaside: https://raw.githubusercontent.com/schieberegister/almalinux-zfs-nas/main/atomic/signatures

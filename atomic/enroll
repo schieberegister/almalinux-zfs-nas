@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Enroll the public release certificate. The private key stays with the publisher.
+set -euo pipefail
+export LC_ALL=C
+cert=/usr/share/almalinux-zfs-nas/nas-module.der
+(( EUID == 0 )) && [[ -t 0 ]] || { echo 'Run as root in an interactive terminal.' >&2; exit 1; }
+mokutil --sb-state | grep -Fxq 'SecureBoot enabled' || { echo 'This enrollment requires UEFI Secure Boot.' >&2; exit 1; }
+openssl x509 -in "$cert" -inform DER -noout -subject -fingerprint -sha256
+if mokutil --test-key "$cert" >/dev/null 2>&1; then
+    systemctl start nas-zfs-load.service
+    modprobe zfs
+    echo 'The project certificate is enrolled and ZFS is loaded.'
+    exit 0
+fi
+requests=$(mokutil --list-new)
+fingerprint=$(openssl x509 -in "$cert" -inform DER -noout -fingerprint -sha1 | cut -d= -f2)
+if ! grep -Fiq "$fingerprint" <<< "$requests"; then
+    if grep -Fq '[key ' <<< "$requests"; then
+        echo 'Another enrollment is pending. Finish it at the console, then rerun this command.' >&2
+        exit 1
+    fi
+    echo 'Set a one-time firmware enrollment password at the prompt.'
+    mokutil --import "$cert"
+fi
+echo 'Reboot to MokManager. Choose Enroll MOK, Continue, Yes, enter the one-time password, then reboot.'

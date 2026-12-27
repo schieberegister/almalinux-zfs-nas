@@ -1,0 +1,44 @@
+name: Build atomic installation ISO
+on:
+  workflow_dispatch:
+  push:
+    branches: [atomic-nas]
+    paths:
+      - 'atomic/installer.toml'
+      - 'atomic/release.json'
+      - '.github/workflows/atomic-iso.yml'
+permissions:
+  contents: read
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build interactive offline installer
+        run: |
+          set -euo pipefail
+          image=ghcr.io/schieberegister/almalinux-zfs-nas
+          digest=$(jq -er .digest atomic/release.json)
+          [[ $digest =~ ^sha256:[0-9a-f]{64}$ ]]
+          sudo podman pull "$image@$digest"
+          sudo podman tag "$image@$digest" "$image:atomic"
+          mkdir -p "$RUNNER_TEMP/iso-output"
+          sudo podman run --rm --privileged --security-opt label=disable \
+            -v /var/lib/containers/storage:/var/lib/containers/storage \
+            -v "$GITHUB_WORKSPACE/atomic/installer.toml:/config.toml:ro" \
+            -v "$RUNNER_TEMP/iso-output:/output" \
+            quay.io/centos-bootc/bootc-image-builder@sha256:705513cdf429c3c02828b213a40ae37990499dcd95870ba70a64c505b2a43e5d \
+            --config /config.toml --type anaconda-iso --output /output "$image:atomic"
+          iso=$(sudo find "$RUNNER_TEMP/iso-output" -type f -name '*.iso' -print -quit)
+          test -s "$iso"
+          sudo install -m644 "$iso" "$RUNNER_TEMP/AlmaLinux-10.3-Atomic-ZFS-NAS-x86_64.iso"
+      - name: Retain the ISO for VM testing
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atomic-nas-iso
+          path: ${{ runner.temp }}/AlmaLinux-10.3-Atomic-ZFS-NAS-x86_64.iso
+          compression-level: 0
+          if-no-files-found: error

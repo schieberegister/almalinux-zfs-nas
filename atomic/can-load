@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+[ -d /sys/firmware/efi ] || exit 0
+case "$(LC_ALL=C mokutil --sb-state)" in
+    *"SecureBoot disabled"*) exit 0 ;;
+    *"SecureBoot enabled"*) exec mokutil --test-key /usr/share/almalinux-zfs-nas/nas-module.der ;;
+    *) exit 1 ;;
+esac

@@ -1,0 +1,69 @@
+name: Publish signed atomic channel
+on:
+  push:
+    tags: ['atomic-v*']
+permissions:
+  contents: read
+  packages: write
+concurrency: atomic-channel
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify the approved image and update the public tags
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          image=ghcr.io/schieberegister/almalinux-zfs-nas
+          digest=$(jq -er .digest atomic/release.json)
+          [[ $digest =~ ^sha256:[0-9a-f]{64}$ ]]
+          skopeo inspect --raw "docker://$image@$digest" > "$RUNNER_TEMP/manifest"
+          [[ sha256:$(sha256sum "$RUNNER_TEMP/manifest" | cut -d' ' -f1) == "$digest" ]]
+          key=A7E1E914669BCA33508AAF6F9762E2BF5E55AF4F
+          gpg --batch --import repository/keys/project.asc
+          skopeo standalone-verify "$RUNNER_TEMP/manifest" "$image:atomic" "$key" \
+            "atomic/signatures/schieberegister/almalinux-zfs-nas@${digest/:/=}/signature-1"
+          printf '%s' "$GH_TOKEN" | skopeo login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for tag in "$GITHUB_REF_NAME" atomic; do
+            skopeo copy --preserve-digests "docker://$image@$digest" "docker://$image:$tag"
+          done
+  draft:
+    needs: publish
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Attach the tested ISO and shared certificate to a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ $(jq -er .tag atomic/release.json) == "$GITHUB_REF_NAME" ]]
+          run=$(jq -er .iso_build_run atomic/release.json)
+          [[ $run =~ ^[0-9]+$ ]]
+          [[ $(jq -er .tag installer/latest.json) == "$GITHUB_REF_NAME" ]]
+          iso=$(jq -er .filename installer/latest.json)
+          [[ $iso =~ ^[[:alnum:]_.-]+[.]iso$ ]]
+          out="$RUNNER_TEMP/iso-download"
+          gh run download "$run" -n atomic-nas-iso -D "$out"
+          gpg --batch --import repository/keys/project.asc
+          gpg --batch --verify "atomic/$iso.sha256.asc" "atomic/$iso.sha256"
+          (cd "$out" && sha256sum --strict -c "$GITHUB_WORKSPACE/atomic/$iso.sha256")
+          [[ $(stat -c %s "$out/$iso") == $(jq -er .size_bytes installer/latest.json) ]]
+          [[ $(sha256sum "$out/$iso" | cut -d' ' -f1) == $(jq -er .sha256 installer/latest.json) ]]
+          if gh release view "$GITHUB_REF_NAME" --json isDraft > "$RUNNER_TEMP/release.json"; then
+            jq -e '.isDraft' "$RUNNER_TEMP/release.json"
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --draft --prerelease \
+              --title "AlmaLinux Atomic ZFS NAS ${GITHUB_REF_NAME#atomic-}" --notes-file atomic/RELEASE.md
+          fi
+          gh release upload "$GITHUB_REF_NAME" "$out/$iso" "atomic/$iso.sha256" \
+            "atomic/$iso.sha256.asc" atomic/modules/nas-module.der --clobber

@@ -1,0 +1,10 @@
+# Anaconda adds the embedded bootc payload. The operator selects an OS disk and creates the admin account.
+[customizations.installer.kickstart]
+contents = """
+lang en_US.UTF-8
+keyboard us
+timezone Europe/Berlin --utc
+rootpw --lock
+firstboot --disable
+firewall --enabled --service=ssh,cockpit,samba,nfs
+"""

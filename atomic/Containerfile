@@ -1,0 +1,11 @@
+# AlmaLinux 10 bootc, published 2026-12-24. Build on linux/amd64.
+FROM quay.io/almalinuxorg/almalinux-bootc@sha256:1006130a05d9cee08e07d25bebeacdd708d1f94281f09f7a1211436fe520cfcf
+LABEL org.opencontainers.image.title="AlmaLinux Atomic ZFS NAS" \
+      org.opencontainers.image.source="https://github.com/schieberegister/almalinux-zfs-nas"
+RUN --mount=type=bind,source=repository,target=/run/nas-repo \
+    --mount=type=bind,source=atomic,target=/run/nas-build /run/nas-build/compose
+COPY repository/keys/project.asc /usr/share/almalinux-zfs-nas/project.asc
+COPY atomic/registry.yaml /etc/containers/registries.d/nas.yaml
+COPY atomic/install.toml /usr/lib/bootc/install/90-nas.toml
+RUN --mount=type=bind,source=atomic/image-policy.py,target=/run/image-policy.py python3 /run/image-policy.py
+RUN bootc container lint --fatal-warnings

@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Run on a trusted Linux signing machine. Arguments are the checked-in vendor RPM and the private PEM.
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
+rpmfile=$(realpath -- "${1:?Supply the upstream kmod-zfs RPM}")
+key=$(realpath -- "${2:?Supply the encrypted project module-signing key}")
+out="$repo/atomic/modules"
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+cd "$tmp"
+mkdir -m 700 rpmdb
+rpmkeys --dbpath "$tmp/rpmdb" --import "$repo/repository/keys/openzfs.asc"
+rpmkeys --dbpath "$tmp/rpmdb" --checksig --verbose "$rpmfile" > verification
+grep -Ei 'Signature, key ID 9db84141: OK' verification >/dev/null
+[[ $(rpm -qp --qf '%{NAME}' "$rpmfile") == kmod-zfs ]]
+cmp -- "$repo/repository/el10/x86_64/Packages/$(basename -- "$rpmfile")" "$rpmfile"
+mapfile -t modules < <(rpm -qpl "$rpmfile" | grep -E '\.ko(\.|$)')
+[[ ${#modules[@]} == 2 ]]
+for name in spl zfs; do
+    printf '%s\n' "${modules[@]}" | grep -Ex "/(usr/)?lib/modules/[^/]+/extra/zfs/$name\.ko" >/dev/null
+done
+rpm2cpio "$rpmfile" | cpio --quiet -idm ".${modules[0]}" ".${modules[1]}"
+openssl x509 -in "$out/nas-module.der" -inform DER -out "$tmp/public.pem"
+cd ".$(dirname "${modules[0]}")"
+sha256sum spl.ko zfs.ko > "$tmp/SHA256SUMS"
+for name in spl.ko zfs.ko; do
+    openssl cms -sign -binary -md sha256 -noattr -nocerts -in "$name" -signer "$tmp/public.pem" \
+        -inkey "$key" -outform DER -out "$tmp/$name.p7s"
+    openssl cms -verify -binary -inform DER -in "$tmp/$name.p7s" -nointern \
+        -certfile "$tmp/public.pem" -noverify -content "$name" -out /dev/null
+done
+install -m644 "$tmp/SHA256SUMS" "$tmp/spl.ko.p7s" "$tmp/zfs.ko.p7s" "$out/"

@@ -1,8 +1,9 @@
 {
-  "tag": "r5-rc1",
+  "tag": "atomic-v1-rc1",
   "prerelease": true,
-  "filename": "AlmaLinux-10.3-45Drives-NAS-Secure-Boot-r5-rc1-x86_64.iso",
-  "size_bytes": 2119065600,
-  "sha256": "2c9b32ae5ea837787a284c9593632174167bfe20f2992c17c1615c905b9dce5a",
-  "download_url": "https://github.com/schieberegister/almalinux-zfs-nas/releases/download/r5-rc1/AlmaLinux-10.3-45Drives-NAS-Secure-Boot-r5-rc1-x86_64.iso"
+  "deployment": "bootc",
+  "filename": "AlmaLinux-10.3-Atomic-ZFS-NAS-x86_64.iso",
+  "size_bytes": 2018963456,
+  "sha256": "2f870993d759118e5944d3f6194e12f4df903ec871b6825bfb8a680fc75da043",
+  "download_url": "https://github.com/schieberegister/almalinux-zfs-nas/releases/download/atomic-v1-rc1/AlmaLinux-10.3-Atomic-ZFS-NAS-x86_64.iso"
 }
