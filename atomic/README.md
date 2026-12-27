@@ -4,7 +4,7 @@ The NAS is built from the headless AlmaLinux 10 bootc image for x86-64-v3. The O
 
 ## Install the atomic ISO
 
-Download the ISO, checksum and checksum signature from the same release. The project's OpenPGP signing key has fingerprint `A7E1 E914 669B CA33 508A AF6F 9762 E2BF 5E55 AF4F`. Compare that fingerprint with the one printed by the first command, then verify both the signature and the downloaded bytes. On macOS, use `shasum -a 256 -c` for the last command. [Atomic release downloads](https://github.com/schieberegister/almalinux-zfs-nas/releases/tag/atomic-v1-rc2) · [Project public key](../repository/keys/project.asc)
+Download the ISO, checksum and checksum signature from the same release. The project's OpenPGP signing key has fingerprint `A7E1 E914 669B CA33 508A AF6F 9762 E2BF 5E55 AF4F`. Compare that fingerprint with the one printed by the first command, then verify both the signature and the downloaded bytes. On macOS, use `shasum -a 256 -c` for the last command. [Atomic release downloads](https://github.com/schieberegister/almalinux-zfs-nas/releases/tag/atomic-v1-rc3) · [Project public key](../repository/keys/project.asc)
 
 ```bash
 gpg --show-keys --with-fingerprint project.asc
@@ -14,7 +14,7 @@ gpg --verify "$iso.sha256.asc" "$iso.sha256"
 sha256sum -c "$iso.sha256"
 ```
 
-Write the ISO to a USB stick or attach it to a VM. Boot in UEFI mode, select the OS disk, create an administrator, and set the keyboard and network as needed. The ISO contains the NAS image. Click **Reboot System** with the installation media still attached. When the firmware restarts, select the installed OS disk and follow the certificate enrollment steps below. Use `sudo bootc status` to see the running image and update source. On first boot, the ISO shows the embedded manifest digest. The first registry update stages the published manifest for the same filesystem content. [VM verification results](../docs/atomic-validation.md)
+RC3 includes both `almalinux-zfs-nas-enroll` and `nas-tpm` in the installed OS. Write the ISO to a USB stick or attach it to a VM. For automatic disk unlock, enable UEFI Secure Boot and TPM 2.0 in firmware first. Select the dedicated OS disk and check **Encrypt my data**. Set a strong recovery passphrase and keep a protected offline copy. Create an administrator and set the keyboard and network as needed. The ISO contains the NAS image. Click **Reboot System** with the installation media still attached. When the firmware restarts, select the installed OS disk and follow the certificate enrollment steps below. Use `sudo bootc status` to see the running image and update source. On first boot, the ISO shows the embedded manifest digest. The first registry update stages the published manifest for the same filesystem content. [VM verification results](../docs/atomic-validation.md)
 
 If the installer ran offline, connect the intended network adapter in Cockpit or at the local console before using remote services. Run `nmcli connection show` and `nmcli device status` to identify the profile and interface. For a DHCP profile that should start on every boot, run `sudo nmcli connection modify "<profile>" connection.autoconnect yes`, then `sudo nmcli connection up "<profile>"`.
 
@@ -54,13 +54,20 @@ After signing in and completing enrollment, reconnect the data disks and inspect
 
 ## Encrypted installations and TPM2
 
-Select **Encrypt my data** for the OS during installation. Finish Secure Boot enrollment before binding disks. For automatic unlock of the system, swap and all ZFS members, follow the [TPM2 setup and recovery guide](../docs/tpm-unlock.md) before creating a pool. RC2 users can install the signed helper separately. The shared certificate signs kernel modules. The TPM unlock keys are local to each NAS.
+After the certificate is enrolled, run the built-in helper on the installed NAS. Enter the existing LUKS passphrase at each hidden prompt. It preserves recovery access. These commands cover the encrypted system and imported LUKS-backed pools.
+
+```bash
+sudo nas-tpm enroll
+sudo nas-tpm check
+```
+
+For new data drives, follow the [LUKS2 pool and recovery guide](../docs/tpm-unlock.md#new-zfs-data-disks). A disk containing a plaintext pool needs separate migration. Keep console access and recovery passphrases ready for boot changes. The shared certificate signs kernel modules. The TPM unlock keys are local to each NAS.
 
 ## Creating a pool on the atomic NAS
 
 **For encrypted disks, use [the LUKS2 pool procedure](../docs/tpm-unlock.md#new-zfs-data-disks).** The standard wizard below can use raw disks directly and does not add LUKS encryption.
 
-With administrative access in Cockpit, open **45Drives ZFS → Pools → Create Storage Pool**. The RC2 wizard shows the mountpoint on the review screen. A pool named `tank` mounts at `/var/srv/zfs/tank`. A child dataset named `media` inherits `/var/srv/zfs/tank/media`. Use the dataset's mounted path for a file share. Its contents live on the ZFS disks. The atomic OS root stays read-only.
+With administrative access in Cockpit, open **45Drives ZFS → Pools → Create Storage Pool**. The wizard shows the mountpoint on the review screen. A pool named `tank` mounts at `/var/srv/zfs/tank`. A child dataset named `media` inherits `/var/srv/zfs/tank/media`. Use the dataset's mounted path for a file share. Its contents live on the ZFS disks. The atomic OS root stays read-only.
 
 On atomic RC1, use `sudo bootc upgrade` and reboot to get the updated wizard. Sign back into Cockpit after reboot. The update applies the default to new pools. Existing pools retain their saved mountpoints.
 
@@ -115,7 +122,7 @@ Set these exports in Cockpit File Sharing or in `/etc/exports.d/nas.exports`, ru
 
 ### Updates and rollback
 
-`bootc status` shows the booted, staged and rollback deployments. On machines tracking the published registry channel, `sudo bootc upgrade` stages the next release. Reboot to activate it. To select the previous available deployment, run `sudo bootc rollback`, then reboot. Keep NAS configuration under `/etc` and application state under `/var`. Add system packages to the image recipe and rebuild when the NAS software set changes.
+`bootc status` shows the booted, staged and rollback deployments. For TPM-bound disks, arrange console access and have the [recovery passphrases](../docs/tpm-unlock.md#boot-and-recovery) available before staging an upgrade or rollback. On machines tracking the published registry channel, `sudo bootc upgrade` stages the next release. Reboot to activate it. To select the previous available deployment, run `sudo bootc rollback`, then reboot. Keep NAS configuration under `/etc` and application state under `/var`. Add system packages to the image recipe and rebuild when the NAS software set changes.
 
 ## How signing works
 

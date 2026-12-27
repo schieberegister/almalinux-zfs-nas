@@ -1,10 +1,14 @@
 # Automatic TPM2 unlock for the system and ZFS
 
-Use this procedure on the **atomic AlmaLinux 10 NAS**, including RC2. It covers the standard encrypted installation with the OS, persistent state and swap in one LUKS2 container. Each ZFS member gets a separate LUKS2 container. That protects pool labels, dataset names, metadata and file contents on the data drives. The TPM unlocks the disks before ZFS imports its pools. The administrator still needs to log in.
+**RC3 includes the TPM2 helper.** Follow the prerequisites below and go straight to [enroll and verify](#enroll-and-verify). On RC2, use the [standalone helper](#install-the-signed-helper-on-rc2) or upgrade the system first.
+
+The standard encrypted installation puts the OS, persistent state and swap in one LUKS2 container. Each ZFS member gets a separate LUKS2 container. That protects pool labels, dataset names, metadata and file contents on the data drives. The TPM unlocks the disks before ZFS imports its pools. The administrator still needs to log in.
 
 **What stays readable** — The EFI system partition, `/boot`, partition tables and LUKS headers are readable. The LUKS header holds a TPM-protected Clevis token. No plaintext key file is installed. Secrets necessarily exist in memory while the NAS is running. Automatic unlock also means someone with the complete NAS can boot it in its trusted configuration. Use strong administrator credentials, restrict remote access and protect the chassis.
 
 ## Before enrollment
+
+If `mokutil --sb-state` reports `SecureBoot disabled`, the helper will stop before touching disk keys. With a local or remote firmware console and your recovery credentials available, enable Secure Boot in the motherboard settings. Reboot and check that `mokutil --sb-state` reports `SecureBoot enabled` with no warning about shim validation. Then complete certificate enrollment. Neither a reinstall nor clearing the TPM is required to enable Secure Boot on a compatible UEFI installation.
 
 1. Enable the AMD firmware TPM (fTPM) or another TPM 2.0 device and UEFI Secure Boot. Finish [enrolling the project module certificate](../atomic/README.md#shared-secure-boot-certificate). Never clear a TPM to enable this feature.
 2. Install with **Encrypt my data** selected. For an existing installation, inspect the devices below. The system volume and disk swap must be inside the encrypted mapping. The tool refuses plaintext devices. It cannot convert an unencrypted system or pool in place.
@@ -22,7 +26,7 @@ sudo zpool status -P
 
 ## Install the signed helper on RC2
 
-The released RC2 ISO includes the boot unlocker. Install the helper once from this pinned revision. These commands verify its detached signature against the project key already installed with the image. Only the verified program goes into persistent `/etc`. The current image recipe installs the same helper at `/usr/sbin/nas-tpm`. Use that path if it is already present.
+Skip this section on RC3. On RC2, either upgrade the atomic deployment or install the standalone helper from this pinned revision. These commands check the signature against the public key in the installed image. For this standalone installation only, substitute `sudo /etc/nas-tpm` for `sudo nas-tpm` in the examples below.
 
 ```bash
 (
@@ -41,11 +45,11 @@ The released RC2 ISO includes the boot unlocker. Install the helper once from th
 
 ## Enroll and verify
 
-For a system with existing imported pools on standard `/dev/mapper/luks-<UUID>` mappings, run the commands below. The same commands cover a system before any data disks are installed.
+The installed RC3 tool is `/usr/sbin/nas-tpm`. For a system with existing imported pools on standard `/dev/mapper/luks-<UUID>` mappings, run the commands below. The same commands cover a system before any data disks are installed.
 
 ```bash
-sudo /etc/nas-tpm enroll
-sudo /etc/nas-tpm check
+sudo nas-tpm enroll
+sudo nas-tpm check
 ```
 
 Enter the existing recovery passphrase once per new LUKS2 volume at the hidden prompt. Clevis adds an independent TPM-protected keyslot and keeps the existing passphrase. The tool checks the TPM key against that slot through an anonymous pipe. It adds required UUID-based data mappings to `/etc/crypttab`. The console may briefly display a password request while Clevis answers it. Wait for the command to finish.
@@ -68,20 +72,20 @@ sudo cryptsetup luksFormat --type luks2 "$b"
 Enroll the disks and create a two-drive mirror named `tank`. Supply the outer LUKS device paths to the helper. It opens them, checks their identity and passes only the decrypted mapper paths to ZFS. It refuses recognized existing filesystem signatures. Confirm the pool name after checking the displayed devices.
 
 ```bash
-sudo /etc/nas-tpm enroll "$a" "$b"
-sudo /etc/nas-tpm create --layout mirror tank "$a" "$b"
-sudo /etc/nas-tpm check
+sudo nas-tpm enroll "$a" "$b"
+sudo nas-tpm create --layout mirror tank "$a" "$b"
+sudo nas-tpm check
 sudo zpool status -P tank
 ```
 
-The mountpoint is `/var/srv/zfs/tank`. Create child datasets and shares in Cockpit. For one disposable test drive the command is `sudo /etc/nas-tpm create tank "$a"`. A single disk has no redundancy. The helper also accepts `--layout raidz1` or `--layout raidz2` for one RAIDZ group.
+The mountpoint is `/var/srv/zfs/tank`. Create child datasets and shares in Cockpit. For one disposable test drive the command is `sudo nas-tpm create tank "$a"`. A single disk has no redundancy. The helper also accepts `--layout raidz1` or `--layout raidz2` for one RAIDZ group.
 
 ## Boot and recovery
 
 Reboot with console access. Wait for automatic unlock, then verify every expected pool, dataset and share. Check a known file. A successful helper check covers the system and currently imported pools plus any devices explicitly passed to it. An absent pool will need investigation even if the command passes.
 
 ```bash
-sudo /etc/nas-tpm check
+sudo nas-tpm check
 sudo zpool status -P
 sudo zfs list -o name,mounted,mountpoint
 systemctl --failed

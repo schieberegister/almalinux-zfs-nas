@@ -1,10 +1,10 @@
 # AlmaLinux ZFS NAS
 
-The current NAS installer is **AlmaLinux Atomic ZFS NAS v1 RC2**, a headless AlmaLinux 10.3 bootc system for x86_64-v3. The OS kernel, OpenZFS, 45Drives Cockpit plugins, Cockpit Storage, Samba and NFS update as one image. Every atomic NAS enrolls the same public Secure Boot module certificate. [Atomic installation and migration guide](atomic/README.md) · [Atomic release and ISO](https://github.com/schieberegister/almalinux-zfs-nas/releases/tag/atomic-v1-rc2) · [Current ISO manifest](installer/latest.json)
+The current NAS installer is **AlmaLinux Atomic ZFS NAS v1 RC3**, a headless AlmaLinux 10.3 bootc system for x86_64-v3. The OS kernel, OpenZFS, 45Drives Cockpit plugins, Cockpit Storage, Samba and NFS update as one image. Every atomic NAS enrolls the same public Secure Boot module certificate. [Atomic installation and migration guide](atomic/README.md) · [Atomic release and ISO](https://github.com/schieberegister/almalinux-zfs-nas/releases/tag/atomic-v1-rc3) · [Current ISO manifest](installer/latest.json)
 
-**Atomic RC1 users** can run `sudo bootc upgrade` and reboot to update Cockpit. New ZFS pools mount at `/var/srv/zfs/<pool>`. If a previous attempt reported a read-only filesystem, check `sudo zpool list` before retrying. [Recover a pool after a mount error](atomic/README.md#recover-a-pool-after-a-read-only-mount-error)
+**Existing atomic installations** can update with `sudo bootc upgrade` and a reboot. If you already use TPM unlock, have console access and the disk recovery passphrases ready before any update. A boot change can require [re-enrollment](docs/tpm-unlock.md#boot-and-recovery). New ZFS pools mount at `/var/srv/zfs/<pool>`. If a previous attempt reported a read-only filesystem, check `sudo zpool list` before retrying. [Recover a pool after a mount error](atomic/README.md#recover-a-pool-after-a-read-only-mount-error)
 
-**TPM2 unlock on atomic NAS** can open the system, swap and ZFS data disks at boot. Select **Encrypt my data** during installation and use LUKS2 for every ZFS member. [Install the signed helper on RC2, enroll an AMD fTPM and test recovery](docs/tpm-unlock.md).
+**RC3 includes `nas-tpm`** for unlocking the system, swap and ZFS disks at boot. Enable Secure Boot and TPM2 in firmware, select **Encrypt my data** during installation and use LUKS2 for every ZFS member. [Enroll the project certificate](atomic/README.md#shared-secure-boot-certificate) before [binding disks to the TPM](docs/tpm-unlock.md).
 
 ## Conventional AlmaLinux installations
 

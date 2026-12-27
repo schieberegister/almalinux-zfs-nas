@@ -1,4 +1,24 @@
-# Atomic NAS v1 RC2 verification
+# Atomic NAS verification
+
+## RC3 installation media
+
+The [RC3 installer build](https://github.com/schieberegister/almalinux-zfs-nas/actions/runs/52124236633) produced a 2,019,016,704-byte ISO. Its SHA-256 is `b0fa4790c68bd9cd4e226d1b3bddd3d0b1dc8837135f7b67581fd6bf4057f6c7`. The artifact archive matched the digest recorded by GitHub. All 71 embedded filesystem layers matched the uncompressed layer hashes in the [candidate](https://github.com/schieberegister/almalinux-zfs-nas/actions/runs/52107184537) configuration. The ISO and registry use different representations of those same layers.
+
+| Component | SHA-256 |
+| --- | --- |
+| Registry image | `38417a783ed752e1adce008784108e3a75f7b09db563e36adff9d478ec923076` |
+| ISO-embedded manifest and installed first boot | `cf8f514df5d5a3624f089e091a66f024f033f48c06d081092b40f4cacc792312` |
+| Installed `/usr/sbin/nas-tpm` | `4c11bb5e2957e33eb5fcb0088ee4d32455200a0b278f6bf2b0e4f7376f67f75c` |
+
+- A virtual Ventoy 1.1.19 UEFI stick listed the new ISO by name. Normal mode reached the Anaconda installation summary. That VM already trusted Ventoy and had no installation target.
+- The full installation used the ISO as a virtual DVD in an x86-64 QEMU VM with a new 40 GiB disk, no internet access, UEFI Secure Boot, a persistent software TPM 2.0 and no enrolled NAS module certificate. The operator selected **Encrypt my data**, chose a LUKS passphrase and created an administrator. Anaconda installed the local payload and completed its post-install step. The filtered log review matched the earlier RC2 diagnostics. No missing package or dependency errors appeared.
+- The VM booted the encrypted installation. The installed helper matched the signed standalone file without downloading or installing it separately. The offline test required enabling the network profile for persistent SSH access. The tester ran `almalinux-zfs-nas-enroll`, approved the project certificate in MokManager and rebooted. Both signed ZFS modules loaded, ZFS reported 2.4.5, SELinux was enforcing and systemd reported zero failed units.
+- After shutting down and detaching the DVD, the tester added a blank 8 GiB virtual disk, initialized it as LUKS2 and used the installed `nas-tpm` to enroll both system and data disks and create a single-disk ZFS pool. After an unattended reboot, the boot ID changed, both TPM slots verified and the system reported a running state. The journal showed data unlock completing before ZFS import. The pool was online and a file in its child dataset still matched its SHA-256. Cockpit, NFS and Samba were active.
+- Dracut logged a redundant systemd cryptsetup unit lookup during early boot. The corresponding system unlock job finished three seconds later. The final boot had zero failed units. A scan of 18 boot files and crypttab found neither test passphrase nor either unsealed Clevis key. The helper does not put a disk secret into the installation media.
+
+The firmware and drives were virtual. The installer does not change motherboard settings or enroll a TPM during installation. A physical AMD fTPM and real USB media were outside the test.
+
+## RC2 verification
 
 The updated image is `sha256:8fd8aeb61d0b460df0c462102e08ef70f014e1951e1caf6547f76622ec3b7274`. The [candidate workflow](https://github.com/schieberegister/almalinux-zfs-nas/actions/runs/52089184934) passed strict bootc lint, package checks and the shared module signer checks.
 
