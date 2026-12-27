@@ -12,9 +12,13 @@ A QEMU clone of the encrypted RC1 installation used two disposable 8 GiB virtual
 4. An SMB read initially failed because the mounted pool root had the SELinux label `unlabeled_t`. Restoring the default context of the pool root and assigning the Samba context to the shared dataset allowed an authenticated read. The same bytes were read back over NFSv4.2 with an explicit export root. Both clients used loopback. [Share setup](../atomic/README.md#sharing-a-dataset-with-samba)
 5. After setting a persistent Samba file-context rule and rebooting again, both pools imported with their original GUIDs. All four filesystems mounted automatically. The child marker still matched the snapshot. The test recreated the loopback shares and repeated both readbacks successfully with SELinux enforcing and zero failed systemd units.
 
+A separate RC1 VM tracking `ghcr.io/schieberegister/almalinux-zfs-nas:atomic` ran `sudo bootc upgrade --check` after publication. It reported the exact RC2 digest and six new layers totaling 203.4 MB. The upstream base version is identical for both candidates. Use the digest in `sudo bootc status` to distinguish the deployments.
+
 ## RC2 installation media
 
 The [offline installer build](https://github.com/schieberegister/almalinux-zfs-nas/actions/runs/52089520638) produced a 2,018,988,032-byte ISO with SHA-256 `6e7197b948a519e7eef03ea6ce4df64655d2ab809e2776a3ea866c1d121a675d`. The downloaded artifact matched GitHub's SHA-256. The ISO embedded OCI manifest `sha256:775f860b8aa8060a3255b6cef431ad6e2afb3e165b520d9d933ecec6928a10ea` had the same configuration digest as the signed candidate. All 71 decompressed layer hashes matched that configuration.
+
+A separate VM booted this ISO with public network access blocked, a blank 40 GiB disk and a copy of the test firmware with the shared certificate enrolled. Anaconda installed the embedded image with automatic encrypted partitioning and a local administrator. The installation completed and restarted normally. After LUKS unlock, the VM booted the embedded digest, tracked the public atomic channel and loaded ZFS 2.4.5 with Secure Boot enabled. Both updated Cockpit assets and the writable parent directory were present. Cockpit, SMB and NFS were active, SELinux was enforcing and systemd reported zero failed units. The reviewed Anaconda log messages matched the RC1 repeat test below.
 
 # Atomic NAS v1 RC1 verification
 
