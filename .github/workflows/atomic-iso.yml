@@ -5,6 +5,7 @@ on:
     branches: [atomic-nas]
     paths:
       - 'atomic/installer.toml'
+      - 'atomic/test-installer.py'
       - 'atomic/release.json'
       - '.github/workflows/atomic-iso.yml'
 permissions:
@@ -17,6 +18,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Check installer TPM enrollment conditions
+        run: python3 -B atomic/test-installer.py
       - name: Build interactive offline installer
         run: |
           set -euo pipefail

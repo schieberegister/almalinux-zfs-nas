@@ -1,10 +1,10 @@
 # AlmaLinux ZFS NAS
 
-The current NAS installer is **AlmaLinux Atomic ZFS NAS v1 RC3**, a headless AlmaLinux 10.3 bootc system for x86_64-v3. The OS kernel, OpenZFS, 45Drives Cockpit plugins, Cockpit Storage, Samba and NFS update as one image. Every atomic NAS enrolls the same public Secure Boot module certificate. [Atomic installation and migration guide](atomic/README.md) · [Atomic release and ISO](https://github.com/schieberegister/almalinux-zfs-nas/releases/tag/atomic-v1-rc3) · [Current ISO manifest](installer/latest.json)
+The current NAS installer is **AlmaLinux Atomic ZFS NAS v1 RC4**, a headless AlmaLinux 10.3 bootc system for x86_64-v3. The OS kernel, OpenZFS, 45Drives Cockpit plugins, Cockpit Storage, Samba and NFS update as one image. Every atomic NAS enrolls the same public Secure Boot module certificate. [Atomic installation and migration guide](atomic/README.md) · [Atomic release and ISO](https://github.com/schieberegister/almalinux-zfs-nas/releases/tag/atomic-v1-rc4) · [Current ISO manifest](installer/latest.json)
 
 **Existing atomic installations** can update with `sudo bootc upgrade` and a reboot. If you already use TPM unlock, have console access and the disk recovery passphrases ready before any update. A boot change can require [re-enrollment](docs/tpm-unlock.md#boot-and-recovery). New ZFS pools mount at `/var/srv/zfs/<pool>`. If a previous attempt reported a read-only filesystem, check `sudo zpool list` before retrying. [Recover a pool after a mount error](atomic/README.md#recover-a-pool-after-a-read-only-mount-error)
 
-**RC3 includes `nas-tpm`** for unlocking the system, swap and ZFS disks at boot. Enable Secure Boot and TPM2 in firmware, select **Encrypt my data** during installation and use LUKS2 for every ZFS member. [Enroll the project certificate](atomic/README.md#shared-secure-boot-certificate) before [binding disks to the TPM](docs/tpm-unlock.md).
+**RC4 enrolls the system disk during installation.** Enable TPM2 and UEFI Secure Boot first. Choose automatic partitioning and **Encrypt my data**, then save the recovery passphrase offline. Keep the NAS and boot media under your control through first boot. The initial TPM policy covers firmware and Secure Boot. The installed system replaces it with a policy covering the installed boot files. [Approve the ZFS certificate](atomic/README.md#shared-secure-boot-certificate) once, then run `sudo nas-tpm check`. [First-boot security, manual enrollment for existing systems and separate ZFS disks](docs/tpm-unlock.md)
 
 ## Conventional AlmaLinux installations
 

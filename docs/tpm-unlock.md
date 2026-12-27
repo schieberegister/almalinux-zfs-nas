@@ -1,10 +1,36 @@
 # Automatic TPM2 unlock for the system and ZFS
 
-**RC3 includes the TPM2 helper.** Follow the prerequisites below and go straight to [enroll and verify](#enroll-and-verify). On RC2, use the [standalone helper](#install-the-signed-helper-on-rc2) or upgrade the system first.
+**New RC4 installations** can [enroll the OS disk in the installer](#automatic-enrollment-on-rc4). **Existing encrypted systems** keep their keys through image upgrades. RC3 includes the helper. Complete [the prerequisites](#before-enrollment), then [enroll and verify](#enroll-and-verify) once. On RC2, use the [standalone helper](#install-the-signed-helper-on-rc2) or upgrade the system first.
 
 The standard encrypted installation puts the OS, persistent state and swap in one LUKS2 container. Each ZFS member gets a separate LUKS2 container. That protects pool labels, dataset names, metadata and file contents on the data drives. The TPM unlocks the disks before ZFS imports its pools. The administrator still needs to log in.
 
 **What stays readable** — The EFI system partition, `/boot`, partition tables and LUKS headers are readable. The LUKS header holds a TPM-protected Clevis token. No plaintext key file is installed. Secrets necessarily exist in memory while the NAS is running. Automatic unlock also means someone with the complete NAS can boot it in its trusted configuration. Use strong administrator credentials, restrict remote access and protect the chassis.
+
+## Automatic enrollment on RC4
+
+Enable the AMD fTPM or another TPM 2.0 and UEFI Secure Boot **before** starting the verified ISO. Select only your OS disk, use automatic partitioning, check **Encrypt my data** and set a recovery passphrase. Keep an offline copy. Leaving the box unchecked installs an unencrypted system. The installer never selects or formats extra drives for TPM unlock.
+
+Anaconda supplies the recovery passphrase through a private pipe during setup. Clevis adds a random unlock key sealed to this machine's TPM. The passphrase stays available in its original recovery slot. The installer adds no plaintext key file. The project certificate is shared across NAS machines. Disk keys are specific to each volume.
+
+**Keep the machine, firmware settings and boot media under your control until provisioning finishes.** The ISO and installed system have different boot measurements. For the first boot the temporary key is bound to firmware, option ROMs and Secure Boot policy. This stage does **not** check the installed bootloader, kernel command line or initramfs. Other boot media with matching measurements or an altered initramfs could expose the volume during this window. To require manual unlock until all measurements can be enforced, append `nas.tpm=manual` to the installer kernel command line and use [manual enrollment](#enroll-and-verify) after certificate approval.
+
+| When | SHA-256 PCRs | What to do |
+|---|---|---|
+| At the end of installation | 0, 2, 7 | Reboot straight into the installed OS. Leave the firmware settings unchanged. |
+| First installed boot with certificate approval pending | 4, 7, 8, 9 | Run `sudo almalinux-zfs-nas-enroll`, reboot and [approve the project certificate](../atomic/README.md#shared-secure-boot-certificate). Use the temporary MOK password. |
+| Boot with the project certificate enrolled | 4, 7, 8, 9, 14 | Run `sudo nas-tpm check`. If the certificate was already enrolled, the system goes directly to this policy on first boot. |
+
+`nas-tpm-finish.service` verifies each new key against the encrypted volume before removing the previous installer binding. During setup, `/etc/nas-tpm-install.json` records the LUKS UUID, slot, policy and token fingerprint. The service removes this file when enrollment finishes. Leave the NAS under supervision if that service fails. Review the status before rebooting again.
+
+```bash
+sudo journalctl -b -u nas-tpm-finish.service --no-pager
+sudo mokutil --test-key /usr/share/almalinux-zfs-nas/nas-module.der
+sudo nas-tpm check
+```
+
+An early passphrase prompt may disappear while Clevis is working. If it persists, verify the boot environment before using your recovery passphrase. Firmware settings, alternate boot media or changes to measured files can affect unlock. Missing TPM2, disabled Secure Boot, custom storage and manual mode skip automatic setup. For an encrypted disk without any TPM binding, use [manual enrollment](#enroll-and-verify) after resolving the prerequisites. If the service failed with an installer binding present, inspect the journal and [check recovery access](#boot-and-recovery) before changing any slots. After fixing the cause, retry with `sudo systemctl restart nas-tpm-finish.service` on a trusted boot. Never delete recovery slot 0 to repair installation.
+
+Automatic provisioning covers only the newly installed system volume, including swap in the standard layout. Use [the data disk procedure](#new-zfs-data-disks) for additional ZFS members.
 
 ## Before enrollment
 
@@ -26,7 +52,7 @@ sudo zpool status -P
 
 ## Install the signed helper on RC2
 
-Skip this section on RC3. On RC2, either upgrade the atomic deployment or install the standalone helper from this pinned revision. These commands check the signature against the public key in the installed image. For this standalone installation only, substitute `sudo /etc/nas-tpm` for `sudo nas-tpm` in the examples below.
+Skip this section on RC3 and later. On RC2, either upgrade the atomic deployment or install the standalone helper from this pinned revision. These commands check the signature against the public key in the installed image. For this standalone installation only, substitute `sudo /etc/nas-tpm` for `sudo nas-tpm` in the examples below.
 
 ```bash
 (
@@ -45,7 +71,7 @@ Skip this section on RC3. On RC2, either upgrade the atomic deployment or instal
 
 ## Enroll and verify
 
-The installed RC3 tool is `/usr/sbin/nas-tpm`. For a system with existing imported pools on standard `/dev/mapper/luks-<UUID>` mappings, run the commands below. The same commands cover a system before any data disks are installed.
+The installed tool is `/usr/sbin/nas-tpm`. For a system with existing imported pools on standard `/dev/mapper/luks-<UUID>` mappings, run the commands below. The same commands cover a system before any data disks are installed.
 
 ```bash
 sudo nas-tpm enroll

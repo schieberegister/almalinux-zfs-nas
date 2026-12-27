@@ -1,5 +1,32 @@
 # Atomic NAS verification
 
+## RC4 installation media
+
+The [RC4 ISO build](https://github.com/schieberegister/almalinux-zfs-nas/actions/runs/52152918926) produced a 2,018,951,168-byte offline installer. The archive matched GitHub's recorded SHA-256. All 71 embedded filesystem layers matched the uncompressed layer digests in the [candidate image](https://github.com/schieberegister/almalinux-zfs-nas/actions/runs/52152475446). The post-install hook on the ISO matched the checked-in Kickstart code.
+
+| Artifact | SHA-256 |
+|---|---|
+| ISO | `089313684e3e87a78c066528d59842dc55f447cfb0ada15ea684381e8d6ae7ae` |
+| Registry manifest | `b80a2e2d43b0351d3c70a0d36b829f66ab139217b0fade8d89dc6520c3851194` |
+| Embedded manifest | `4006f2c5069f25db168eb6ed6ab8147bd95b579f5cbd2de67920577b13ef7153` |
+| Installer and first-boot helper | `01edd54eeda3228e449b00912a0bdbdc9d800685ac5a17caac749c8ab3b2d070` |
+
+A virtual Ventoy 1.1.19 stick listed the new ISO and reached Anaconda's installation summary in UEFI normal mode. This VM already trusted Ventoy and had no target disk.
+
+The full installation ran in a separate x86-64 QEMU VM with UEFI Secure Boot, a persistent software TPM 2.0, a new 40 GiB disk and no Internet access. The project certificate was initially absent. The test selected automatic partitioning, **Encrypt my data** and an administrator account. It supplied the LUKS passphrase only to Anaconda's passphrase and confirmation fields during installation.
+
+- The first installed boot reached login without any disk password input. The embedded manifest matched the running deployment. The finishing service exited successfully, leaving recovery slot 0 and a single TPM2 token in slot 2 with SHA-256 PCRs 4, 7, 8 and 9.
+- The test used the installed certificate helper and approved the project certificate using a temporary password in MokManager. After the reboot, the NAS again unlocked automatically. The service replaced the previous token with one in slot 1 covering PCRs 4, 7, 8, 9 and 14, then removed the setup record. `nas-tpm check` verified the key. Both signed ZFS modules loaded, SELinux was enforcing, Cockpit, Samba and NFS were active and the system reported zero failed units.
+- A separate `cryptsetup open --test-passphrase` confirmed that the original recovery passphrase still worked in slot 0. Neither test password appeared in the nine archived Anaconda logs. The 18 boot files, crypttab and two saved Kickstart files contained neither the recovery passphrase nor the unsealed TPM key.
+- After power-off, the test detached the DVD and added a blank 8 GiB data disk. The system unlocked on cold boot with no input. The tester initialized the new virtual disk as LUKS2, enrolled it separately, created a single-disk ZFS pool and wrote a 1 MiB test file to a child dataset.
+- A further unattended reboot opened both disks. The data volume unlocked before ZFS import, the pool came online and the test file passed its SHA-256 check. Both TPM keys verified. Dracut logged a redundant system cryptsetup lookup as in RC3. The journal showed the system unlock job finishing four seconds later. The final boot had zero failed units.
+
+The installer log review reproduced the previous nonfatal diagnostics, including a pre-existing initramfs link and unavailable hardware probes. No package resolution failure appeared. Both successful service runs logged `Nothing to read on input.` during key rotation. In each case the service returned status 0 and the LUKS metadata confirmed removal of the temporary token.
+
+The automated tests cover installer selection, delivery of the recovery passphrase over stdin, preserving the recovery slot, failure to verify a new key, changed tokens and interrupted rotation. Tests of the installer skip conditions use simulated Anaconda requests.
+
+These tests used virtual firmware and drives. They do not establish which measurements a specific AMD fTPM, external bootloader or motherboard will provide. [First-boot security and fallback](tpm-unlock.md#automatic-enrollment-on-rc4)
+
 ## RC3 installation media
 
 The [RC3 installer build](https://github.com/schieberegister/almalinux-zfs-nas/actions/runs/52124236633) produced a 2,019,016,704-byte ISO. Its SHA-256 is `b0fa4790c68bd9cd4e226d1b3bddd3d0b1dc8837135f7b67581fd6bf4057f6c7`. The artifact archive matched the digest recorded by GitHub. All 71 embedded filesystem layers matched the uncompressed layer hashes in the [candidate](https://github.com/schieberegister/almalinux-zfs-nas/actions/runs/52107184537) configuration. The ISO and registry use different representations of those same layers.
@@ -16,7 +43,7 @@ The [RC3 installer build](https://github.com/schieberegister/almalinux-zfs-nas/a
 - After shutting down and detaching the DVD, the tester added a blank 8 GiB virtual disk, initialized it as LUKS2 and used the installed `nas-tpm` to enroll both system and data disks and create a single-disk ZFS pool. After an unattended reboot, the boot ID changed, both TPM slots verified and the system reported a running state. The journal showed data unlock completing before ZFS import. The pool was online and a file in its child dataset still matched its SHA-256. Cockpit, NFS and Samba were active.
 - Dracut logged a redundant systemd cryptsetup unit lookup during early boot. The corresponding system unlock job finished three seconds later. The final boot had zero failed units. A scan of 18 boot files and crypttab found neither test passphrase nor either unsealed Clevis key. The helper does not put a disk secret into the installation media.
 
-The firmware and drives were virtual. The installer does not change motherboard settings or enroll a TPM during installation. A physical AMD fTPM and real USB media were outside the test.
+The firmware and drives were virtual. RC3 did not change motherboard settings or enroll a TPM during installation. A physical AMD fTPM and real USB media were outside the test.
 
 ## RC2 verification
 

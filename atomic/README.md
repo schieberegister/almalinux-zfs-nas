@@ -4,7 +4,7 @@ The NAS is built from the headless AlmaLinux 10 bootc image for x86-64-v3. The O
 
 ## Install the atomic ISO
 
-Download the ISO, checksum and checksum signature from the same release. The project's OpenPGP signing key has fingerprint `A7E1 E914 669B CA33 508A AF6F 9762 E2BF 5E55 AF4F`. Compare that fingerprint with the one printed by the first command, then verify both the signature and the downloaded bytes. On macOS, use `shasum -a 256 -c` for the last command. [Atomic release downloads](https://github.com/schieberegister/almalinux-zfs-nas/releases/tag/atomic-v1-rc3) · [Project public key](../repository/keys/project.asc)
+Download the ISO, checksum and checksum signature from the same release. The project's OpenPGP signing key has fingerprint `A7E1 E914 669B CA33 508A AF6F 9762 E2BF 5E55 AF4F`. Compare that fingerprint with the one printed by the first command, then verify both the signature and the downloaded bytes. On macOS, use `shasum -a 256 -c` for the last command. [Atomic release downloads](https://github.com/schieberegister/almalinux-zfs-nas/releases/tag/atomic-v1-rc4) · [Project public key](../repository/keys/project.asc)
 
 ```bash
 gpg --show-keys --with-fingerprint project.asc
@@ -14,7 +14,14 @@ gpg --verify "$iso.sha256.asc" "$iso.sha256"
 sha256sum -c "$iso.sha256"
 ```
 
-RC3 includes both `almalinux-zfs-nas-enroll` and `nas-tpm` in the installed OS. Write the ISO to a USB stick or attach it to a VM. For automatic disk unlock, enable UEFI Secure Boot and TPM 2.0 in firmware first. Select the dedicated OS disk and check **Encrypt my data**. Set a strong recovery passphrase and keep a protected offline copy. Create an administrator and set the keyboard and network as needed. The ISO contains the NAS image. Click **Reboot System** with the installation media still attached. When the firmware restarts, select the installed OS disk and follow the certificate enrollment steps below. Use `sudo bootc status` to see the running image and update source. On first boot, the ISO shows the embedded manifest digest. The first registry update stages the published manifest for the same filesystem content. [VM verification results](../docs/atomic-validation.md)
+**For automatic TPM2 unlock on a new RC4 installation**
+
+1. Enable UEFI Secure Boot and TPM 2.0 in firmware before starting the installer. Write the verified ISO to USB or attach it to a VM. The ISO contains the NAS image and works offline.
+2. Select the dedicated OS disk, automatic partitioning and **Encrypt my data**. Set a strong recovery passphrase and keep a protected offline copy. Set the keyboard and network as needed and create an administrator.
+3. Keep the media connected until the firmware restarts. Boot the installed OS disk directly. The installer uses a separate random key for automatic unlock. Keep the machine and media trusted through setup. The temporary TPM policy covers firmware and Secure Boot until the installed system binds to its boot files. See [first-boot security and manual mode](../docs/tpm-unlock.md#automatic-enrollment-on-rc4).
+4. [Enroll the project certificate](#shared-secure-boot-certificate) if needed. After approval and reboot, run `sudo nas-tpm check`. The new system disk needs no manual enrollment on a supported installation. [Additional data disks](../docs/tpm-unlock.md#new-zfs-data-disks) have their own enrollment step.
+
+Use `sudo bootc status` to see the running image and update source. On first boot it shows the embedded manifest digest. The first registry update stages the published manifest for the same filesystem content. [VM verification results](../docs/atomic-validation.md)
 
 If the installer ran offline, connect the intended network adapter in Cockpit or at the local console before using remote services. Run `nmcli connection show` and `nmcli device status` to identify the profile and interface. For a DHCP profile that should start on every boot, run `sudo nmcli connection modify "<profile>" connection.autoconnect yes`, then `sudo nmcli connection up "<profile>"`.
 
@@ -54,7 +61,7 @@ After signing in and completing enrollment, reconnect the data disks and inspect
 
 ## Encrypted installations and TPM2
 
-After the certificate is enrolled, run the built-in helper on the installed NAS. Enter the existing LUKS passphrase at each hidden prompt. It preserves recovery access. These commands cover the encrypted system and imported LUKS-backed pools.
+On an existing RC3 installation or a manual setup, finish certificate enrollment and run the commands below. The helper uses the recovery passphrase once per new LUKS2 volume. It covers the encrypted system and imported LUKS-backed pools. An image upgrade alone leaves existing keys unchanged.
 
 ```bash
 sudo nas-tpm enroll
