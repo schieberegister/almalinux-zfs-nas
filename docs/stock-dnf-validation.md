@@ -14,3 +14,9 @@ On December 26, 2026, a fresh x86_64 QEMU VM started from the AlmaLinux 10.3 Gen
 | Final state | SELinux was enforcing. Cockpit, Samba, NFS and the ZFS loader were active. The encrypted dataset, SMB and NFS readbacks passed again under Secure Boot. The dependency check succeeded and zero failed systemd units were listed. |
 
 The share clients ran on the guest’s loopback interface. This verifies the server, authentication and filesystem data path. LAN firewalls, physical storage hardware and TPM auto-unlock require testing on the target NAS. The ISO installation used a separate fresh VM and is covered in the [offline installer report](rc1-iso-validation.md).
+
+## Cockpit partition manager
+
+On December 27, 2026, an isolated copy of the enrolled stock NAS VM started with the original RC1 metapackage and a separate blank 512 MiB virtual disk. Installing `cockpit-storaged` from AlmaLinux AppStream added **Storage** alongside **45Drives ZFS** in Cockpit.
+
+In a browser, the test signed in as an administrator, selected the disk by serial number, initialized GPT, and created and mounted a 128 MB ext4 partition. The guest confirmed the filesystem label, mount source and file readback. The browser then unmounted and deleted the test partition. Cockpit showed the disk’s full capacity as free space again.

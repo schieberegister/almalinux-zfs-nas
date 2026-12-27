@@ -1,6 +1,6 @@
 Name:           almalinux-zfs-nas
 Version:        5
-Release:        0.1.rc1%{?dist}
+Release:        0.1.rc1.1%{?dist}
 Summary:        OpenZFS, 45Drives Cockpit plugins and file services for AlmaLinux 10
 License:        0BSD
 URL:            https://github.com/schieberegister/almalinux-zfs-nas
@@ -8,7 +8,7 @@ Source0:        almalinux-zfs-nas-runtime.tar.gz
 ExclusiveArch:  x86_64
 Requires:       almalinux-release >= 10, almalinux-release < 11
 Requires:       kernel, kernel-modules, kernel-devel, kmod-zfs, zfs >= 2.4, zfs < 2.5
-Requires:       cockpit, cockpit-alerts, cockpit-file-sharing, cockpit-zfs, python3-libzfs
+Requires:       cockpit, cockpit-storaged, cockpit-alerts, cockpit-file-sharing, cockpit-zfs, python3-libzfs
 Requires:       samba, samba-client, nfs-utils, firewalld, policycoreutils-python-utils
 Requires:       dnf-plugins-core, mokutil, openssl, grubby, cpio, dracut, util-linux
 

@@ -8,7 +8,7 @@ Install OpenZFS, 45Drives Cockpit plugins, Samba and NFS on an AlmaLinux NAS. Us
 | --- | --- |
 | A blank OS disk, or an offline installation | [Install the ISO](#install-the-iso). Anaconda reads the packages from the installation media. |
 | An existing AlmaLinux 10.3 system | [Install with DNF](#install-with-dnf). The existing OS, partitioning and data stay in place. |
-| A NAS already running this RC1 ISO | The NAS stack is already installed. To make the online packages available, follow just the repository-add step below. Keep your existing machine signing key. |
+| A NAS already running this RC1 ISO | For the partition manager, [add Cockpit Storage](#manage-disk-partitions-in-cockpit) from AlmaLinux AppStream. To make the project’s online packages available as well, follow the repository-add step below. |
 
 ## Install with DNF
 
@@ -36,7 +36,7 @@ sudo dnf install almalinux-zfs-nas
 sudo almalinux-zfs-nas-setup
 ```
 
-The integration package pulls in the Cockpit plugins, Python binding, OpenZFS userspace and kmod, Samba client and server, NFS utilities, and module-signing dependencies. The setup command enables the Cockpit socket, SMB, NFS and the ZFS loader. It activates Samba’s registry backend for shares defined through Cockpit and prepares the Cockpit exports file. You can rerun it. On a stock Samba configuration it saves the original as `/etc/samba/smb.conf.before-almalinux-zfs-nas`. If it detects an existing custom configuration, it tells you how to add `include = registry` to `[global]` yourself.
+The integration package pulls in Cockpit Storage, the 45Drives plugins, the Python binding, OpenZFS userspace and kmod, Samba client and server, NFS utilities, and module-signing dependencies. The setup command enables the Cockpit socket, SMB, NFS and the ZFS loader. It activates Samba’s registry backend for shares defined through Cockpit and prepares the Cockpit exports file. You can rerun it. On a stock Samba configuration it saves the original as `/etc/samba/smb.conf.before-almalinux-zfs-nas`. If it detects an existing custom configuration, it tells you how to add `include = registry` to `[global]` yourself.
 
 **3. Finish boot and network setup.** With Secure Boot enabled, follow [Enroll the ZFS signing key](#enroll-the-zfs-signing-key). If DNF installed a new kernel, check the module for the default boot kernel before rebooting. Allow the desired services on your trusted network, then [open Cockpit](#connect-to-cockpit-and-configure-shares). Installation leaves pool creation, dataset keys, share permissions and firewall scope to the administrator.
 
@@ -102,6 +102,18 @@ The ISO configures firewall services during installation. Review the active zone
 - **NFS.** Export the dataset to the intended client addresses or subnet. Inspect the active exports with `sudo exportfs -v`. The Cockpit configuration file is `/etc/exports.d/cockpit-file-sharing.exports`.
 - **SELinux.** The installed NAS was tested in enforcing mode. Assign appropriate persistent file contexts for the actual share paths. Test access from a real client using its intended identity and permissions.
 
+## Manage disk partitions in Cockpit
+
+On a NAS installed from the r5 RC1 ISO, install the partition manager from the standard AlmaLinux AppStream repository:
+
+```bash
+sudo dnf install cockpit-storaged
+```
+
+A new DNF installation of `almalinux-zfs-nas` includes the partition manager. If you already installed the metapackage from GitHub, run `sudo dnf --refresh upgrade almalinux-zfs-nas` to pull it in.
+
+Sign out of Cockpit and sign back in. Open **Storage** and switch to **Administrative access** if prompted. Select the target drive and check its device name, serial number and capacity. For a new disk, open the drive’s actions menu, choose **Create partition table**, select **GPT**, and click **Initialize**. In the **Free space** row, open the actions menu and choose **Create partition**. Set the size, filesystem, and mount point, then choose **Create and mount** or **Create only**. Formatting a disk or partition erases data on that device. Keep disks belonging to an existing ZFS pool out of these operations. Use **ZFS** to manage pools and datasets. [Partition management in the EL10 web console](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/managing_file_systems/managing-partitions-using-the-web-console)
+
 ## Updates and checks
 
 Use `sudo dnf upgrade --refresh` to preview and apply updates from your enabled repositories. The GitHub DNF repository carries a curated set of versions. Review changes to the kernel and kmod together. The local Python binding requires OpenZFS 2.4.x. The ISO originally configures the OpenZFS 2.4 kmod channel, while a stock DNF installation gets the curated OpenZFS packages from this repository.
@@ -151,7 +163,7 @@ gpg --homedir "$keyring" --verify SHA256SUMS.asc SHA256SUMS
 sha256sum --ignore-missing -c SHA256SUMS
 ```
 
-The [source archive](https://github.com/schieberegister/almalinux-zfs-nas/releases/download/r5-rc1/almalinux-zfs-nas-r5-rc1-dnf-sources.tar) includes the project and Python-binding source RPMs and the listed upstream source packages. Its `CONTENTS.md` records coverage. The Alerts 4.0.27-4 source RPM was unavailable from the checked upstream endpoints when the archive was built. The [full ISO inventory](installer/package-manifest.tsv) maps each of the 800 installer RPMs to its source RPM.
+The [updated integration source RPM](repository/SRPMS/almalinux-zfs-nas-5-0.1.rc1.1.el10.src.rpm) corresponds to the DNF build that adds Cockpit Storage. The [source archive](https://github.com/schieberegister/almalinux-zfs-nas/releases/download/r5-rc1/almalinux-zfs-nas-r5-rc1-dnf-sources.tar) includes the project and Python-binding source RPMs and the listed upstream source packages. Its `CONTENTS.md` records coverage. The Alerts 4.0.27-4 source RPM was unavailable from the checked upstream endpoints when the archive was built. The [full ISO inventory](installer/package-manifest.tsv) maps each of the 800 installer RPMs to its source RPM.
 
 ## Troubleshooting
 

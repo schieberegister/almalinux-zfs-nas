@@ -1,3 +1,4 @@
+c34ec8d26ec9fe0749a61e7576e0478bc5f3f87ddb3279170dda6ad4dae9083a  almalinux-zfs-nas-5-0.1.rc1.1.el10.x86_64.rpm
 bdfb663d31a7ba98d37d31996a44000e402ff458fbb993019c4e56db2e37750c  almalinux-zfs-nas-5-0.1.rc1.el10.x86_64.rpm
 b0cb3a9cb37d94fdbef17f15684d739dc80f8e62089838e2ba15503fbe4f3fff  cockpit-alerts-4.0.27-4.el9.noarch.rpm
 49ff3fe3790acd51e002c4102aa16bf79f76d94db110f94ffc64318de1072a02  cockpit-file-sharing-4.6.4-1.el9.noarch.rpm
