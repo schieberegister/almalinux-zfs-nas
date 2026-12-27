@@ -1,0 +1,33 @@
+name: Publish signed atomic channel
+on:
+  push:
+    tags: ['atomic-v*']
+permissions:
+  contents: read
+  packages: write
+concurrency: atomic-channel
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify the approved image and update the public tags
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          image=ghcr.io/schieberegister/almalinux-zfs-nas
+          digest=$(jq -er .digest atomic/release.json)
+          [[ $digest =~ ^sha256:[0-9a-f]{64}$ ]]
+          skopeo inspect --raw "docker://$image@$digest" > "$RUNNER_TEMP/manifest"
+          [[ sha256:$(sha256sum "$RUNNER_TEMP/manifest" | cut -d' ' -f1) == "$digest" ]]
+          key=A7E1E914669BCA33508AAF6F9762E2BF5E55AF4F
+          gpg --batch --import repository/keys/project.asc
+          skopeo standalone-verify "$RUNNER_TEMP/manifest" "$image:atomic" "$key" \
+            "atomic/signatures/schieberegister/almalinux-zfs-nas@${digest/:/=}/signature-1"
+          printf '%s' "$GH_TOKEN" | skopeo login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for tag in "$GITHUB_REF_NAME" atomic; do
+            skopeo copy --preserve-digests "docker://$image@$digest" "docker://$image:$tag"
+          done

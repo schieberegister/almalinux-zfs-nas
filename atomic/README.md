@@ -26,6 +26,8 @@ modinfo -F signer zfs
 sudo zfs version
 ```
 
+You can also enroll the [same public DER certificate](modules/nas-module.der) from RC1 before a disk migration. Check its SHA-256 fingerprint with `openssl x509 -in nas-module.der -inform DER -noout -fingerprint -sha256`, run `sudo mokutil --import nas-module.der`, and complete the same MokManager steps. Leave the old owner certificate enrolled while retaining the RC1 disk as a fallback.
+
 Firmware resets or replacement motherboards can require enrollment again. System disk encryption and native ZFS dataset keys remain separate from this public certificate.
 
 ## Moving an existing NAS

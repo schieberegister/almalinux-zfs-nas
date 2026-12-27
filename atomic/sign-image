@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Approve a specific registry manifest for the NAS update channel.
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
+digest=${1:?Supply the tested sha256 manifest digest}
+[[ $digest =~ ^sha256:[0-9a-f]{64}$ ]]
+image=ghcr.io/schieberegister/almalinux-zfs-nas
+key=A7E1E914669BCA33508AAF6F9762E2BF5E55AF4F
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+skopeo inspect --raw "docker://$image@$digest" > "$tmp/manifest"
+[[ sha256:$(sha256sum "$tmp/manifest" | cut -d' ' -f1) == "$digest" ]]
+skopeo standalone-sign "$tmp/manifest" "$image:atomic" "$key" -o "$tmp/signature"
+skopeo standalone-verify --public-key-file "$repo/repository/keys/project.asc" \
+    "$tmp/manifest" "$image:atomic" "$key" "$tmp/signature"
+dir="$repo/atomic/signatures/schieberegister/almalinux-zfs-nas@${digest/:/=}"
+install -Dm644 "$tmp/signature" "$dir/signature-1"
