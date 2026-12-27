@@ -4,7 +4,7 @@ The NAS is built from the headless AlmaLinux 10 bootc image for x86-64-v3. The O
 
 ## Install the atomic ISO
 
-Download the ISO, checksum and checksum signature from the same release. The project's OpenPGP signing key has fingerprint `A7E1 E914 669B CA33 508A AF6F 9762 E2BF 5E55 AF4F`. Compare that fingerprint with the one printed by the first command, then verify both the signature and the downloaded bytes. On macOS, use `shasum -a 256 -c` for the last command. [Atomic release downloads](https://github.com/schieberegister/almalinux-zfs-nas/releases/tag/atomic-v1-rc1) · [Project public key](../repository/keys/project.asc)
+Download the ISO, checksum and checksum signature from the same release. The project's OpenPGP signing key has fingerprint `A7E1 E914 669B CA33 508A AF6F 9762 E2BF 5E55 AF4F`. Compare that fingerprint with the one printed by the first command, then verify both the signature and the downloaded bytes. On macOS, use `shasum -a 256 -c` for the last command. [Atomic release downloads](https://github.com/schieberegister/almalinux-zfs-nas/releases/tag/atomic-v1-rc2) · [Project public key](../repository/keys/project.asc)
 
 ```bash
 gpg --show-keys --with-fingerprint project.asc
@@ -14,13 +14,13 @@ gpg --verify "$iso.sha256.asc" "$iso.sha256"
 sha256sum -c "$iso.sha256"
 ```
 
-Write the ISO to a USB stick or attach it to a VM. Boot in UEFI mode, select the OS disk, create an administrator, and set the keyboard and network as needed. The ISO contains the NAS image. Click **Reboot System** with the installation media still attached. When the firmware restarts, select the installed OS disk and follow the certificate enrollment steps below. Use `sudo bootc status` to see the running image and update source. On first boot, the ISO shows the embedded manifest digest. The first registry update stages the published manifest for the same filesystem content. For this release, bootc reported about 1.1 GB of registry layers. [VM verification results](../docs/atomic-validation.md)
+Write the ISO to a USB stick or attach it to a VM. Boot in UEFI mode, select the OS disk, create an administrator, and set the keyboard and network as needed. The ISO contains the NAS image. Click **Reboot System** with the installation media still attached. When the firmware restarts, select the installed OS disk and follow the certificate enrollment steps below. Use `sudo bootc status` to see the running image and update source. On first boot, the ISO shows the embedded manifest digest. The first registry update stages the published manifest for the same filesystem content. [VM verification results](../docs/atomic-validation.md)
 
 If the installer ran offline, connect the intended network adapter in Cockpit or at the local console before using remote services. Run `nmcli connection show` and `nmcli device status` to identify the profile and interface. For a DHCP profile that should start on every boot, run `sudo nmcli connection modify "<profile>" connection.autoconnect yes`, then `sudo nmcli connection up "<profile>"`.
 
 ## Shared Secure Boot certificate
 
-All atomic NAS machines use the same project certificate. The image contains the certificate and the signed `spl` and `zfs` modules. The private key belongs to the publisher. An existing RC1 machine with its old machine-specific key must enroll the project certificate once to boot the project's signed ZFS modules.
+All atomic NAS machines use the same project certificate. The image contains the certificate and the signed `spl` and `zfs` modules. The private key belongs to the publisher. A conventional r5 RC1 machine with its old machine-specific key must enroll the project certificate once to boot the project's signed ZFS modules.
 
 The module certificate has subject `CN=AlmaLinux ZFS NAS project module signing` and SHA-256 fingerprint:
 
@@ -42,28 +42,72 @@ modinfo -F signer zfs
 sudo zfs version
 ```
 
-You can also enroll the [same public DER certificate](modules/nas-module.der) from RC1 before a disk migration. Check its SHA-256 fingerprint with `openssl x509 -in nas-module.der -inform DER -noout -fingerprint -sha256`, run `sudo mokutil --import nas-module.der`, and complete the same MokManager steps. Leave the old owner certificate enrolled while retaining the RC1 disk as a fallback.
+You can also enroll the [same public DER certificate](modules/nas-module.der) from conventional r5 RC1 before a disk migration. Check its SHA-256 fingerprint with `openssl x509 -in nas-module.der -inform DER -noout -fingerprint -sha256`, run `sudo mokutil --import nas-module.der`, and complete the same MokManager steps. Leave the old owner certificate enrolled while retaining the r5 RC1 disk as a fallback.
 
 Firmware resets or replacement motherboards can require enrollment again. System disk encryption and native ZFS dataset keys remain separate from this public certificate.
 
 ## Moving an existing NAS
 
-The RC1 ISO installed conventional AlmaLinux. Adding the DNF repository or importing a MOK alone does not migrate that installation to bootc. Use a separate OS disk for the atomic installation. Back up the NAS configuration, share identities, pool and dataset details, encryption keys and recovery passphrases first. Disconnect pool drives while installing the OS. Keep the original boot disk for recovery.
+The r5 RC1 ISO installed conventional AlmaLinux. Adding the DNF repository or importing a MOK alone does not migrate that installation to bootc. Use a separate OS disk for the atomic installation. Back up the NAS configuration, share identities, pool and dataset details, encryption keys and recovery passphrases first. Disconnect pool drives while installing the OS. Keep the original boot disk for recovery.
 
 After signing in and completing enrollment, reconnect the data disks and inspect `sudo zpool import`. Import the intended pools, supply their existing dataset keys, restore share configuration and permissions, then test access from a client. Keep pool feature flags compatible with the original NAS throughout the migration. OS rollback switches deployments. Changes to pool data, ZFS feature flags, and persistent application state have their own recovery requirements.
+
+## Creating a pool on the atomic NAS
+
+With administrative access in Cockpit, open **45Drives ZFS → Pools → Create Storage Pool**. The RC2 wizard shows the mountpoint on the review screen. A pool named `tank` mounts at `/var/srv/zfs/tank`. A child dataset named `media` inherits `/var/srv/zfs/tank/media`. Use the dataset's mounted path for a file share. Its contents live on the ZFS disks. The atomic OS root stays read-only.
+
+On atomic RC1, use `sudo bootc upgrade` and reboot to get the updated wizard. Sign back into Cockpit after reboot. The update applies the default to new pools. Existing pools retain their saved mountpoints.
+
+For command-line creation, pass `-m /var/srv/zfs/tank` to `zpool create` before the pool name. The OpenZFS command-line default is still `/tank`. [OpenZFS pool creation options](https://openzfs.github.io/openzfs-docs/man/master/8/zpool-create.8.html)
+
+### Recover a pool after a read-only mount error
+
+Pool creation can finish on disk before the mount fails. Check the existing pool **before retrying the wizard or reusing its disks**. Substitute your actual pool name for `tank`.
+
+```bash
+sudo zpool list
+sudo zpool status tank
+sudo zfs get -r mountpoint,mounted,canmount tank
+```
+
+For a newly created, online pool with the default `/tank` mountpoint, `mounted=no`, `canmount=on`, and no active child filesystems, set a persistent mountpoint at an unused path. This also works immediately on atomic RC1.
+
+```bash
+sudo mkdir -p /var/srv/zfs
+sudo zfs set mountpoint=/var/srv/zfs/tank tank
+sudo zfs list -r -o name,mountpoint,mounted tank
+```
+
+Confirm `mounted=yes` before writing or sharing files. If the wizard stopped before creating the first child dataset, create it from **Datasets**. If the pool is absent from `zpool list`, inspect `sudo zpool import` for available pools before using those disks. Changing an existing pool's mountpoint can move inherited mountpoints, so check existing dataset paths and shares first.
 
 ## Operating the atomic NAS
 
 Use Cockpit on HTTPS port 9090. **Storage** manages disks and partitions. **45Drives ZFS** manages pools and datasets. **File Sharing** manages SMB and NFS. Verify the trusted firewall zone before exposing these services. The [NAS administration guide](../README.md#connect-to-cockpit-and-configure-shares) includes firewall and share configuration examples.
 
-**NFSv4 exports.** Give clients an explicit NFSv4 root on the data filesystem. For example, mount datasets below `/var/srv/nfs` and add a parent export with `fsid=0` for the intended clients. Export each child dataset separately. In this example, replace the example subnet with your client subnet and choose permissions appropriate for each share.
+### Sharing a dataset with Samba
 
-```exports
-/var/srv/nfs         192.0.2.0/24(ro,sync,root_squash,no_subtree_check,fsid=0)
-/var/srv/nfs/media   192.0.2.0/24(ro,sync,root_squash,no_subtree_check,fsid=10)
+On an SELinux-enforcing NAS, the mounted pool root can have type `unlabeled_t`. Samba needs permission to traverse that directory as well as read the shared dataset. For a new share at `tank/media`, confirm the two mounted paths with `sudo zfs list -o name,mountpoint,mounted -r tank`. Restore the parent directory's default label and give just the intended share a persistent Samba label.
+
+```bash
+sudo restorecon -v /var/srv/zfs/tank
+sudo semanage fcontext -a -t samba_share_t '/var/srv/zfs/tank/media(/.*)?'
+sudo restorecon -Rxv /var/srv/zfs/tank/media
 ```
 
-Set these exports in Cockpit File Sharing or in `/etc/exports.d/nas.exports`, run `sudo exportfs -ra`, and mount `NAS:/media` on the client. The client path is relative to the `fsid=0` export. Keep the parent dedicated to exports and assign distinct export IDs to the child datasets. The VM readback used NFSv4.2 with this layout.
+The example assumes a new file-context rule. Adapt the path to your dataset and escape regular expression characters in the rule. In Cockpit File Sharing, use `/var/srv/zfs/tank/media` as the share path and set the intended users and permissions.
+
+### Sharing a dataset with NFSv4
+
+Give clients an explicit NFSv4 root on the data filesystem. This example uses a pool root dedicated to exports and a child dataset named `media`. Only use a parent whose contents may be visible to these clients. Replace the example subnet with your client subnet and choose permissions appropriate for each share.
+
+```exports
+/var/srv/zfs/tank         192.0.2.0/24(ro,sync,root_squash,no_subtree_check,fsid=0)
+/var/srv/zfs/tank/media   192.0.2.0/24(ro,sync,root_squash,no_subtree_check,fsid=10)
+```
+
+Set these exports in Cockpit File Sharing or in `/etc/exports.d/nas.exports`, run `sudo exportfs -ra`, and mount `NAS:/media` on the client. The client path is relative to the `fsid=0` export. Assign distinct export IDs to the child datasets.
+
+### Updates and rollback
 
 `bootc status` shows the booted, staged and rollback deployments. On machines tracking the published registry channel, `sudo bootc upgrade` stages the next release. Reboot to activate it. To select the previous available deployment, run `sudo bootc rollback`, then reboot. Keep NAS configuration under `/etc` and application state under `/var`. Add system packages to the image recipe and rebuild when the NAS software set changes.
 

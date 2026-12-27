@@ -1,3 +1,21 @@
+# Atomic NAS v1 RC2 verification
+
+The updated image is `sha256:8fd8aeb61d0b460df0c462102e08ef70f014e1951e1caf6547f76622ec3b7274`. The [candidate workflow](https://github.com/schieberegister/almalinux-zfs-nas/actions/runs/52089184934) passed strict bootc lint, package checks and the shared module signer checks.
+
+## Cockpit pool creation on a read-only OS
+
+A QEMU clone of the encrypted RC1 installation used two disposable 8 GiB virtual disks. Secure Boot was enabled and the existing NAS module certificate was enrolled.
+
+1. On RC1, the default ZFS creation command returned exit status 1 and reported that it could not create `/qaold` on a read-only filesystem. The pool was already online with its filesystem unmounted. Setting `mountpoint=/var/srv/zfs/qaold` mounted the existing pool. A child dataset inherited the path and stored a marker file.
+2. The VM staged the signed RC2 candidate through bootc with signature policy enforcement, rebooted and unlocked the OS disk. The original pool retained its GUID and its marker file. The OS root remained read-only.
+3. In an authenticated Cockpit session with administrative access, the 45Drives **Create Storage Pool** wizard selected the second virtual disk and requested an initial filesystem named `media`. The review screen displayed `/var/srv/zfs/qatank`. The submitted command included `-m /var/srv/zfs/qatank`. ZFS reported both `qatank` and `qatank/media` mounted. The child inherited its parent's mountpoint. A marker was written to the child and snapshotted.
+4. An SMB read initially failed because the mounted pool root had the SELinux label `unlabeled_t`. Restoring the default context of the pool root and assigning the Samba context to the shared dataset allowed an authenticated read. The same bytes were read back over NFSv4.2 with an explicit export root. Both clients used loopback. [Share setup](../atomic/README.md#sharing-a-dataset-with-samba)
+5. After setting a persistent Samba file-context rule and rebooting again, both pools imported with their original GUIDs. All four filesystems mounted automatically. The child marker still matched the snapshot. The test recreated the loopback shares and repeated both readbacks successfully with SELinux enforcing and zero failed systemd units.
+
+## RC2 installation media
+
+The [offline installer build](https://github.com/schieberegister/almalinux-zfs-nas/actions/runs/52089520638) produced a 2,018,988,032-byte ISO with SHA-256 `6e7197b948a519e7eef03ea6ce4df64655d2ab809e2776a3ea866c1d121a675d`. The downloaded artifact matched GitHub's SHA-256. The ISO embedded OCI manifest `sha256:775f860b8aa8060a3255b6cef431ad6e2afb3e165b520d9d933ecec6928a10ea` had the same configuration digest as the signed candidate. All 71 decompressed layer hashes matched that configuration.
+
 # Atomic NAS v1 RC1 verification
 
 On December 27, 2026, the image was built from the official AlmaLinux 10 bootc base pinned at `sha256:1006130a05d9cee08e07d25bebeacdd708d1f94281f09f7a1211436fe520cfcf`. The target was x86_64-v3. The released OCI manifest is `sha256:ae776bc7f76233ba59b17a802b66aa5daecc5e3de8df3cfee29640a213b51036`. It passed `bootc container lint --fatal-warnings`.

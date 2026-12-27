@@ -1,6 +1,8 @@
 # AlmaLinux ZFS NAS
 
-The current NAS installer is **AlmaLinux Atomic ZFS NAS v1 RC1**, a headless AlmaLinux 10.3 bootc system for x86_64-v3. The OS kernel, OpenZFS, 45Drives Cockpit plugins, Cockpit Storage, Samba and NFS update as one image. Every atomic NAS enrolls the same public Secure Boot module certificate. [Atomic installation and migration guide](atomic/README.md) · [Atomic release and ISO](https://github.com/schieberegister/almalinux-zfs-nas/releases/tag/atomic-v1-rc1) · [Current ISO manifest](installer/latest.json)
+The current NAS installer is **AlmaLinux Atomic ZFS NAS v1 RC2**, a headless AlmaLinux 10.3 bootc system for x86_64-v3. The OS kernel, OpenZFS, 45Drives Cockpit plugins, Cockpit Storage, Samba and NFS update as one image. Every atomic NAS enrolls the same public Secure Boot module certificate. [Atomic installation and migration guide](atomic/README.md) · [Atomic release and ISO](https://github.com/schieberegister/almalinux-zfs-nas/releases/tag/atomic-v1-rc2) · [Current ISO manifest](installer/latest.json)
+
+**Atomic RC1 users** can run `sudo bootc upgrade` and reboot to update Cockpit. New ZFS pools mount at `/var/srv/zfs/<pool>`. If a previous attempt reported a read-only filesystem, check `sudo zpool list` before retrying. [Recover a pool after a mount error](atomic/README.md#recover-a-pool-after-a-read-only-mount-error)
 
 ## Conventional AlmaLinux installations
 

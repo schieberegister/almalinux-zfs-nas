@@ -1,9 +1,9 @@
 {
-  "tag": "atomic-v1-rc1",
+  "tag": "atomic-v1-rc2",
   "prerelease": true,
   "deployment": "bootc",
   "filename": "AlmaLinux-10.3-Atomic-ZFS-NAS-x86_64.iso",
-  "size_bytes": 2018963456,
-  "sha256": "2f870993d759118e5944d3f6194e12f4df903ec871b6825bfb8a680fc75da043",
-  "download_url": "https://github.com/schieberegister/almalinux-zfs-nas/releases/download/atomic-v1-rc1/AlmaLinux-10.3-Atomic-ZFS-NAS-x86_64.iso"
+  "size_bytes": 2018988032,
+  "sha256": "6e7197b948a519e7eef03ea6ce4df64655d2ab809e2776a3ea866c1d121a675d",
+  "download_url": "https://github.com/schieberegister/almalinux-zfs-nas/releases/download/atomic-v1-rc2/AlmaLinux-10.3-Atomic-ZFS-NAS-x86_64.iso"
 }
