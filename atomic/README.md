@@ -52,7 +52,13 @@ The r5 RC1 ISO installed conventional AlmaLinux. Adding the DNF repository or im
 
 After signing in and completing enrollment, reconnect the data disks and inspect `sudo zpool import`. Import the intended pools, supply their existing dataset keys, restore share configuration and permissions, then test access from a client. Keep pool feature flags compatible with the original NAS throughout the migration. OS rollback switches deployments. Changes to pool data, ZFS feature flags, and persistent application state have their own recovery requirements.
 
+## Encrypted installations and TPM2
+
+Select **Encrypt my data** for the OS during installation. Finish Secure Boot enrollment before binding disks. For automatic unlock of the system, swap and all ZFS members, follow the [TPM2 setup and recovery guide](../docs/tpm-unlock.md) before creating a pool. RC2 users can install the signed helper separately. The shared certificate signs kernel modules. The TPM unlock keys are local to each NAS.
+
 ## Creating a pool on the atomic NAS
+
+**For encrypted disks, use [the LUKS2 pool procedure](../docs/tpm-unlock.md#new-zfs-data-disks).** The standard wizard below can use raw disks directly and does not add LUKS encryption.
 
 With administrative access in Cockpit, open **45Drives ZFS → Pools → Create Storage Pool**. The RC2 wizard shows the mountpoint on the review screen. A pool named `tank` mounts at `/var/srv/zfs/tank`. A child dataset named `media` inherits `/var/srv/zfs/tank/media`. Use the dataset's mounted path for a file share. Its contents live on the ZFS disks. The atomic OS root stays read-only.
 

@@ -2,6 +2,23 @@
 
 The updated image is `sha256:8fd8aeb61d0b460df0c462102e08ef70f014e1951e1caf6547f76622ec3b7274`. The [candidate workflow](https://github.com/schieberegister/almalinux-zfs-nas/actions/runs/52089184934) passed strict bootc lint, package checks and the shared module signer checks.
 
+## TPM2 unlock tests
+
+The [signed standalone helper](tpm-unlock.md) was exercised on an isolated QEMU copy of the encrypted RC2 deployment with OVMF Secure Boot, a persistent software TPM 2.0, the enrolled project certificate, SELinux enforcing and disposable virtual disks. The guest verified the helper downloaded from GitHub using its installed project public key. Its SHA-256 was `4c11bb5e2957e33eb5fcb0088ee4d32455200a0b278f6bf2b0e4f7376f67f75c`.
+
+| Test | Result |
+|---|---|
+| Unattended unlock | The system LUKS2 mapping provided the LVM root and swap. A second LUKS2 mapping exposed a ZFS member. An unattended reboot imported the pool, mounted its dataset and returned the original SHA-256 for a 1 MiB random file. |
+| Recovery | With the TPM removed, the console required the system passphrase and then the separate data passphrase. The pool file passed the same checksum test. Enrollment without a TPM refused to proceed. Restoring the original TPM allowed unattended cold boot again. |
+| Additional data disk | The helper enrolled another LUKS2 disk, created a second single-disk pool on its mapper and verified both imported pools on repeat enrollment. The two data disks and OS each retained two slots and one Clevis token. An unencrypted partition and duplicate device arguments were rejected without changing crypttab. |
+| Final boot | Journal timestamps showed both data unlocks finishing before cached ZFS import and dataset mounting. Both pools were online, the checksum matched and all three datasets were mounted. Samba, NFS and Cockpit were active. The system reported zero failed units. |
+| Boot artifacts | The installed initramfs matched the generic image initramfs byte for byte. A scan of 19 boot files including EFI files and of crypttab found none of the test recovery phrases or the three Clevis unlock keys. |
+| Changed measurement | The original policy unsealed all three keys. Extending SHA-256 PCR 8 with a synthetic event in the software TPM caused all three subsequent unseal attempts to fail the TPM policy check. The already mounted file remained readable. The policy controls unlocking at boot, without revoking access on a running host. |
+
+During development a cached import referred to detached test disks. That cache was set aside in this disposable VM before creating the encrypted pools. Early tests also showed failed attempts to reuse a system password on a data disk and an attempt to close a mapping still held by ZFS during shutdown. The final data entries use `password-cache=no,x-initrd.attach`. Those errors did not recur. On this headless RC2 installation dracut logged a redundant cryptsetup unit lookup, and the password agent tried to stop absent Plymouth units. The corresponding systemd unlock jobs succeeded. Early initramfs RPC warnings did not prevent the host NFS service starting.
+
+The tests cover the standard atomic layout and two single-disk pools. AMD firmware, the physical NAS, multi-drive redundancy, boot changes requiring re-enrollment and unlocking native ZFS encryption roots were outside this test. The published RC2 ISO and release channel remain unchanged.
+
 ## Cockpit pool creation on a read-only OS
 
 A QEMU clone of the encrypted RC1 installation used two disposable 8 GiB virtual disks. Secure Boot was enabled and the existing NAS module certificate was enrolled.

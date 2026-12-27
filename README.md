@@ -4,6 +4,8 @@ The current NAS installer is **AlmaLinux Atomic ZFS NAS v1 RC2**, a headless Alm
 
 **Atomic RC1 users** can run `sudo bootc upgrade` and reboot to update Cockpit. New ZFS pools mount at `/var/srv/zfs/<pool>`. If a previous attempt reported a read-only filesystem, check `sudo zpool list` before retrying. [Recover a pool after a mount error](atomic/README.md#recover-a-pool-after-a-read-only-mount-error)
 
+**TPM2 unlock on atomic NAS** can open the system, swap and ZFS data disks at boot. Select **Encrypt my data** during installation and use LUKS2 for every ZFS member. [Install the signed helper on RC2, enroll an AMD fTPM and test recovery](docs/tpm-unlock.md).
+
 ## Conventional AlmaLinux installations
 
 The conventional installer and the signed DNF repository below support existing RC1 NAS machines and stock AlmaLinux 10.3 systems. If you are moving a conventional NAS to atomic, follow the [OS disk migration procedure](atomic/README.md#moving-an-existing-nas).
