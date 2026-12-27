@@ -8,7 +8,7 @@ The offline Anaconda ISO is 2,018,963,456 bytes. Its SHA-256 is `2f870993d759118
 
 A clean QEMU x86_64 VM then booted the release ISO directly as a virtual DVD with UEFI Secure Boot, blocked internet access and one blank 40 GiB disk. The operator selected automatic partitioning with encryption, set the disk passphrase and created the `nascheck` administrator. The installer used its embedded OCI payload without asking for a mirror or a software selection. Anaconda reported a successful installation and ran the expected post-install step. In this first test the operator ejected the virtual DVD before Anaconda had exited. The live installer then hit an I/O error loading its shutdown tools and required a VM reset.
 
-A repeat installation used another blank 40 GiB disk and kept the virtual DVD attached through **Reboot System**. Anaconda completed, the VM restarted normally from the installed disk and accepted the LUKS passphrase at boot.
+A repeat installation used another blank 40 GiB disk and kept the virtual DVD attached through **Reboot System**. This repeat used UEFI Setup Mode with Secure Boot disabled. Anaconda completed, the VM restarted normally from the installed disk and accepted the LUKS passphrase. The installed administrator logged in, SELinux was enforcing, Cockpit, SMB and NFS were active and systemd reported zero failed units. Both installations produced the same deployment checksum.
 
 The ISO's embedded OCI manifest is `sha256:218225f94aa05a96ebfea9f4a8292884f8f214478fd64892195e210b90141cc1`. The image builder repackaged the layers. Its configuration digest is identical to the signed registry image, and all 71 decompressed filesystem layers were independently hashed from the ISO and matched the registry configuration's ordered layer hashes. On first boot, `bootc status` reported the embedded digest and the update source `ghcr.io/schieberegister/almalinux-zfs-nas:atomic`.
 
@@ -17,6 +17,10 @@ The ISO-installed VM booted from the encrypted OS disk after the passphrase was 
 The installed copy of Anaconda's logs was reviewed. The live installer reported an unavailable `auditctl`, an existing initramfs symlink, and failed probes for multipath, iSCSI firmware, hardware management, accelerated graphics and optional kernel drivers. The payload and post-install scripts completed. In the offline test, the Ethernet profile was initially disconnected. Enabling autoconnect on the selected NetworkManager profile and activating it provided DHCP and SSH access.
 
 After enabling networking, the ISO-installed system also rejected an unsigned registry build with a plain `bootc switch` using the default installation policy. It reported “A signature was required, but no signature exists” and left no staged deployment.
+
+After publication, the Secure Boot ISO installation ran an ordinary `sudo bootc upgrade` against the public `:atomic` channel. It staged `sha256:ae776bc7f76233ba59b17a802b66aa5daecc5e3de8df3cfee29640a213b51036`, rebooted into that exact digest, retained the installation-media deployment as rollback and loaded ZFS with its existing project enrollment. Secure Boot remained enabled and systemd reported zero failed units.
+
+The anonymous release download returned the expected ISO 9660 identifier. GitHub's published size and digest matched all four local artifacts. Anonymous registry reads returned the tested manifest for both `:atomic` and `:atomic-v1-rc1`.
 
 ## Installed system, Secure Boot and rollback
 
