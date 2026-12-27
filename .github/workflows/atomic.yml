@@ -28,6 +28,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Verify the standalone helper and test TPM enrollment guards
+        run: |
+          gpg --batch --dearmor -o "$RUNNER_TEMP/nas.gpg" repository/keys/project.asc
+          gpgv --keyring "$RUNNER_TEMP/nas.gpg" atomic/nas-tpm.asc atomic/nas-tpm
+          python3 -B atomic/test-nas-tpm.py
       - name: Compose amd64 bootc image
         run: |
           sudo podman build --network=host --format oci -f atomic/Containerfile \
@@ -36,6 +41,8 @@ jobs:
         run: |
           sudo podman run --pull=never --rm --network=none localhost/nas-candidate:build bash -euc '
             bootc container lint --fatal-warnings
+            nas-tpm --help
+            systemctl is-enabled clevis-luks-askpass.path
             rpm -q almalinux-zfs-nas cockpit-storaged cockpit-zfs cockpit-file-sharing cockpit-alerts zfs samba nfs-utils
             kernel=$(basename "$(dirname /usr/lib/modules/*/vmlinuz)")
             for name in spl zfs; do

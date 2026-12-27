@@ -1,0 +1,283 @@
+#!/usr/bin/python3 -I
+"""Bind the atomic NAS system and selected LUKS2 data devices to this TPM."""
+
+import argparse
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import resource
+import subprocess
+import sys
+import tempfile
+from uuid import UUID
+
+
+PCRS = "4,7,8,9,14"
+POLICY = {"hash": "sha256", "key": "ecc", "pcr_bank": "sha256", "pcr_ids": PCRS}
+# Avoid trying a cached system password on a data disk, and keep the mapping
+# open through shutdown while ZFS still owns the vdev.
+DATA_OPTIONS = "luks,password-cache=no,x-initrd.attach"
+CRYPTTAB = Path("/etc/crypttab")
+CERT = "/usr/share/almalinux-zfs-nas/nas-module.der"
+
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+
+def output(*args):
+    return subprocess.check_output(args, text=True).strip()
+
+
+def preflight():
+    require(Path("/dev/tpmrm0").is_char_device(), "No TPM2 resource manager found.")
+    require(output("mokutil", "--sb-state") == "SecureBoot enabled",
+            "Enable UEFI Secure Boot first.")
+    subprocess.run(["mokutil", "--test-key", CERT], check=True)
+    subprocess.run(["systemctl", "is-enabled", "--quiet", "clevis-luks-askpass.path"], check=True)
+    readings = output("tpm2_pcrread", "sha256:" + PCRS)
+    measured = {pcr for pcr, value in re.findall(r"(\d+)\s*:\s*0x([\da-fA-F]{64})", readings)
+                if int(value, 16)}
+    require(measured == set(PCRS.split(",")), "Required boot measurements missing. Refusing enrollment.")
+
+
+def luks_parent(device):
+    # Fail on ambiguous storage layouts, including LVM spanning a plaintext PV.
+    tree = json.loads(output("lsblk", "--inverse", "--json", "--paths", "--output",
+                             "NAME,TYPE,FSTYPE", device))
+    nodes = tree["blockdevices"]
+    while len(nodes) == 1:
+        node = nodes[0]
+        nodes = node.get("children", [])
+        if node["type"] == "crypt":
+            if len(nodes) == 1 and nodes[0]["fstype"] == "crypto_LUKS":
+                return nodes[0]["name"]
+            break
+    raise SystemExit(f"{device} needs a single LUKS backing device.")
+
+
+def system_device():
+    def backing(target):
+        source = output("findmnt", "-nro", "SOURCE", "--target", target).split("[")[0]
+        return luks_parent(source)
+
+    root = backing("/sysroot")
+    for path in ("/etc", "/var", "/var/home"):
+        if Path(path).exists():
+            require(backing(path) == root, f"{path} must be on the encrypted system volume.")
+    for line in Path("/proc/swaps").read_text().splitlines()[1:]:
+        device, kind = line.split()[:2]
+        if not re.fullmatch(r"/dev/zram\d+", device):
+            parent = backing(device) if kind == "file" else luks_parent(device)
+            require(parent == root, f"Swap {device} must be inside system LUKS.")
+    return root
+
+
+def pool_devices():
+    """Include every imported pool, including logs, caches and spares."""
+    def leaves(obj):
+        if isinstance(obj, dict):
+            if obj.get("vdev_type") in ("disk", "file"):
+                require(obj["vdev_type"] == "disk" and obj.get("path"),
+                        "A ZFS member is missing or file-backed. Verify storage manually.")
+                yield obj["path"]
+            else:
+                for child in obj.values():
+                    yield from leaves(child)
+        elif isinstance(obj, list):
+            for child in obj:
+                yield from leaves(child)
+
+    if not output("zpool", "list", "-H", "-o", "name"):
+        return
+    pools = json.loads(output("zpool", "status", "-jP"))["pools"]
+    require(pools, "Could not enumerate imported pools.")
+    for name, pool in pools.items():
+        paths = set(leaves(pool))
+        require(paths and pool["state"] == "ONLINE", f"Check pool {name} before enrollment.")
+        for path in sorted(paths):
+            yield luks_parent(path)
+
+
+def token(device):
+    info = json.loads(output("cryptsetup", "luksDump", "--dump-json-metadata", device))
+    tokens = list(info["tokens"].values())
+    require(info["keyslots"], f"{device} has no recovery slot.")
+    if not tokens:
+        return None
+    require(len(tokens) == 1 and tokens[0]["type"] == "clevis" and len(tokens[0]["keyslots"]) == 1,
+            f"Review existing LUKS tokens on {device}. No tokens were replaced.")
+    slot = tokens[0]["keyslots"][0]
+    require(slot in info["keyslots"] and len(info["keyslots"]) > 1,
+            f"{device} needs a separate recovery passphrase.")
+    line = output("clevis", "luks", "list", "-d", device, "-s", slot)
+    policy = re.fullmatch(r"(\d+): tpm2 '(.+)'", line)
+    require(policy and policy[1] == slot and json.loads(policy[2]) == POLICY,
+            f"Existing Clevis policy on {device} differs. Review it manually.")
+    return slot
+
+
+def verify(device, slot):
+    # Only the cryptsetup child receives the unsealed key, via an anonymous pipe.
+    with subprocess.Popen(["clevis", "luks", "pass", "-d", device, "-s", slot],
+                          stdout=subprocess.PIPE) as unseal:
+        with unseal.stdout:
+            test = subprocess.run(["cryptsetup", "open", "--test-passphrase", "--key-file=-",
+                                   "--key-slot", slot, device], stdin=unseal.stdout)
+        require(unseal.wait() == 0 and test.returncode == 0,
+                f"TPM unlock failed for {device}. Use the recovery passphrase and review the boot state.")
+
+
+class Volume:
+    def __init__(self, path, system=False):
+        dev = Path(path).resolve(strict=True)
+        require(dev.is_relative_to("/dev") and dev.is_block_device(), f"Expected a block device at {path}.")
+        self.device = str(dev)
+        self.system = system
+        result = subprocess.run(["cryptsetup", "isLuks", "--type", "luks2", self.device])
+        require(result.returncode == 0, f"{path} must already be LUKS2. No formatting performed.")
+        self.uuid = str(UUID(output("cryptsetup", "luksUUID", self.device)))
+        self.name = "luks-" + self.uuid
+        self.mapper = Path("/dev/mapper") / self.name
+        self.slot = token(self.device)
+
+    def validate_mapper(self):
+        require(self.mapper.is_block_device() and
+                Path(luks_parent(str(self.mapper))).samefile(self.device),
+                f"{self.mapper} is not the expected LUKS mapping.")
+
+    def entry(self, text):
+        expected = [self.name, "UUID=" + self.uuid, "none", DATA_OPTIONS]
+        rows = [line.split("#", 1)[0].split() for line in text.splitlines()]
+        matches = [row for row in rows if row and (row[0] == self.name or
+                   self.uuid in " ".join(row[1:2]).lower() or
+                   (len(row) > 1 and row[1].startswith("/dev/") and Path(row[1]).resolve() == Path(self.device)))]
+        for directory in ("/etc/cryptsetup-keys.d", "/run/cryptsetup-keys.d"):
+            require(not (Path(directory) / (self.name + ".key")).exists(),
+                    f"Remove the implicit key file for {self.name} before enrollment.")
+        if self.system:
+            require(len(matches) == 1 and matches[0][:3] == expected[:3],
+                    "Expected the standard system crypttab entry with no key file.")
+            self.validate_mapper()
+        elif matches:
+            require(matches == [expected], f"Conflicting crypttab settings for {self.device}.")
+        else:
+            return " ".join(expected) + "\n"
+        return ""
+
+    def verify_binding(self, enroll):
+        if enroll and self.slot is None:
+            print(f"Keep the recovery passphrase for {self.device} offline.", flush=True)
+            subprocess.run(["clevis", "luks", "bind", "-d", self.device,
+                            "tpm2", json.dumps(POLICY)], check=True)
+            self.slot = token(self.device)
+        require(self.slot is not None, f"Missing TPM binding for {self.device}.")
+        verify(self.device, self.slot)
+        print(f"Verified {self.device} TPM slot {self.slot} for {self.mapper}", flush=True)
+
+    def activate(self):
+        if not self.mapper.exists():
+            unit = output("systemd-escape", "--template=systemd-cryptsetup@.service", self.name)
+            subprocess.run(["systemctl", "--no-ask-password", "start", unit], check=True, timeout=100)
+        self.validate_mapper()
+
+
+def save_table(original, extra):
+    with tempfile.NamedTemporaryFile(mode="w", dir=CRYPTTAB.parent, delete=False) as new:
+        path = Path(new.name)
+        try:
+            new.write(original + ("" if original.endswith("\n") else "\n") + extra)
+            new.flush()
+            os.fsync(new.fileno())
+            require(CRYPTTAB.read_text() == original, "crypttab changed. Retry enrollment.")
+            os.replace(path, CRYPTTAB)
+        finally:
+            path.unlink(missing_ok=True)
+    subprocess.run(["restorecon", str(CRYPTTAB)], check=True)
+
+
+def create_pool(name, layout, members):
+    require(re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_.-]*", name), "Invalid pool name.")
+    if layout == "single":
+        require(len(members) == 1, "Specify exactly one disk or select a redundant layout.")
+    else:
+        require(len(members) >= {"mirror": 2, "raidz1": 3, "raidz2": 4}[layout],
+                f"Too few disks for {layout}.")
+    mount = Path("/var/srv/zfs") / name
+    require(not mount.exists() and not mount.is_symlink(), f"Mountpoint {mount} already exists.")
+    for disk in members:
+        disk.validate_mapper()
+        require(not output("wipefs", "--no-act", "--noheadings", str(disk.mapper)),
+                f"{disk.mapper} already contains a signature.")
+        print(f"{disk.device} via {disk.mapper}")
+    require(input(f"Type {name} to create the {layout} pool at {mount}: ") == name, "Cancelled.")
+    cmd = ["zpool", "create", "-o", "ashift=12", "-o", "cachefile=/etc/zfs/zpool.cache",
+           "-m", str(mount), name]
+    if layout != "single":
+        cmd.append(layout)
+    subprocess.run(cmd + [str(v.mapper) for v in members], check=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="action", required=True)
+    for action in ("enroll", "check"):
+        cmd = sub.add_parser(action, help=f"{action} system, imported pools and optional LUKS2 devices")
+        cmd.add_argument("devices", nargs="*", metavar="DEVICE")
+    create = sub.add_parser("create", help="create a pool on already enrolled, empty LUKS2 disks")
+    create.add_argument("--layout", choices=["single", "mirror", "raidz1", "raidz2"], default="single")
+    create.add_argument("name")
+    create.add_argument("devices", nargs="+", metavar="DEVICE")
+    args = parser.parse_args()
+    require(os.geteuid() == 0, "Run with sudo.")
+    os.umask(0o077)
+    os.environ.clear()
+    os.environ.update(PATH="/usr/sbin:/usr/bin", LC_ALL="C", HOME="/root")
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    with open("/run/nas-tpm.lock", "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        preflight()
+        require(CRYPTTAB.is_file() and not CRYPTTAB.is_symlink(), "Expected a regular /etc/crypttab.")
+        original = CRYPTTAB.read_text()
+        devices = [Path(p).resolve(strict=True) for p in args.devices]
+        require(len(set(devices)) == len(devices), "Repeated data disk.")
+        for path in pool_devices():
+            path = Path(path).resolve(strict=True)
+            if path not in devices:
+                devices.append(path)
+        volumes = [Volume(system_device(), system=True)] + [Volume(p) for p in devices]
+        require(len({v.uuid for v in volumes}) == len(volumes), "Repeated LUKS UUID or system disk.")
+        extra = "".join(v.entry(original) for v in volumes)
+        for disk in volumes[1:]:
+            if disk.mapper.exists():
+                disk.validate_mapper()
+            else:
+                holders = Path("/sys/class/block") / Path(disk.device).name / "holders"
+                require(not any(holders.iterdir()), f"{disk.device} is already in use under another name.")
+        if args.action != "enroll":
+            require(not extra, "Data disks missing from crypttab.")
+            for v in volumes:
+                require(v.slot is not None, f"No TPM binding for {v.device}.")
+                v.validate_mapper()
+        if args.action != "check":
+            require(sys.stdin.isatty(), "Run from an interactive terminal.")
+        for v in volumes:
+            v.verify_binding(args.action == "enroll")
+        if args.action == "enroll":
+            if extra:
+                save_table(original, extra)
+            subprocess.run(["systemctl", "daemon-reload"], check=True)
+            for disk in volumes[1:]:
+                disk.activate()
+        elif args.action == "create":
+            create_pool(args.name, args.layout, volumes[1:1 + len(args.devices)])
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        sys.exit(f"NAS TPM operation stopped. {error}")

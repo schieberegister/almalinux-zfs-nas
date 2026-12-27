@@ -35,6 +35,10 @@ for mod in spl zfs; do
     [[ $(modinfo -k "$kernel" -F signer "$mod") == 'AlmaLinux ZFS NAS project module signing' ]]
 done
 install -m755 /run/nas-build/enroll /usr/sbin/almalinux-zfs-nas-enroll
+# The pinned bootc base supplies the equivalent Clevis unlocker in the initramfs.
+rpm -q clevis-dracut clevis-luks clevis-pin-tpm2 clevis-systemd tpm2-tools cryptsetup
+install -m755 /run/nas-build/nas-tpm /usr/sbin/nas-tpm
+systemctl enable clevis-luks-askpass.path
 install -m755 /run/nas-build/can-load /usr/libexec/almalinux-zfs-nas/nas-zfs-can-load
 install -d /etc/exports.d
 touch /etc/exports.d/cockpit-file-sharing.exports
