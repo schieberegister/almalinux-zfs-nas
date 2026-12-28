@@ -2,12 +2,19 @@ name: Publish signed atomic channel
 on:
   push:
     tags: ['atomic-v*']
+  workflow_dispatch:
+    inputs:
+      digest:
+        description: Signed sha256 manifest digest for a channel update without an ISO release
+        type: string
+        required: true
 permissions:
   contents: read
   packages: write
 concurrency: atomic-channel
 jobs:
   publish:
+    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -16,10 +23,18 @@ jobs:
       - name: Verify the approved image and update the public tags
         env:
           GH_TOKEN: ${{ github.token }}
+          UPDATE_DIGEST: ${{ inputs.digest }}
         run: |
           set -euo pipefail
           image=ghcr.io/schieberegister/almalinux-zfs-nas
-          digest=$(jq -er .digest atomic/release.json)
+          if [[ $GITHUB_EVENT_NAME == workflow_dispatch ]]; then
+            digest=$UPDATE_DIGEST
+            tag="atomic-update-${digest#sha256:}"
+          else
+            tag=$GITHUB_REF_NAME
+            [[ $(jq -er .tag atomic/release.json) == "$tag" ]]
+            digest=$(jq -er .digest atomic/release.json)
+          fi
           [[ $digest =~ ^sha256:[0-9a-f]{64}$ ]]
           skopeo inspect --raw "docker://$image@$digest" > "$RUNNER_TEMP/manifest"
           [[ sha256:$(sha256sum "$RUNNER_TEMP/manifest" | cut -d' ' -f1) == "$digest" ]]
@@ -28,10 +43,11 @@ jobs:
           skopeo standalone-verify "$RUNNER_TEMP/manifest" "$image:atomic" "$key" \
             "atomic/signatures/schieberegister/almalinux-zfs-nas@${digest/:/=}/signature-1"
           printf '%s' "$GH_TOKEN" | skopeo login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          for tag in "$GITHUB_REF_NAME" atomic; do
-            skopeo copy --preserve-digests "docker://$image@$digest" "docker://$image:$tag"
+          for target in "$tag" atomic; do
+            skopeo copy --preserve-digests "docker://$image@$digest" "docker://$image:$target"
           done
   draft:
+    if: github.event_name == 'push'
     needs: publish
     runs-on: ubuntu-24.04
     permissions:

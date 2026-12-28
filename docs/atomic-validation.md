@@ -1,5 +1,19 @@
 # Atomic NAS verification
 
+## Cockpit SELinux alert update for RC4
+
+The [tested build](https://github.com/schieberegister/almalinux-zfs-nas/actions/runs/52290673955) has manifest `sha256:2659c0d35b1ff74b2b8efabe234067cd370528eebb8389a8b0140c57e5ea74d2`. This channel update leaves the RC4 ISO unchanged. It adds `audit`, `setroubleshoot-server` and `setroubleshoot-plugins` to the atomic image.
+
+An encrypted QEMU installation booted from the RC4 embedded manifest listed below. The test staged the new digest with signature enforcement enabled, using the installed publisher key and a local copy of the detached signature. After reboot, the VM reported the expected digest and retained its previous deployment for rollback.
+
+**Plan for console access before updating.** The new deployment needed the test disk's LUKS recovery passphrase. The previous TPM binding failed its policy check on the new boot. See [boot and recovery](tpm-unlock.md#boot-and-recovery) before upgrading. An active `bootc-fetch-apply-updates.timer` can apply an update and reboot automatically.
+
+- UEFI Secure Boot stayed enabled, the project certificate remained enrolled and OpenZFS 2.4.5 loaded. SELinux stayed enforcing. Systemd reported no failed units.
+- The audit log recorded a successful daemon start. The `sedispatch` plugin was running. The Cockpit SELinux page was installed and the D-Bus `get_all_alerts` method returned 11 alerts involving `lsblk` and `bootupctl`.
+- A separate `sshd -t` check tried to read a deliberately mislabeled temporary configuration in the VM. The audit log recorded the denial and the same D-Bus query returned 12 alerts including the new SSH denial. The test removed the temporary file. The running SSH service stayed active.
+
+For a channel-only update, commit the approved manifest signature under `atomic/signatures` on `main`. Run **Publish signed atomic channel** from `main` with the full tested `sha256:` digest. The workflow verifies the manifest and signature before tagging the digest and updating `:atomic`. ISO releases still use the matching `atomic-v*` Git tag.
+
 ## RC4 installation media
 
 The [RC4 ISO build](https://github.com/schieberegister/almalinux-zfs-nas/actions/runs/52152918926) produced a 2,018,951,168-byte offline installer. The archive matched GitHub's recorded SHA-256. All 71 embedded filesystem layers matched the uncompressed layer digests in the [candidate image](https://github.com/schieberegister/almalinux-zfs-nas/actions/runs/52152475446). The post-install hook on the ISO matched the checked-in Kickstart code.
