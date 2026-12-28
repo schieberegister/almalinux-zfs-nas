@@ -48,6 +48,16 @@ jobs:
             test ! -e /etc/nas-tpm-install.json
             /usr/libexec/almalinux-zfs-nas/provision-tpm finish
             rpm -q almalinux-zfs-nas cockpit-storaged cockpit-zfs cockpit-file-sharing cockpit-alerts zfs samba nfs-utils
+            rpm -q audit setroubleshoot-server setroubleshoot-plugins
+            systemctl is-enabled auditd.service
+            test -f /usr/share/cockpit/selinux/manifest.json
+            test -x /usr/sbin/sedispatch
+            grep -Eq "^active[[:space:]]*=[[:space:]]*yes[[:space:]]*$" /etc/audit/plugins.d/sedispatch.conf
+            test -x /usr/sbin/setroubleshootd
+            test -s /usr/share/dbus-1/system-services/org.fedoraproject.Setroubleshootd.service
+            test -s /usr/lib/sysusers.d/setroubleshoot.conf
+            test -s /usr/lib/tmpfiles.d/setroubleshoot.conf
+            test -s /usr/lib/tmpfiles.d/audit.conf
             kernel=$(basename "$(dirname /usr/lib/modules/*/vmlinuz)")
             for name in spl zfs; do
               [[ $(modinfo -k "$kernel" -F signer "$name") == "AlmaLinux ZFS NAS project module signing" ]]
